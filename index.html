@@ -3,1028 +3,630 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kimia Kelas XI — SAS Ganjil</title>
+<title>⚗️ Kimia Kelas XI — Kisi-Kisi SAS Ganjil</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 <style>
-  :root{
-    --bg:#0f172a; --card:#1e293b; --card2:#273449;
-    --accent:#38bdf8; --accent2:#a78bfa; --green:#34d399;
-    --yellow:#fbbf24; --red:#f87171; --text:#e2e8f0; --muted:#94a3b8;
+  :root {
+    --biru: #4A90E2;
+    --hijau: #7ED321;
+    --oranye: #F5A623;
+    --gelap: #2c3e50;
+    --bg: #f5f8fc;
+    --merah: #e74c3c;
+    --ungu: #9B59B6;
   }
-  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
-  body{background:var(--bg);color:var(--text);line-height:1.75;overflow-x:hidden}
-  
-  header{
-    background:linear-gradient(135deg,#1e3a8a,#7c3aed,#0ea5e9);
-    background-size:200% 200%;animation:grad 8s ease infinite;
-    padding:60px 20px;text-align:center;
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--gelap);
+    line-height: 1.7;
   }
-  @keyframes grad{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-  header h1{font-size:2.6rem;margin-bottom:10px;text-shadow:0 4px 20px rgba(0,0,0,.4)}
-  header p{font-size:1.1rem;opacity:.9}
-  .badge{display:inline-block;background:rgba(255,255,255,.2);padding:6px 16px;border-radius:20px;margin-top:15px;font-size:.9rem;backdrop-filter:blur(10px)}
-  
-  nav{position:sticky;top:0;z-index:100;background:rgba(15,23,42,.95);backdrop-filter:blur(12px);border-bottom:1px solid #334155;padding:12px 20px;display:flex;gap:8px;overflow-x:auto;justify-content:center;flex-wrap:wrap}
-  nav a{color:var(--muted);text-decoration:none;padding:8px 16px;border-radius:8px;font-size:.9rem;white-space:nowrap;transition:.3s}
-  nav a:hover,nav a.active{background:var(--accent);color:#0f172a;font-weight:600}
-  
-  .container{max-width:1000px;margin:0 auto;padding:40px 20px}
-  
-  section{margin-bottom:50px;animation:fadeUp .6s ease}
-  @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
-  .section-title{font-size:1.8rem;margin-bottom:20px;padding-left:18px;border-left:5px solid var(--accent);display:flex;align-items:center;gap:12px}
-  .section-title .num{background:var(--accent);color:#0f172a;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:800;flex-shrink:0}
-  
-  .card{background:var(--card);border-radius:16px;padding:24px;margin-bottom:20px;border:1px solid #334155;transition:.3s}
-  .card:hover{border-color:var(--accent);box-shadow:0 10px 30px rgba(56,189,248,.12)}
-  .card h3{color:var(--accent);margin-bottom:14px;font-size:1.25rem}
-  .card h4{color:var(--accent2);margin:16px 0 8px;font-size:1.05rem}
-  .card p{margin-bottom:10px}
-  .card ul,.card ol{margin:8px 0 12px 22px}
-  .card li{margin-bottom:6px}
-  
-  .table-wrap{overflow-x:auto;margin:14px 0;border-radius:12px}
-  table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:500px}
-  th{background:linear-gradient(135deg,#1e3a8a,#7c3aed);padding:12px;text-align:left;font-weight:600}
-  td{padding:10px 12px;border-bottom:1px solid #334155}
-  tr:nth-child(even){background:var(--card2)}
-  tr:hover{background:#334155}
-  
-  .box{border-radius:12px;padding:16px 18px;margin:16px 0;border-left:4px solid}
-  .box.info{background:rgba(56,189,248,.1);border-color:var(--accent)}
-  .box.warn{background:rgba(251,191,36,.1);border-color:var(--yellow)}
-  .box.tip{background:rgba(52,211,153,.1);border-color:var(--green)}
-  .box b{color:var(--accent)}
-  
-  .formula{background:#0b1120;border:1px solid #334155;border-radius:12px;padding:18px;text-align:center;font-family:'Courier New',monospace;font-size:1.1rem;color:var(--yellow);margin:14px 0;overflow-x:auto}
-  
-  .svg-wrap{background:#0b1120;border-radius:12px;padding:18px;margin:18px 0;text-align:center;border:1px solid #334155;position:relative}
-  .svg-wrap svg{max-width:100%;height:auto}
-  .svg-cap{font-size:.85rem;color:var(--muted);margin-top:10px;font-style:italic}
-  
-  /* ===== ANIMATION CONTROLS ===== */
-  .anim-toggle{
-    position:fixed;bottom:20px;right:20px;z-index:150;
-    background:linear-gradient(135deg,var(--accent),var(--accent2));
-    color:#0f172a;border:none;width:52px;height:52px;border-radius:50%;
-    font-size:1.3rem;cursor:pointer;box-shadow:0 6px 20px rgba(56,189,248,.4);
-    transition:.3s;display:flex;align-items:center;justify-content:center;
+  .container { max-width: 860px; margin: 0 auto; padding: 24px 20px 60px; }
+  header {
+    text-align: center; padding: 40px 20px 24px;
+    background: linear-gradient(135deg, #4A90E2 0%, #357ABD 100%);
+    color: white; border-radius: 0 0 24px 24px; margin-bottom: 28px;
   }
-  .anim-toggle:hover{transform:scale(1.1)}
-  body.anim-paused *{animation-play-state:paused !important}
-  
-  /* ===== SVG ANIMATIONS ===== */
-  @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.08);opacity:.85}}
-  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-  @keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
-  @keyframes drawLine{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
-  @keyframes electronMove{0%{offset-distance:0%;opacity:0}10%{opacity:1}90%{opacity:1}100%{offset-distance:100%;opacity:0}}
-  @keyframes glow{0%,100%{filter:drop-shadow(0 0 3px currentColor)}50%{filter:drop-shadow(0 0 12px currentColor)}}
-  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
-  @keyframes fadeInOut{0%,100%{opacity:.3}50%{opacity:1}}
-  @keyframes growBar{from{height:0;y:220}to{height:var(--h);y:calc(220px - var(--h))}}
-  @keyframes dashMove{to{stroke-dashoffset:-40}}
-  
-  .anim-pulse{animation:pulse 2s ease-in-out infinite;transform-origin:center}
-  .anim-float{animation:float 3s ease-in-out infinite}
-  .anim-spin{animation:spin 8s linear infinite;transform-origin:center}
-  .anim-glow{animation:glow 2s ease-in-out infinite}
-  .anim-shake{animation:shake .5s ease-in-out infinite}
-  .anim-fade{animation:fadeInOut 2s ease-in-out infinite}
-  .anim-dash{stroke-dasharray:6 6;animation:dashMove 1.5s linear infinite}
-  .anim-draw{stroke-dasharray:100;animation:drawLine 2s ease-out forwards}
-  
-  /* Electron orbit animation */
-  .orbit{transform-origin:center;animation:spin 4s linear infinite}
-  .orbit-rev{transform-origin:center;animation:spin 5s linear infinite reverse}
-  
-  /* Bar chart grow */
-  .bar-grow{animation:growBar 1.5s ease-out forwards;transform-origin:bottom}
-  
-  .quiz{background:linear-gradient(135deg,#1e293b,#0f172a);border-radius:20px;padding:30px;border:2px solid var(--accent2)}
-  .q-item{background:var(--card);border-radius:14px;padding:20px;margin-bottom:20px;border:1px solid #334155}
-  .q-item .qnum{color:var(--accent2);font-weight:700;font-size:.85rem;margin-bottom:6px}
-  .q-item .qtext{font-weight:600;margin-bottom:14px}
-  .opt{display:block;padding:12px 16px;margin:8px 0;border-radius:10px;background:var(--card2);cursor:pointer;border:2px solid transparent;transition:.25s;font-size:.95rem}
-  .opt:hover{border-color:var(--accent)}
-  .opt.correct{background:rgba(52,211,153,.2);border-color:var(--green)}
-  .opt.wrong{background:rgba(248,113,113,.2);border-color:var(--red)}
-  .opt.disabled{pointer-events:none;opacity:.85}
-  .opt .mark{float:right;font-weight:800}
-  .explain{display:none;margin-top:12px;padding:14px;background:rgba(56,189,248,.1);border-left:4px solid var(--accent);border-radius:8px;font-size:.9rem}
-  .explain.show{display:block;animation:fadeUp .4s}
-  .explain b{color:var(--green)}
-  
-  .score-box{text-align:center;padding:24px;background:var(--card2);border-radius:16px;margin-top:10px}
-  .score-box .big{font-size:3rem;font-weight:800;color:var(--green)}
-  .btn{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#0f172a;border:none;padding:14px 32px;border-radius:12px;font-weight:700;font-size:1rem;cursor:pointer;transition:.3s;margin:6px;display:inline-block;text-decoration:none}
-  .btn:hover{transform:scale(1.05);box-shadow:0 8px 25px rgba(56,189,248,.4)}
-  .btn.ghost{background:transparent;border:2px solid var(--accent);color:var(--accent)}
-  
-  .pdf-wrap{position:relative;width:100%;height:600px;border-radius:12px;overflow:hidden;border:2px solid #334155;background:#0b1120;margin-top:14px}
-  .pdf-wrap iframe{width:100%;height:100%;border:none}
-  .pdf-actions{text-align:center;margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-  
-  .progress-wrap{position:fixed;top:0;left:0;height:3px;width:100%;background:transparent;z-index:200}
-  .progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .1s}
-  
-  footer{text-align:center;padding:40px 20px;color:var(--muted);border-top:1px solid #334155;font-size:.9rem}
-  
-  @media(max-width:600px){
-    header h1{font-size:1.8rem}
-    .section-title{font-size:1.35rem}
-    .card{padding:18px}
-    .quiz{padding:18px}
-    .pdf-wrap{height:420px}
-    .anim-toggle{width:44px;height:44px;font-size:1.1rem;bottom:14px;right:14px}
+  header h1 { margin: 0 0 8px; font-size: 2em; }
+  header p { margin: 0; opacity: 0.9; font-size: 0.95em; }
+
+  h2 { color: var(--biru); font-size: 1.5em; margin: 40px 0 12px;
+       padding-bottom: 8px; border-bottom: 2px solid #e3ecf7; }
+  h3 { color: #357ABD; font-size: 1.15em; margin: 28px 0 10px; }
+  h4 { color: #555; font-size: 1em; margin: 20px 0 8px; }
+  p { margin: 10px 0; }
+  ul, ol { padding-left: 22px; }
+  li { margin: 6px 0; }
+  strong { color: #1a252f; }
+  code { background: #eef4ff; padding: 2px 6px; border-radius: 4px;
+         font-size: 0.92em; color: #c0392b; }
+
+  table { width: 100%; border-collapse: collapse; margin: 14px 0;
+          font-size: 0.92em; background: white; border-radius: 10px;
+          overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+  th { background: var(--biru); color: white; padding: 10px 12px;
+       text-align: left; font-weight: 600; }
+  td { padding: 9px 12px; border-top: 1px solid #eef2f7; }
+  tr:nth-child(even) td { background: #f9fbfe; }
+
+  .note { background: #fff8e1; border-left: 4px solid var(--oranye);
+          padding: 12px 16px; border-radius: 6px; margin: 16px 0; font-size: 0.92em; }
+  .contoh { background: #eef9f0; border-left: 4px solid var(--hijau);
+            padding: 12px 16px; border-radius: 6px; margin: 16px 0; font-size: 0.92em; }
+  .rumus { background: #f0f4ff; border: 1px dashed var(--biru);
+           padding: 12px 16px; border-radius: 8px; text-align: center;
+           font-weight: 600; margin: 16px 0; color: #2c3e50; }
+
+  /* ============ ANIMASI ============ */
+  .anim-box {
+    background: #f8fafc; border-radius: 14px; padding: 20px 18px;
+    margin: 24px 0; border: 1px solid #e3ecf7; text-align: center;
+    box-shadow: 0 2px 10px rgba(74,144,226,0.06);
+  }
+  .anim-box .anim-title { font-size: 0.95em; font-weight: 600;
+                          color: var(--biru); margin: 0 0 4px; }
+  .anim-caption { font-size: 0.85em; color: #666; margin: 10px 0 0; line-height: 1.5; }
+  .btn-anim {
+    display: inline-block; margin-top: 14px; background: var(--biru);
+    color: #fff; border: none; padding: 9px 22px; border-radius: 8px;
+    cursor: pointer; font-size: 13px; font-weight: 600;
+    transition: transform .2s, background .2s;
+  }
+  .btn-anim:hover { background: #357ABD; transform: translateY(-2px); }
+  .btn-anim:active { transform: translateY(0); }
+
+  .mol-row { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 10px; }
+  .mol-card { text-align: center; flex: 1 1 130px; max-width: 170px; }
+  .mol-card p { font-size: 0.78em; margin: 6px 0 0; color: #555; line-height: 1.4; }
+  .mol-card strong { color: #333; font-size: 1.05em; }
+
+  .legend { display: flex; justify-content: center; gap: 16px;
+            flex-wrap: wrap; font-size: 0.75em; margin-top: 12px; color: #666; }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+
+  .dipol-row { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 16px; }
+  .dipol-card { text-align: center; flex: 1 1 180px; }
+  .dipol-card p { font-size: 0.78em; margin: 6px 0 0; color: #555; line-height: 1.4; }
+  .resultan { font-weight: 700; font-size: 0.95em; }
+  .resultan.nol { color: var(--hijau); }
+  .resultan.ada { color: var(--merah); }
+
+  /* ============ KUIS ============ */
+  .kuis-section { margin-top: 40px; }
+  .kuis-card {
+    background: white; border-radius: 16px; padding: 24px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    border: 1px solid #e8eef7; margin-top: 20px;
+  }
+  .kuis-header {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 10px; margin-bottom: 16px;
+  }
+  .kuis-progress {
+    font-size: 0.85em; color: #666; font-weight: 600;
+    background: #eef4ff; padding: 4px 12px; border-radius: 20px;
+  }
+  .kuis-score {
+    font-size: 0.85em; font-weight: 700; color: var(--hijau);
+    background: #eef9f0; padding: 4px 12px; border-radius: 20px;
+  }
+  .soal-text {
+    font-size: 1.05em; font-weight: 600; color: #1a252f;
+    margin: 0 0 18px; line-height: 1.6;
+  }
+  .opsi-list { display: flex; flex-direction: column; gap: 10px; }
+  .opsi {
+    background: #f8fafc; border: 2px solid #e3ecf7;
+    padding: 12px 16px; border-radius: 10px; cursor: pointer;
+    font-size: 0.95em; transition: all .2s; text-align: left;
+    color: var(--gelap); font-family: inherit;
+  }
+  .opsi:hover:not(:disabled) { border-color: var(--biru); background: #eef4ff; }
+  .opsi:disabled { cursor: default; }
+  .opsi.benar { background: #eef9f0; border-color: var(--hijau); color: #27ae60; font-weight: 600; }
+  .opsi.salah { background: #fdeeee; border-color: var(--merah); color: var(--merah); }
+  .opsi.dim { opacity: 0.5; }
+
+  .pembahasan {
+    background: #f0f7ff; border-left: 4px solid var(--biru);
+    padding: 14px 16px; border-radius: 6px; margin-top: 16px;
+    font-size: 0.92em; line-height: 1.6; display: none;
+  }
+  .pembahasan strong { color: var(--biru); }
+
+  .kuis-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 20px; }
+  .btn-kuis {
+    background: var(--biru); color: white; border: none;
+    padding: 10px 24px; border-radius: 8px; cursor: pointer;
+    font-size: 14px; font-weight: 600; transition: all .2s;
+  }
+  .btn-kuis:hover:not(:disabled) { background: #357ABD; transform: translateY(-2px); }
+  .btn-kuis:disabled { background: #ccc; cursor: not-allowed; }
+  .btn-kuis.secondary { background: #e3ecf7; color: var(--biru); }
+  .btn-kuis.secondary:hover:not(:disabled) { background: #d0e0f5; }
+
+  .kuis-result {
+    text-align: center; padding: 30px 20px; display: none;
+  }
+  .kuis-result h3 { font-size: 1.4em; color: var(--biru); margin: 0 0 10px; }
+  .kuis-result .big-score {
+    font-size: 3em; font-weight: 800; color: var(--hijau);
+    margin: 10px 0; line-height: 1;
+  }
+  .kuis-result p { color: #666; margin: 6px 0; }
+
+  /* ============ PDF ============ */
+  .pdf-box {
+    background: white; border-radius: 16px; padding: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    border: 1px solid #e8eef7; margin-top: 20px;
+  }
+  .pdf-box iframe {
+    width: 100%; height: 600px; border: none; border-radius: 10px;
+    background: #f8fafc;
+  }
+  .pdf-note {
+    font-size: 0.85em; color: #666; text-align: center;
+    margin-top: 12px; padding: 10px; background: #fff8e1;
+    border-radius: 8px;
+  }
+  .pdf-note a { color: var(--biru); font-weight: 600; }
+
+  footer {
+    text-align: center; padding: 30px 20px; color: #999;
+    font-size: 0.85em; border-top: 1px solid #e3ecf7; margin-top: 40px;
+  }
+
+  @media (max-width: 600px) {
+    .container { padding: 16px 14px 40px; }
+    header { padding: 30px 16px 20px; }
+    header h1 { font-size: 1.5em; }
+    h2 { font-size: 1.25em; }
+    .anim-box { padding: 14px 12px; }
+    .mol-card { flex: 1 1 100px; max-width: 130px; }
+    table { font-size: 0.82em; }
+    th, td { padding: 7px 8px; }
+    .kuis-card { padding: 16px; }
+    .soal-text { font-size: 0.98em; }
+    .opsi { font-size: 0.9em; padding: 10px 12px; }
+    .pdf-box iframe { height: 400px; }
   }
 </style>
 </head>
 <body>
 
-<div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
-
-<button class="anim-toggle" id="animToggle" onclick="toggleAnim()" title="Pause/Play animasi">⏸️</button>
-
 <header>
   <h1>⚗️ Kimia Kelas XI</h1>
-  <p>Rangkuman Materi Sumatif Akhir Semester Ganjil</p>
-  <div class="badge">TP 2026/2027 · 30 Soal Pilihan Ganda</div>
+  <p>Rangkuman Materi Sumatif Akhir Semester Ganjil · TP 2026/2027 · 30 Soal Pilihan Ganda</p>
 </header>
-
-<nav id="nav">
-  <a href="#bab1">Ikatan Kimia</a>
-  <a href="#bab2">VSEPR & Molekul</a>
-  <a href="#bab3">Hidrokarbon</a>
-  <a href="#bab4">Stoikiometri</a>
-  <a href="#pdf">📄 Kisi-Kisi</a>
-  <a href="#kuis">🧠 Kuis</a>
-</nav>
 
 <div class="container">
 
-<!-- ================= BAB 1 ================= -->
-<section id="bab1">
-  <h2 class="section-title"><span class="num">1</span> Kestabilan Atom & Ikatan Kimia</h2>
+  <!-- ============================================================ -->
+  <!-- 1. KESTABILAN ATOM & IKATAN KIMIA                            -->
+  <!-- ============================================================ -->
+  <h2>1. Kestabilan Atom & Ikatan Kimia</h2>
 
-  <div class="card">
-    <h3>A. Kestabilan Atom & Aturan Oktet</h3>
-    <p>Atom-atom di alam jarang berdiri sendiri; mereka cenderung <b>bereaksi</b> untuk mencapai keadaan stabil. Atom dikatakan stabil jika jumlah elektron valensinya memenuhi aturan oktet/duplet seperti gas mulia (He, Ne, Ar, Kr, Xe, Rn) yang bersifat <b>inert</b> (sukar bereaksi).</p>
-    <ul>
-      <li><b>Aturan duplet</b> — elektron valensi 2 (contoh: He, H).</li>
-      <li><b>Aturan oktet</b> — elektron valensi 8 (contoh: Ne, Ar, Cl⁻, Na⁺).</li>
-    </ul>
-    <h4>Kecenderungan atom berdasarkan elektron valensi:</h4>
-    <div class="table-wrap">
-      <table>
-        <tr><th>Elektron Valensi</th><th>Sifat</th><th>Kecenderungan</th><th>Contoh</th></tr>
-        <tr><td>1 – 3</td><td>Logam</td><td>Melepas e⁻ → kation</td><td>Na, Mg, Al</td></tr>
-        <tr><td>4</td><td>Semilogam</td><td>Bisa lepas/terima (kovalen)</td><td>C, Si</td></tr>
-        <tr><td>5 – 7</td><td>Nonlogam</td><td>Menerima e⁻ → anion</td><td>N, O, F, Cl</td></tr>
-        <tr><td>8</td><td>Gas mulia</td><td>Sudah stabil</td><td>Ne, Ar</td></tr>
-      </table>
-    </div>
-    <div class="box info">
-      <b>Contoh analisis:</b><br>
-      • <b>Na (2,8,1)</b> → lepas 1 e⁻ → Na⁺ (2,8) = oktet<br>
-      • <b>Mg (2,8,2)</b> → lepas 2 e⁻ → Mg²⁺ (2,8) = oktet<br>
-      • <b>Cl (2,8,7)</b> → terima 1 e⁻ → Cl⁻ (2,8,8) = oktet<br>
-      • <b>O (2,6)</b> → terima 2 e⁻ → O²⁻ (2,8) = oktet
-    </div>
-    <div class="svg-wrap">
-      <svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg">
-        <!-- Na atom -->
-        <circle cx="90" cy="100" r="55" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 4" class="anim-spin" style="transform-origin:90px 100px"/>
-        <circle cx="90" cy="100" r="30" fill="rgba(56,189,248,.25)" stroke="#38bdf8" class="anim-pulse" style="transform-origin:90px 100px"/>
-        <text x="90" y="98" text-anchor="middle" fill="#38bdf8" font-size="16" font-weight="bold">Na</text>
-        <text x="90" y="114" text-anchor="middle" fill="#e2e8f0" font-size="11">2,8,1</text>
-        <circle cx="90" cy="45" r="5" fill="#fbbf24" class="anim-glow"/>
-        <text x="90" y="185" text-anchor="middle" fill="#94a3b8" font-size="12">Atom Na (tidak stabil)</text>
-        
-        <!-- Electron moving from Na to Cl -->
-        <path d="M120 100 Q 200 40 290 100" stroke="none" fill="none" id="ePath"/>
-        <circle r="5" fill="#fbbf24" class="anim-glow">
-          <animateMotion dur="2.5s" repeatCount="indefinite" path="M120 100 Q 200 40 290 100"/>
-        </circle>
-        <text x="205" y="40" text-anchor="middle" fill="#fbbf24" font-size="13" font-weight="bold" class="anim-fade">–1 e⁻</text>
-        
-        <!-- Na+ -->
-        <circle cx="290" cy="100" r="55" fill="none" stroke="#34d399" stroke-width="2" stroke-dasharray="4 4" class="anim-spin" style="transform-origin:290px 100px; animation-duration:6s"/>
-        <circle cx="290" cy="100" r="30" fill="rgba(52,211,153,.25)" stroke="#34d399"/>
-        <text x="290" y="98" text-anchor="middle" fill="#34d399" font-size="16" font-weight="bold">Na⁺</text>
-        <text x="290" y="114" text-anchor="middle" fill="#e2e8f0" font-size="11">2,8</text>
-        <text x="290" y="185" text-anchor="middle" fill="#94a3b8" font-size="12">Ion Na⁺ (oktet, stabil)</text>
-        
-        <!-- Cl- -->
-        <circle cx="430" cy="100" r="55" fill="none" stroke="#a78bfa" stroke-width="2" stroke-dasharray="4 4" class="anim-spin" style="transform-origin:430px 100px; animation-duration:7s"/>
-        <circle cx="430" cy="100" r="30" fill="rgba(167,139,250,.25)" stroke="#a78bfa" class="anim-pulse" style="transform-origin:430px 100px"/>
-        <text x="430" y="98" text-anchor="middle" fill="#a78bfa" font-size="16" font-weight="bold">Cl⁻</text>
-        <text x="430" y="114" text-anchor="middle" fill="#e2e8f0" font-size="11">2,8,8</text>
-        <text x="430" y="185" text-anchor="middle" fill="#94a3b8" font-size="12">Ion Cl⁻ (oktet, stabil)</text>
-      </svg>
-      <div class="svg-cap">🎬 Animasi: atom Na melepas 1 e⁻ (bergerak menuju Cl) → Na⁺; Cl menerima e⁻ → Cl⁻. Keduanya stabil.</div>
-    </div>
+  <h3>A. Kestabilan Atom & Aturan Oktet</h3>
+  <p>Atom-atom di alam jarang berdiri sendiri; mereka cenderung bereaksi untuk mencapai keadaan stabil. Atom dikatakan stabil jika jumlah elektron valensinya memenuhi aturan oktet/duplet seperti gas mulia (He, Ne, Ar, Kr, Xe, Rn) yang bersifat inert (sukar bereaksi).</p>
+  <ul>
+    <li><strong>Aturan duplet</strong> — elektron valensi 2 (contoh: He, H).</li>
+    <li><strong>Aturan oktet</strong> — elektron valensi 8 (contoh: Ne, Ar, Cl⁻, Na⁺).</li>
+  </ul>
+
+  <h4>Kecenderungan atom berdasarkan elektron valensi:</h4>
+  <table>
+    <tr><th>Elektron Valensi</th><th>Sifat</th><th>Kecenderungan</th><th>Contoh</th></tr>
+    <tr><td>1 – 3</td><td>Logam</td><td>Melepas e⁻ → kation</td><td>Na, Mg, Al</td></tr>
+    <tr><td>4</td><td>Semilogam</td><td>Bisa lepas/terima (kovalen)</td><td>C, Si</td></tr>
+    <tr><td>5 – 7</td><td>Nonlogam</td><td>Menerima e⁻ → anion</td><td>N, O, F, Cl</td></tr>
+    <tr><td>8</td><td>Gas mulia</td><td>Sudah stabil</td><td>Ne, Ar</td></tr>
+  </table>
+
+  <p><strong>Contoh analisis:</strong></p>
+  <ul>
+    <li>Na (2,8,1) → lepas 1 e⁻ → Na⁺ (2,8) = oktet</li>
+    <li>Mg (2,8,2) → lepas 2 e⁻ → Mg²⁺ (2,8) = oktet</li>
+    <li>Cl (2,8,7) → terima 1 e⁻ → Cl⁻ (2,8,8) = oktet</li>
+    <li>O (2,6) → terima 2 e⁻ → O²⁻ (2,8) = oktet</li>
+  </ul>
+
+  <!-- ANIMASI 1 -->
+  <div class="anim-box">
+    <p class="anim-title">🎬 Animasi: Transfer Elektron Na → Cl</p>
+    <svg viewBox="0 0 500 200" width="100%" id="svg-transfer">
+      <circle id="atom-na" cx="100" cy="100" r="45" fill="#4A90E2" opacity="0.15" stroke="#4A90E2" stroke-width="2"/>
+      <text x="100" y="105" text-anchor="middle" font-size="20" font-weight="bold" fill="#4A90E2">Na</text>
+      <text id="label-na" x="100" y="170" text-anchor="middle" font-size="14" font-weight="bold" fill="#4A90E2" opacity="0">Na⁺</text>
+      <circle id="elektron-na" cx="145" cy="100" r="7" fill="#F5A623"/>
+      <circle id="atom-cl" cx="400" cy="100" r="55" fill="#7ED321" opacity="0.15" stroke="#7ED321" stroke-width="2"/>
+      <text x="400" y="105" text-anchor="middle" font-size="20" font-weight="bold" fill="#7ED321">Cl</text>
+      <text id="label-cl" x="400" y="180" text-anchor="middle" font-size="14" font-weight="bold" fill="#7ED321" opacity="0">Cl⁻</text>
+      <circle cx="345" cy="100" r="7" fill="#F5A623" opacity="0.3"/>
+    </svg>
+    <p class="anim-caption">Na (2,8,1) melepas 1 e⁻ → Na⁺ | Cl (2,8,7) menerima 1 e⁻ → Cl⁻</p>
+    <button onclick="playTransferElektron()" class="btn-anim">▶ Putar Animasi</button>
   </div>
 
-  <div class="card">
-    <h3>B. Pembentukan Ikatan Kimia</h3>
-    <p>Ikatan kimia terbentuk karena adanya <b>gaya tarik-menarik</b> antar atom/ion. Ada beberapa jenis:</p>
-    <div class="table-wrap">
-      <table>
-        <tr><th>Jenis Ikatan</th><th>Terbentuk antara</th><th>Proses</th><th>Contoh</th></tr>
-        <tr><td>Ion</td><td>Logam + nonlogam</td><td>Transfer elektron</td><td>NaCl, MgCl₂, K₂O</td></tr>
-        <tr><td>Kovalen</td><td>Nonlogam + nonlogam</td><td>Pemakaian bersama e⁻</td><td>H₂, Cl₂, CH₄</td></tr>
-        <tr><td>Kovalen polar</td><td>Nonlogam beda keelektronegatifan</td><td>e⁻ tertarik ke atom lebih elektronegatif</td><td>HCl, H₂O, NH₃</td></tr>
-        <tr><td>Kovalen nonpolar</td><td>Nonlogam sejenis</td><td>e⁻ dipakai bersama merata</td><td>H₂, Cl₂, O₂, CH₄</td></tr>
-        <tr><td>Logam</td><td>Antar atom logam</td><td>Lautan elektron</td><td>Fe, Cu, Al</td></tr>
-      </table>
-    </div>
-    <h4>Contoh struktur Lewis:</h4>
-    <div class="svg-wrap">
-      <svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg" font-family="Courier New,monospace">
-        <!-- NaCl -->
-        <g transform="translate(70,60)">
-          <text x="0" y="0" fill="#38bdf8" font-size="20" font-weight="bold">Na</text>
-          <text x="40" y="0" fill="#fbbf24" font-size="16">[</text>
-          <text x="55" y="0" fill="#a78bfa" font-size="20" font-weight="bold">Cl</text>
-          <text x="90" y="0" fill="#fbbf24" font-size="16">]⁻</text>
-          <text x="42" y="-12" fill="#fbbf24" font-size="14" class="anim-float">⁺</text>
-          <text x="20" y="40" text-anchor="middle" fill="#94a3b8" font-size="12">NaCl (Ion)</text>
-        </g>
-        <!-- HCl -->
-        <g transform="translate(240,60)">
-          <text x="0" y="0" fill="#38bdf8" font-size="20" font-weight="bold">H</text>
-          <line x1="22" y1="-6" x2="45" y2="-6" stroke="#e2e8f0" stroke-width="2" class="anim-dash"/>
-          <line x1="22" y1="6" x2="45" y2="6" stroke="#e2e8f0" stroke-width="2" class="anim-dash"/>
-          <text x="50" y="0" fill="#a78bfa" font-size="20" font-weight="bold">Cl</text>
-          <text x="35" y="40" text-anchor="middle" fill="#94a3b8" font-size="12">HCl (Kovalen polar)</text>
-        </g>
-        <!-- Cl2 -->
-        <g transform="translate(400,60)">
-          <text x="0" y="0" fill="#a78bfa" font-size="20" font-weight="bold">Cl</text>
-          <line x1="28" y1="-6" x2="55" y2="-6" stroke="#e2e8f0" stroke-width="2" class="anim-dash"/>
-          <line x1="28" y1="6" x2="55" y2="6" stroke="#e2e8f0" stroke-width="2" class="anim-dash"/>
-          <text x="60" y="0" fill="#a78bfa" font-size="20" font-weight="bold">Cl</text>
-          <text x="44" y="40" text-anchor="middle" fill="#94a3b8" font-size="12">Cl₂ (Kovalen nonpolar)</text>
-        </g>
-        <!-- H2O -->
-        <g transform="translate(150,150)">
-          <text x="0" y="0" fill="#38bdf8" font-size="18" font-weight="bold">H</text>
-          <line x1="20" y1="-4" x2="40" y2="10" stroke="#e2e8f0" stroke-width="2" class="anim-dash"/>
-          <text x="45" y="20" fill="#f87171" font-size="20" font-weight="bold">O</text>
-          <line x1="40" y1="-2" x2="75" y2="-15" stroke="#e2e8f0" stroke-width="2" class="anim-dash"/>
-          <text x="80" y="-8" fill="#38bdf8" font-size="18" font-weight="bold">H</text>
-          <text x="50" y="55" text-anchor="middle" fill="#94a3b8" font-size="12">H₂O (Kovalen polar, bengkok)</text>
-        </g>
-        <!-- CH4 -->
-        <g transform="translate(360,150)">
-          <text x="20" y="0" fill="#38bdf8" font-size="18" font-weight="bold">H</text>
-          <line x1="30" y1="8" x2="40" y2="25" stroke="#e2e8f0" stroke-width="2" class="anim-dash"/>
-          <text x="45" y="35" fill="#e2e8f0" font-size="20" font-weight="bold">C</text>
-          <line x1="35" y1="42" x2="20" y2="58" stroke="#e2e8f0" stroke-width="2" class="anim-dash"/>
-          <line x1="60" y1="42" x2="75" y2="58" stroke="#e2e8f0" stroke-width="2" class="anim-dash"/>
-          <line x1="50" y1="30" x2="65" y2="15" stroke="#e2e8f0" stroke-width="2" class="anim-dash"/>
-          <text x="0" y="70" fill="#38bdf8" font-size="18" font-weight="bold">H</text>
-          <text x="80" y="70" fill="#38bdf8" font-size="18" font-weight="bold">H</text>
-          <text x="65" y="10" fill="#38bdf8" font-size="18" font-weight="bold">H</text>
-          <text x="50" y="90" text-anchor="middle" fill="#94a3b8" font-size="12">CH₄ (Kovalen nonpolar)</text>
-        </g>
-      </svg>
-      <div class="svg-cap">🎬 Animasi: garis ikatan bergerak (dash) menunjukkan pasangan elektron yang dipakai bersama</div>
-    </div>
-  </div>
+  <h3>B. Pembentukan Ikatan Kimia</h3>
+  <p>Ikatan kimia terbentuk karena adanya gaya tarik-menarik antar atom/ion. Ada beberapa jenis:</p>
+  <table>
+    <tr><th>Jenis Ikatan</th><th>Terbentuk antara</th><th>Proses</th><th>Contoh</th></tr>
+    <tr><td>Ion</td><td>Logam + nonlogam</td><td>Transfer elektron</td><td>NaCl, MgCl₂, K₂O</td></tr>
+    <tr><td>Kovalen</td><td>Nonlogam + nonlogam</td><td>Pemakaian bersama e⁻</td><td>H₂, Cl₂, CH₄</td></tr>
+    <tr><td>Kovalen polar</td><td>Nonlogam beda keelektronegatifan</td><td>e⁻ tertarik ke atom lebih elektronegatif</td><td>HCl, H₂O, NH₃</td></tr>
+    <tr><td>Kovalen nonpolar</td><td>Nonlogam sejenis</td><td>e⁻ dipakai bersama merata</td><td>H₂, Cl₂, O₂, CH₄</td></tr>
+    <tr><td>Logam</td><td>Antar atom logam</td><td>Lautan elektron</td><td>Fe, Cu, Al</td></tr>
+  </table>
 
-  <div class="card">
-    <h3>C. Sifat Fisika Senyawa Ion vs Kovalen</h3>
-    <p>Perbedaan jenis ikatan menyebabkan perbedaan sifat fisika yang mencolok:</p>
-    <div class="table-wrap">
-      <table>
-        <tr><th>Sifat</th><th>Senyawa Ion</th><th>Senyawa Kovalen</th></tr>
-        <tr><td>Daya hantar listrik</td><td>Menghantar (lelehan/larutan)</td><td>Tidak (kecuali asam/basa/garam)</td></tr>
-        <tr><td>Titik leleh/didih</td><td>Tinggi (ratusan–ribuan °C)</td><td>Rendah (puluhan °C)</td></tr>
-        <tr><td>Kelarutan dalam air</td><td>Umumnya larut</td><td>Umumnya tidak larut</td></tr>
-        <tr><td>Wujud (suhu kamar)</td><td>Padat/kristal</td><td>Gas/cair/padat lunak</td></tr>
-        <tr><td>Kekerasan</td><td>Keras & getas</td><td>Lunak</td></tr>
-      </table>
-    </div>
-    <div class="box tip">
-      <b>Alasan:</b> senyawa ion punya <b>gaya elektrostatik kuat</b> antar ion → titik leleh tinggi. Senyawa kovalen hanya punya <b>gaya antarmolekul lemah</b> → titik leleh rendah.
-    </div>
-    <div class="svg-wrap">
-      <svg viewBox="0 0 500 180" xmlns="http://www.w3.org/2000/svg">
-        <text x="125" y="20" text-anchor="middle" fill="#38bdf8" font-size="14" font-weight="bold">Kristal Ion (NaCl)</text>
-        <g transform="translate(50,50)">
-          <circle cx="0" cy="0" r="14" fill="#a78bfa" class="anim-pulse" style="transform-origin:0px 0px"/><text x="0" y="5" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="bold">Na⁺</text>
-          <circle cx="40" cy="0" r="18" fill="#38bdf8" class="anim-pulse" style="transform-origin:40px 0px; animation-delay:.3s"/><text x="40" y="5" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="bold">Cl⁻</text>
-          <circle cx="80" cy="0" r="14" fill="#a78bfa" class="anim-pulse" style="transform-origin:80px 0px; animation-delay:.6s"/><text x="80" y="5" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="bold">Na⁺</text>
-          <circle cx="0" cy="40" r="18" fill="#38bdf8" class="anim-pulse" style="transform-origin:0px 40px; animation-delay:.9s"/><text x="0" y="45" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="bold">Cl⁻</text>
-          <circle cx="40" cy="40" r="14" fill="#a78bfa" class="anim-pulse" style="transform-origin:40px 40px; animation-delay:1.2s"/><text x="40" y="45" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="bold">Na⁺</text>
-          <circle cx="80" cy="40" r="18" fill="#38bdf8" class="anim-pulse" style="transform-origin:80px 40px; animation-delay:1.5s"/><text x="80" y="45" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="bold">Cl⁻</text>
-          <circle cx="0" cy="80" r="14" fill="#a78bfa" class="anim-pulse" style="transform-origin:0px 80px; animation-delay:1.8s"/><text x="0" y="85" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="bold">Na⁺</text>
-          <circle cx="40" cy="80" r="18" fill="#38bdf8" class="anim-pulse" style="transform-origin:40px 80px; animation-delay:2.1s"/><text x="40" y="85" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="bold">Cl⁻</text>
-          <circle cx="80" cy="80" r="14" fill="#a78bfa" class="anim-pulse" style="transform-origin:80px 80px; animation-delay:2.4s"/><text x="80" y="85" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="bold">Na⁺</text>
-        </g>
-        <text x="375" y="20" text-anchor="middle" fill="#a78bfa" font-size="14" font-weight="bold">Molekul Kovalen (H₂O)</text>
-        <g transform="translate(310,80)" class="anim-float">
-          <text x="0" y="0" fill="#38bdf8" font-size="18" font-weight="bold">H</text>
-          <line x1="20" y1="-4" x2="40" y2="10" stroke="#e2e8f0" stroke-width="2"/>
-          <text x="45" y="20" fill="#f87171" font-size="20" font-weight="bold">O</text>
-          <line x1="40" y1="-2" x2="75" y2="-15" stroke="#e2e8f0" stroke-width="2"/>
-          <text x="80" y="-8" fill="#38bdf8" font-size="18" font-weight="bold">H</text>
-        </g>
-        <g transform="translate(310,130)" class="anim-float" style="animation-delay:1.5s">
-          <text x="0" y="0" fill="#38bdf8" font-size="18" font-weight="bold">H</text>
-          <line x1="20" y1="-4" x2="40" y2="10" stroke="#e2e8f0" stroke-width="2"/>
-          <text x="45" y="20" fill="#f87171" font-size="20" font-weight="bold">O</text>
-          <line x1="40" y1="-2" x2="75" y2="-15" stroke="#e2e8f0" stroke-width="2"/>
-          <text x="80" y="-8" fill="#38bdf8" font-size="18" font-weight="bold">H</text>
-        </g>
-      </svg>
-      <div class="svg-cap">🎬 Animasi: ion berdenyut dalam kisi kristal (kuat), molekul kovalen mengambang bebas (lemah)</div>
-    </div>
-  </div>
-</section>
+  <h4>Contoh struktur Lewis:</h4>
+  <p>🎬 Animasi: garis ikatan bergerak (dash) menunjukkan pasangan elektron yang dipakai bersama</p>
 
-<!-- ================= BAB 2 ================= -->
-<section id="bab2">
-  <h2 class="section-title"><span class="num">2</span> Struktur Lewis, VSEPR & Kepolaran</h2>
+  <h3>C. Sifat Fisika Senyawa Ion vs Kovalen</h3>
+  <p>Perbedaan jenis ikatan menyebabkan perbedaan sifat fisika yang mencolok:</p>
+  <table>
+    <tr><th>Sifat</th><th>Senyawa Ion</th><th>Senyawa Kovalen</th></tr>
+    <tr><td>Daya hantar listrik</td><td>Menghantar (lelehan/larutan)</td><td>Tidak (kecuali asam/basa/garam)</td></tr>
+    <tr><td>Titik leleh/didih</td><td>Tinggi (ratusan–ribuan °C)</td><td>Rendah (puluhan °C)</td></tr>
+    <tr><td>Kelarutan dalam air</td><td>Umumnya larut</td><td>Umumnya tidak larut</td></tr>
+    <tr><td>Wujud (suhu kamar)</td><td>Padat/kristal</td><td>Gas/cair/padat lunak</td></tr>
+    <tr><td>Kekerasan</td><td>Keras & getas</td><td>Lunak</td></tr>
+  </table>
+  <div class="note"><strong>Alasan:</strong> senyawa ion punya gaya elektrostatik kuat antar ion → titik leleh tinggi. Senyawa kovalen hanya punya gaya antarmolekul lemah → titik leleh rendah.</div>
 
-  <div class="card">
-    <h3>A. Struktur Lewis & Domain Elektron</h3>
-    <p><b>Struktur Lewis</b> adalah representasi elektron valensi dalam molekul. Elektron valensi ditulis sebagai titik (•) atau silang (×), sedangkan <b>pasangan elektron ikatan (PEI)</b> ditulis sebagai garis (—).</p>
-    <h4>Langkah menggambar struktur Lewis:</h4>
-    <ol>
-      <li>Tentukan jumlah elektron valensi total.</li>
-      <li>Tentukan atom pusat (biasanya atom paling elektronegatif/paling sedikit).</li>
-      <li>Hubungkan atom pusat dengan atom lain memakai PEI.</li>
-      <li>Lengkapi oktet atom lain dengan PEB.</li>
-      <li>Jika elektron kurang, buat ikatan rangkap dua/tiga.</li>
-    </ol>
-    <div class="box tip">
-      <b>Domain elektron</b> = PEI + PEB di sekitar atom pusat.<br>
-      Contoh: H₂O punya 2 PEI + 2 PEB = <b>4 domain elektron</b>.
-    </div>
-    <div class="svg-wrap">
-      <svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg" font-family="Courier New,monospace">
-        <!-- H2O Lewis -->
-        <g transform="translate(80,100)">
-          <text x="0" y="0" fill="#38bdf8" font-size="18" font-weight="bold">H</text>
-          <line x1="20" y1="-4" x2="38" y2="8" stroke="#e2e8f0" stroke-width="2" class="anim-dash"/>
-          <text x="42" y="18" fill="#f87171" font-size="20" font-weight="bold">O</text>
-          <circle cx="42" cy="22" r="2" fill="#fbbf24" class="anim-pulse" style="transform-origin:42px 22px"/>
-          <circle cx="48" cy="22" r="2" fill="#fbbf24" class="anim-pulse" style="transform-origin:48px 22px; animation-delay:.2s"/>
-          <circle cx="42" cy="28" r="2" fill="#fbbf24" class="anim-pulse" style="transform-origin:42px 28px; animation-delay:.4s"/>
-          <circle cx="48" cy="28" r="2" fill="#fbbf24" class="anim-pulse" style="transform-origin:48px 28px; animation-delay:.6s"/>
-          <line x1="36" y1="-2" x2="65" y2="-18" stroke="#e2e8f0" stroke-width="2" class="anim-dash"/>
-          <text x="70" y="-12" fill="#38bdf8" font-size="18" font-weight="bold">H</text>
-          <text x="42" y="70" text-anchor="middle" fill="#94a3b8" font-size="12">H₂O · 2 PEI + 2 PEB</text>
-        </g>
-        <!-- CO2 Lewis -->
-        <g transform="translate(250,100)">
-          <text x="0" y="0" fill="#f87171" font-size="20" font-weight="bold">O</text>
-          <line x1="20" y1="-6" x2="40" y2="-6" stroke="#e2e8f0" stroke-width="2" class="anim-dash"/>
-          <line x1="20" y1="0" x2="40" y2="0" stroke="#e2e8f0" stroke-width="2" class="anim-dash"/>
-          <text x="45" y="6" fill="#e2e8f0" font-size="20" font-weight="bold">C</text>
-          <line x1="70" y1="-6" x2="90" y2="-6" stroke="#e2e8f0" stroke-width="2" class="anim-dash"/>
-          <line x1="70" y1="0" x2="90" y2="0" stroke="#e2e8f0" stroke-width="2" class="anim-dash"/>
-          <text x="95" y="6" fill="#f87171" font-size="20" font-weight="bold">O</text>
-          <text x="55" y="70" text-anchor="middle" fill="#94a3b8" font-size="12">CO₂ · 2 domain (linear)</text>
-        </g>
-        <!-- NH3 -->
-        <g transform="translate(390,80)">
-          <text x="0" y="0" fill="#38bdf8" font-size="16" font-weight="bold">H</text>
-          <line x1="16" y1="4" x2="30" y2="18" stroke="#e2e8f0" stroke-width="2" class="anim-dash"/>
-          <text x="35" y="26" fill="#a78bfa" font-size="20" font-weight="bold">N</text>
-          <circle cx="35" cy="32" r="2" fill="#fbbf24" class="anim-pulse" style="transform-origin:35px 32px"/>
-          <circle cx="41" cy="32" r="2" fill="#fbbf24" class="anim-pulse" style="transform-origin:41px 32px; animation-delay:.3s"/>
-          <line x1="58" y1="26" x2="72" y2="10" stroke="#e2e8f0" stroke-width="2" class="anim-dash"/>
-          <text x="76" y="4" fill="#38bdf8" font-size="16" font-weight="bold">H</text>
-          <line x1="45" y1="48" x2="45" y2="68" stroke="#e2e8f0" stroke-width="2" class="anim-dash"/>
-          <text x="38" y="82" fill="#38bdf8" font-size="16" font-weight="bold">H</text>
-          <text x="45" y="120" text-anchor="middle" fill="#94a3b8" font-size="12">NH₃ · 3 PEI + 1 PEB</text>
-        </g>
-      </svg>
-      <div class="svg-cap">🎬 Animasi: PEB (titik kuning) berdenyut; ikatan bergerak menunjukkan elektron bersama</div>
-    </div>
-  </div>
+  <!-- ============================================================ -->
+  <!-- 2. STRUKTUR LEWIS, VSEPR & KEPOLARAN                         -->
+  <!-- ============================================================ -->
+  <h2>2. Struktur Lewis, VSEPR & Kepolaran</h2>
 
-  <div class="card">
-    <h3>B. Teori VSEPR — Bentuk Molekul</h3>
-    <p><b>VSEPR</b> (<i>Valence Shell Electron Pair Repulsion</i>) menyatakan bahwa pasangan elektron di sekitar atom pusat saling <b>tolak-menolak</b> sehingga menempati posisi yang paling berjauhan.</p>
-    <p>Notasi: <b>AXₙEₘ</b> — A = atom pusat, X = PEI, E = PEB.</p>
-    <div class="table-wrap">
-      <table>
-        <tr><th>PEI</th><th>PEB</th><th>Bentuk Molekul</th><th>Sudut</th><th>Contoh</th></tr>
-        <tr><td>2</td><td>0</td><td>Linear</td><td>180°</td><td>CO₂, BeCl₂</td></tr>
-        <tr><td>3</td><td>0</td><td>Trigonal planar</td><td>120°</td><td>BF₃</td></tr>
-        <tr><td>2</td><td>1</td><td>Bengkok/V-shaped</td><td>&lt;120°</td><td>SO₂</td></tr>
-        <tr><td>4</td><td>0</td><td>Tetrahedral</td><td>109,5°</td><td>CH₄</td></tr>
-        <tr><td>3</td><td>1</td><td>Piramida trigonal</td><td>107°</td><td>NH₃</td></tr>
-        <tr><td>2</td><td>2</td><td>Bengkok</td><td>104,5°</td><td>H₂O</td></tr>
-        <tr><td>5</td><td>0</td><td>Bipiramida trigonal</td><td>90°/120°</td><td>PCl₅</td></tr>
-        <tr><td>6</td><td>0</td><td>Oktahedral</td><td>90°</td><td>SF₆</td></tr>
-      </table>
-    </div>
-    <div class="box warn">
-      <b>Pengaruh PEB:</b> PEB mendorong PEI lebih kuat → sudut ikatan mengecil:<br>
-      CH₄ (109,5°) &gt; NH₃ (107°) &gt; H₂O (104,5°)
-    </div>
-    <div class="svg-wrap">
-      <svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg">
-        <!-- Linear -->
-        <g transform="translate(60,80)">
-          <circle cx="0" cy="0" r="12" fill="#a78bfa" class="anim-pulse" style="transform-origin:0px 0px"/><circle cx="45" cy="0" r="16" fill="#38bdf8"/><text x="45" y="5" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="bold">A</text><circle cx="90" cy="0" r="12" fill="#a78bfa" class="anim-pulse" style="transform-origin:90px 0px; animation-delay:.5s"/>
-          <line x1="12" y1="0" x2="29" y2="0" stroke="#e2e8f0" stroke-width="2"/>
-          <line x1="61" y1="0" x2="78" y2="0" stroke="#e2e8f0" stroke-width="2"/>
-          <text x="45" y="55" text-anchor="middle" fill="#34d399" font-size="12">Linear</text>
-        </g>
-        <!-- Trigonal planar (rotating) -->
-        <g transform="translate(180,80)">
-          <g class="anim-spin" style="transform-origin:0px 0px; animation-duration:6s">
-            <line x1="0" y1="0" x2="-25" y2="-20" stroke="#e2e8f0" stroke-width="2"/>
-            <line x1="0" y1="0" x2="25" y2="-20" stroke="#e2e8f0" stroke-width="2"/>
-            <line x1="0" y1="0" x2="0" y2="28" stroke="#e2e8f0" stroke-width="2"/>
-            <circle cx="-25" cy="-20" r="10" fill="#a78bfa"/><circle cx="25" cy="-20" r="10" fill="#a78bfa"/><circle cx="0" cy="28" r="10" fill="#a78bfa"/>
+  <h3>A. Struktur Lewis & Domain Elektron</h3>
+  <p>Struktur Lewis adalah representasi elektron valensi dalam molekul. Elektron valensi ditulis sebagai titik (•) atau silang (×), sedangkan pasangan elektron ikatan (PEI) ditulis sebagai garis (—).</p>
+  <h4>Langkah menggambar struktur Lewis:</h4>
+  <ol>
+    <li>Tentukan jumlah elektron valensi total.</li>
+    <li>Tentukan atom pusat (biasanya atom paling elektronegatif/paling sedikit).</li>
+    <li>Hubungkan atom pusat dengan atom lain memakai PEI.</li>
+    <li>Lengkapi oktet atom lain dengan PEB.</li>
+    <li>Jika elektron kurang, buat ikatan rangkap dua/tiga.</li>
+  </ol>
+  <p><strong>Domain elektron</strong> = PEI + PEB di sekitar atom pusat.</p>
+  <div class="contoh">Contoh: H₂O punya 2 PEI + 2 PEB = 4 domain elektron.</div>
+
+  <h3>B. Teori VSEPR — Bentuk Molekul</h3>
+  <p>VSEPR (Valence Shell Electron Pair Repulsion) menyatakan bahwa pasangan elektron di sekitar atom pusat saling tolak-menolak sehingga menempati posisi yang paling berjauhan.</p>
+  <p><strong>Notasi:</strong> AXₙEₘ — A = atom pusat, X = PEI, E = PEB.</p>
+  <table>
+    <tr><th>PEI</th><th>PEB</th><th>Bentuk Molekul</th><th>Sudut</th><th>Contoh</th></tr>
+    <tr><td>2</td><td>0</td><td>Linear</td><td>180°</td><td>CO₂, BeCl₂</td></tr>
+    <tr><td>3</td><td>0</td><td>Trigonal planar</td><td>120°</td><td>BF₃</td></tr>
+    <tr><td>2</td><td>1</td><td>Bengkok/V-shaped</td><td>&lt;120°</td><td>SO₂</td></tr>
+    <tr><td>4</td><td>0</td><td>Tetrahedral</td><td>109,5°</td><td>CH₄</td></tr>
+    <tr><td>3</td><td>1</td><td>Piramida trigonal</td><td>107°</td><td>NH₃</td></tr>
+    <tr><td>2</td><td>2</td><td>Bengkok</td><td>104,5°</td><td>H₂O</td></tr>
+    <tr><td>5</td><td>0</td><td>Bipiramida trigonal</td><td>90°/120°</td><td>PCl₅</td></tr>
+    <tr><td>6</td><td>0</td><td>Oktahedral</td><td>90°</td><td>SF₆</td></tr>
+  </table>
+  <p><strong>Pengaruh PEB:</strong> PEB mendorong PEI lebih kuat → sudut ikatan mengecil:</p>
+  <div class="rumus">CH₄ (109,5°) &gt; NH₃ (107°) &gt; H₂O (104,5°)</div>
+
+  <!-- ANIMASI 2: VSEPR -->
+  <div class="anim-box">
+    <p class="anim-title">🎬 Animasi: Bentuk Molekul VSEPR</p>
+    <div class="mol-row">
+      <div class="mol-card">
+        <svg viewBox="0 0 120 120" width="110">
+          <g id="mol-ch4">
+            <line x1="60" y1="60" x2="60" y2="20" stroke="#999" stroke-width="3"/>
+            <line x1="60" y1="60" x2="95" y2="80" stroke="#999" stroke-width="3"/>
+            <line x1="60" y1="60" x2="25" y2="80" stroke="#999" stroke-width="3"/>
+            <line x1="60" y1="60" x2="60" y2="100" stroke="#999" stroke-width="3"/>
+            <circle cx="60" cy="60" r="14" fill="#333"/>
+            <circle cx="60" cy="20" r="9" fill="#4A90E2"/>
+            <circle cx="95" cy="80" r="9" fill="#4A90E2"/>
+            <circle cx="25" cy="80" r="9" fill="#4A90E2"/>
+            <circle cx="60" cy="100" r="9" fill="#4A90E2"/>
           </g>
-          <circle cx="0" cy="0" r="14" fill="#38bdf8"/><text x="0" y="5" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="bold">A</text>
-          <text x="0" y="65" text-anchor="middle" fill="#34d399" font-size="12">Trigonal planar</text>
-        </g>
-        <!-- Tetrahedral (rotating) -->
-        <g transform="translate(320,80)">
-          <g class="anim-spin" style="transform-origin:0px 0px; animation-duration:8s">
-            <line x1="0" y1="0" x2="0" y2="-32" stroke="#e2e8f0" stroke-width="2"/>
-            <line x1="0" y1="0" x2="-28" y2="18" stroke="#e2e8f0" stroke-width="2"/>
-            <line x1="0" y1="0" x2="28" y2="18" stroke="#e2e8f0" stroke-width="2"/>
-            <line x1="0" y1="0" x2="0" y2="32" stroke="#e2e8f0" stroke-width="2"/>
-            <circle cx="0" cy="-32" r="10" fill="#a78bfa"/><circle cx="-28" cy="18" r="10" fill="#a78bfa"/><circle cx="28" cy="18" r="10" fill="#a78bfa"/><circle cx="0" cy="32" r="10" fill="#a78bfa"/>
+        </svg>
+        <p><strong>CH₄</strong><br>Tetrahedral<br>109,5°</p>
+      </div>
+      <div class="mol-card">
+        <svg viewBox="0 0 120 120" width="110">
+          <g id="mol-nh3">
+            <line x1="60" y1="65" x2="60" y2="25" stroke="#999" stroke-width="3"/>
+            <line x1="60" y1="65" x2="95" y2="85" stroke="#999" stroke-width="3"/>
+            <line x1="60" y1="65" x2="25" y2="85" stroke="#999" stroke-width="3"/>
+            <circle cx="60" cy="65" r="14" fill="#7ED321"/>
+            <circle cx="60" cy="25" r="9" fill="#4A90E2"/>
+            <circle cx="95" cy="85" r="9" fill="#4A90E2"/>
+            <circle cx="25" cy="85" r="9" fill="#4A90E2"/>
+            <circle id="peb-nh3" cx="60" cy="100" r="8" fill="#F5A623" opacity="0.85"/>
           </g>
-          <circle cx="0" cy="0" r="14" fill="#38bdf8"/><text x="0" y="5" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="bold">A</text>
-          <text x="0" y="65" text-anchor="middle" fill="#34d399" font-size="12">Tetrahedral</text>
-        </g>
-        <!-- H2O bengkok -->
-        <g transform="translate(80,180)">
-          <line x1="0" y1="0" x2="-28" y2="18" stroke="#e2e8f0" stroke-width="2"/>
-          <line x1="0" y1="0" x2="28" y2="18" stroke="#e2e8f0" stroke-width="2"/>
-          <circle cx="-28" cy="18" r="10" fill="#a78bfa"/><circle cx="28" cy="18" r="10" fill="#a78bfa"/>
-          <circle cx="0" cy="0" r="14" fill="#f87171"/><text x="0" y="5" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="bold">O</text>
-          <circle cx="-15" cy="-15" r="4" fill="#fbbf24" class="anim-pulse" style="transform-origin:-15px -15px"/><circle cx="15" cy="-15" r="4" fill="#fbbf24" class="anim-pulse" style="transform-origin:15px -15px; animation-delay:.5s"/>
-          <text x="0" y="55" text-anchor="middle" fill="#34d399" font-size="12">Bengkok (H₂O)</text>
-        </g>
-        <!-- NH3 piramida -->
-        <g transform="translate(240,180)">
-          <line x1="0" y1="0" x2="0" y2="-30" stroke="#e2e8f0" stroke-width="2"/>
-          <line x1="0" y1="0" x2="-26" y2="15" stroke="#e2e8f0" stroke-width="2"/>
-          <line x1="0" y1="0" x2="26" y2="15" stroke="#e2e8f0" stroke-width="2"/>
-          <circle cx="0" cy="-30" r="9" fill="#a78bfa"/><circle cx="-26" cy="15" r="9" fill="#a78bfa"/><circle cx="26" cy="15" r="9" fill="#a78bfa"/>
-          <circle cx="0" cy="0" r="14" fill="#a78bfa"/><text x="0" y="5" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="bold">N</text>
-          <circle cx="0" cy="20" r="4" fill="#fbbf24" class="anim-pulse" style="transform-origin:0px 20px"/>
-          <text x="0" y="55" text-anchor="middle" fill="#34d399" font-size="12">Piramida trigonal (NH₃)</text>
-        </g>
-        <!-- SO2 bengkok -->
-        <g transform="translate(400,180)">
-          <line x1="0" y1="0" x2="-26" y2="18" stroke="#e2e8f0" stroke-width="2"/>
-          <line x1="0" y1="0" x2="26" y2="18" stroke="#e2e8f0" stroke-width="2"/>
-          <circle cx="-26" cy="18" r="10" fill="#f87171"/><circle cx="26" cy="18" r="10" fill="#f87171"/>
-          <circle cx="0" cy="0" r="14" fill="#fbbf24"/><text x="0" y="5" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="bold">S</text>
-          <circle cx="0" cy="20" r="4" fill="#fbbf24" class="anim-pulse" style="transform-origin:0px 20px; animation-delay:.5s"/>
-          <text x="0" y="55" text-anchor="middle" fill="#34d399" font-size="12">Bengkok (SO₂)</text>
-        </g>
-      </svg>
-      <div class="svg-cap">🎬 Animasi: bentuk trigonal planar & tetrahedral berputar; PEB berdenyut</div>
+        </svg>
+        <p><strong>NH₃</strong><br>Piramida<br>107°</p>
+      </div>
+      <div class="mol-card">
+        <svg viewBox="0 0 120 120" width="110">
+          <g id="mol-h2o">
+            <line x1="60" y1="70" x2="30" y2="40" stroke="#999" stroke-width="3"/>
+            <line x1="60" y1="70" x2="90" y2="40" stroke="#999" stroke-width="3"/>
+            <circle cx="60" cy="70" r="14" fill="#F5A623"/>
+            <circle cx="30" cy="40" r="9" fill="#4A90E2"/>
+            <circle cx="90" cy="40" r="9" fill="#4A90E2"/>
+            <circle id="peb-h2o-1" cx="45" cy="95" r="8" fill="#F5A623" opacity="0.85"/>
+            <circle id="peb-h2o-2" cx="75" cy="95" r="8" fill="#F5A623" opacity="0.85"/>
+          </g>
+        </svg>
+        <p><strong>H₂O</strong><br>Bengkok<br>104,5°</p>
+      </div>
     </div>
+    <div class="legend">
+      <span><i class="dot" style="background:#4A90E2"></i> Atom X</span>
+      <span><i class="dot" style="background:#F5A623"></i> PEB</span>
+      <span><i class="dot" style="background:#7ED321"></i> N</span>
+      <span><i class="dot" style="background:#333"></i> C</span>
+    </div>
+    <p class="anim-caption">PEB mendorong PEI → sudut mengecil: CH₄ (109,5°) &gt; NH₃ (107°) &gt; H₂O (104,5°)</p>
+    <button onclick="playVSEPR()" class="btn-anim">▶ Putar Animasi</button>
   </div>
 
-  <div class="card">
-    <h3>C. Kepolaran Molekul</h3>
-    <p>Kepolaran molekul ditentukan oleh <b>dua faktor</b>:</p>
-    <ol>
-      <li><b>Perbedaan keelektronegatifan</b> antar atom → ikatan polar.</li>
-      <li><b>Bentuk molekul</b> → menentukan apakah momen dipol saling meniadakan atau tidak.</li>
-    </ol>
-    <div class="box info">
-      <b>Molekul polar:</b> ikatan polar + bentuk <b>tidak simetris</b> → resultan momen dipol ≠ 0.<br>
-      <b>Molekul nonpolar:</b> ikatan nonpolar ATAU bentuk <b>simetris</b> → resultan = 0.
+  <h3>C. Kepolaran Molekul</h3>
+  <p>Kepolaran molekul ditentukan oleh dua faktor:</p>
+  <ol>
+    <li>Perbedaan keelektronegatifan antar atom → ikatan polar.</li>
+    <li>Bentuk molekul → menentukan apakah momen dipol saling meniadakan atau tidak.</li>
+  </ol>
+  <p><strong>Molekul polar:</strong> ikatan polar + bentuk tidak simetris → resultan momen dipol ≠ 0.</p>
+  <p><strong>Molekul nonpolar:</strong> ikatan nonpolar ATAU bentuk simetris → resultan = 0.</p>
+  <table>
+    <tr><th>Molekul</th><th>Bentuk</th><th>Kepolaran</th><th>Alasan</th></tr>
+    <tr><td>H₂O</td><td>Bengkok</td><td>Polar</td><td>Ikatan polar, bentuk tidak simetris</td></tr>
+    <tr><td>NH₃</td><td>Piramida</td><td>Polar</td><td>Ikatan polar, tidak simetris</td></tr>
+    <tr><td>CO₂</td><td>Linear</td><td>Nonpolar</td><td>Ikatan polar, tapi simetris (resultan = 0)</td></tr>
+    <tr><td>CH₄</td><td>Tetrahedral</td><td>Nonpolar</td><td>Simetris</td></tr>
+    <tr><td>BF₃</td><td>Trigonal planar</td><td>Nonpolar</td><td>Simetris</td></tr>
+    <tr><td>HCl</td><td>Linear</td><td>Polar</td><td>Beda keelektronegatifan besar</td></tr>
+  </table>
+
+  <!-- ANIMASI 4: MOMEN DIPOL -->
+  <div class="anim-box">
+    <p class="anim-title">🎬 Animasi: Momen Dipol CO₂ vs H₂O</p>
+    <div class="dipol-row">
+      <div class="dipol-card">
+        <svg viewBox="0 0 220 130" width="100%" style="max-width:210px;">
+          <defs>
+            <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="6" refY="3" orient="auto">
+              <polygon points="0 0, 8 3, 0 6" fill="#e74c3c"/>
+            </marker>
+          </defs>
+          <g id="mol-co2">
+            <circle cx="50" cy="65" r="18" fill="#F5A623"/>
+            <text x="50" y="70" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">C</text>
+            <circle cx="150" cy="65" r="18" fill="#4A90E2"/>
+            <text x="150" y="70" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">O</text>
+            <circle cx="150" cy="65" r="18" fill="#4A90E2" transform="translate(-200,0)"/>
+            <text x="150" y="70" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff" transform="translate(-200,0)">O</text>
+            <line x1="68" y1="65" x2="132" y2="65" stroke="#999" stroke-width="3"/>
+            <line x1="-32" y1="65" x2="32" y2="65" stroke="#999" stroke-width="3" transform="translate(200,0)"/>
+            <line id="arrow-co2-l" x1="52" y1="95" x2="20" y2="95" stroke="#e74c3c" stroke-width="3" marker-end="url(#arrowhead)"/>
+            <line id="arrow-co2-r" x1="148" y1="95" x2="180" y2="95" stroke="#e74c3c" stroke-width="3" marker-end="url(#arrowhead)"/>
+          </g>
+        </svg>
+        <p><strong>CO₂</strong> · Linear · Simetris<br>
+        <span class="resultan nol">Resultan = 0 → Nonpolar</span></p>
+      </div>
+      <div class="dipol-card">
+        <svg viewBox="0 0 220 130" width="100%" style="max-width:210px;">
+          <g id="mol-h2o-dipol">
+            <circle cx="110" cy="80" r="20" fill="#F5A623"/>
+            <text x="110" y="86" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">O</text>
+            <circle cx="55" cy="35" r="15" fill="#4A90E2"/>
+            <text x="55" y="40" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">H</text>
+            <circle cx="165" cy="35" r="15" fill="#4A90E2"/>
+            <text x="165" y="40" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">H</text>
+            <line x1="95" y1="65" x2="68" y2="48" stroke="#999" stroke-width="3"/>
+            <line x1="125" y1="65" x2="152" y2="48" stroke="#999" stroke-width="3"/>
+            <line id="arrow-h2o-l" x1="55" y1="35" x2="95" y2="65" stroke="#e74c3c" stroke-width="3" marker-end="url(#arrowhead)"/>
+            <line id="arrow-h2o-r" x1="165" y1="35" x2="125" y2="65" stroke="#e74c3c" stroke-width="3" marker-end="url(#arrowhead)"/>
+            <line id="arrow-resultan" x1="110" y1="80" x2="110" y2="130" stroke="#e74c3c" stroke-width="4" marker-end="url(#arrowhead)" opacity="0"/>
+          </g>
+        </svg>
+        <p><strong>H₂O</strong> · Bengkok · Tidak simetris<br>
+        <span class="resultan ada">Resultan ≠ 0 → Polar</span></p>
+      </div>
     </div>
-    <div class="table-wrap">
-      <table>
-        <tr><th>Molekul</th><th>Bentuk</th><th>Kepolaran</th><th>Alasan</th></tr>
-        <tr><td>H₂O</td><td>Bengkok</td><td>Polar</td><td>Ikatan polar, bentuk tidak simetris</td></tr>
-        <tr><td>NH₃</td><td>Piramida</td><td>Polar</td><td>Ikatan polar, tidak simetris</td></tr>
-        <tr><td>CO₂</td><td>Linear</td><td>Nonpolar</td><td>Ikatan polar, tapi simetris (resultan = 0)</td></tr>
-        <tr><td>CH₄</td><td>Tetrahedral</td><td>Nonpolar</td><td>Simetris</td></tr>
-        <tr><td>BF₃</td><td>Trigonal planar</td><td>Nonpolar</td><td>Simetris</td></tr>
-        <tr><td>HCl</td><td>Linear</td><td>Polar</td><td>Beda keelektronegatifan besar</td></tr>
-      </table>
-    </div>
-    <div class="svg-wrap">
-      <svg viewBox="0 0 500 160" xmlns="http://www.w3.org/2000/svg">
-        <!-- CO2 nonpolar -->
-        <g transform="translate(110,80)">
-          <text x="0" y="5" fill="#f87171" font-size="18" font-weight="bold">O</text>
-          <line x1="20" y1="0" x2="60" y2="0" stroke="#e2e8f0" stroke-width="2" class="anim-dash"/>
-          <line x1="60" y1="0" x2="100" y2="0" stroke="#e2e8f0" stroke-width="2" class="anim-dash"/>
-          <text x="40" y="5" fill="#e2e8f0" font-size="16" font-weight="bold">C</text>
-          <text x="120" y="5" fill="#f87171" font-size="18" font-weight="bold">O</text>
-          <!-- arrows cancel out -->
-          <path d="M60 25 L85 25" stroke="#a78bfa" stroke-width="2" marker-end="url(#aR)" class="anim-fade"/>
-          <path d="M60 25 L35 25" stroke="#a78bfa" stroke-width="2" marker-end="url(#aL)" class="anim-fade"/>
-          <text x="60" y="45" text-anchor="middle" fill="#34d399" font-size="12">resultan = 0</text>
-          <text x="60" y="65" text-anchor="middle" fill="#34d399" font-size="12">CO₂ nonpolar</text>
-        </g>
-        <!-- H2O polar -->
-        <g transform="translate(340,80)">
-          <text x="0" y="0" fill="#38bdf8" font-size="16" font-weight="bold">H</text>
-          <line x1="16" y1="4" x2="34" y2="18" stroke="#e2e8f0" stroke-width="2" class="anim-dash"/>
-          <text x="38" y="26" fill="#f87171" font-size="20" font-weight="bold">O</text>
-          <line x1="58" y1="26" x2="76" y2="12" stroke="#e2e8f0" stroke-width="2" class="anim-dash"/>
-          <text x="80" y="6" fill="#38bdf8" font-size="16" font-weight="bold">H</text>
-          <line x1="50" y1="32" x2="55" y2="55" stroke="#a78bfa" stroke-width="2" marker-end="url(#aD)" class="anim-fade"/>
-          <text x="60" y="70" fill="#a78bfa" font-size="11">resultan ≠ 0</text>
-          <text x="40" y="90" text-anchor="middle" fill="#34d399" font-size="12">H₂O polar</text>
-        </g>
-        <defs>
-          <marker id="aR" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#a78bfa"/></marker>
-          <marker id="aL" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#a78bfa"/></marker>
-          <marker id="aD" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#a78bfa"/></marker>
-        </defs>
-      </svg>
-      <div class="svg-cap">🎬 Animasi: momen dipol CO₂ saling meniadakan; momen dipol H₂O menghasilkan resultan</div>
-    </div>
+    <p class="anim-caption">CO₂: panah kiri-kanan saling meniadakan. H₂O: panah membentuk resultan ke bawah (polar).</p>
+    <button onclick="playDipol()" class="btn-anim">▶ Putar Animasi</button>
   </div>
 
-  <div class="card">
-    <h3>D. Interaksi Antarmolekul</h3>
-    <p>Gaya yang bekerja <b>antar molekul</b> (bukan dalam molekul) menentukan sifat fisika seperti titik didih, titik leleh, dan tekanan uap.</p>
-    <div class="table-wrap">
-      <table>
-        <tr><th>Gaya</th><th>Terjadi pada</th><th>Kekuatan</th><th>Contoh</th></tr>
-        <tr><td>Gaya London (dispersi)</td><td>Semua molekul, dominan nonpolar</td><td>Terlemah</td><td>CH₄, CO₂, gas mulia</td></tr>
-        <tr><td>Dipol-dipol</td><td>Molekul polar</td><td>Sedang</td><td>HCl, H₂S, SO₂</td></tr>
-        <tr><td>Ikatan hidrogen</td><td>H terikat pada F, O, N</td><td>Terkuat antar molekul</td><td>H₂O, NH₃, HF</td></tr>
-      </table>
-    </div>
-    <h4>Hubungan dengan titik didih:</h4>
-    <p>Semakin kuat gaya antarmolekul → semakin tinggi titik didih.</p>
-    <div class="box tip">
-      Grafik titik didih hidrida golongan VIA: <b>H₂O &gt; H₂Te &gt; H₂Se &gt; H₂S</b><br>
-      H₂O anomalai tinggi karena <b>ikatan hidrogen</b>; H₂S–H₂Te naik karena Mr bertambah (gaya London makin kuat).
-    </div>
-    <div class="svg-wrap">
-      <svg viewBox="0 0 500 260" xmlns="http://www.w3.org/2000/svg">
-        <!-- axes -->
-        <line x1="60" y1="220" x2="460" y2="220" stroke="#94a3b8" stroke-width="2"/>
-        <line x1="60" y1="220" x2="60" y2="30" stroke="#94a3b8" stroke-width="2"/>
-        <text x="260" y="250" text-anchor="middle" fill="#94a3b8" font-size="12">Senyawa hidrida</text>
-        <text x="25" y="125" text-anchor="middle" fill="#94a3b8" font-size="12" transform="rotate(-90 25 125)">Titik didih (°C)</text>
-        <!-- bars grow -->
-        <rect x="110" y="55" width="45" height="165" fill="#38bdf8" opacity=".8" rx="4" style="transform-origin:132px 220px; animation:growBar 1.5s ease-out forwards"/>
-        <text x="132" y="48" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="bold">100</text>
-        <text x="132" y="240" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="bold">H₂O</text>
-        <rect x="190" y="160" width="45" height="60" fill="#a78bfa" opacity=".8" rx="4" style="transform-origin:212px 220px; animation:growBar 1.5s ease-out .2s forwards"/>
-        <text x="212" y="153" text-anchor="middle" fill="#a78bfa" font-size="11" font-weight="bold">–60</text>
-        <text x="212" y="240" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="bold">H₂S</text>
-        <rect x="270" y="140" width="45" height="80" fill="#a78bfa" opacity=".8" rx="4" style="transform-origin:292px 220px; animation:growBar 1.5s ease-out .4s forwards"/>
-        <text x="292" y="133" text-anchor="middle" fill="#a78bfa" font-size="11" font-weight="bold">–41</text>
-        <text x="292" y="240" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="bold">H₂Se</text>
-        <rect x="350" y="120" width="45" height="100" fill="#a78bfa" opacity=".8" rx="4" style="transform-origin:372px 220px; animation:growBar 1.5s ease-out .6s forwards"/>
-        <text x="372" y="113" text-anchor="middle" fill="#a78bfa" font-size="11" font-weight="bold">–2</text>
-        <text x="372" y="240" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="bold">H₂Te</text>
-        <text x="132" y="40" text-anchor="middle" fill="#fbbf24" font-size="10" class="anim-fade">anomali</text>
-      </svg>
-      <div class="svg-cap">🎬 Animasi: batang grafik tumbuh dari bawah menunjukkan perbandingan titik didih</div>
-    </div>
-    <h4>Contoh ikatan hidrogen:</h4>
-    <div class="svg-wrap">
-      <svg viewBox="0 0 400 140" xmlns="http://www.w3.org/2000/svg" font-family="Courier New,monospace">
-        <text x="50" y="70" fill="#f87171" font-size="22" font-weight="bold">O</text>
-        <line x1="78" y1="62" x2="110" y2="62" stroke="#38bdf8" stroke-width="2" class="anim-dash"/>
-        <text x="115" y="70" fill="#38bdf8" font-size="20" font-weight="bold">H</text>
-        <text x="150" y="70" fill="#fbbf24" font-size="18" class="anim-pulse" style="transform-origin:150px 65px">···</text>
-        <text x="195" y="70" fill="#f87171" font-size="22" font-weight="bold">O</text>
-        <line x1="223" y1="62" x2="255" y2="62" stroke="#38bdf8" stroke-width="2" class="anim-dash"/>
-        <text x="260" y="70" fill="#38bdf8" font-size="20" font-weight="bold">H</text>
-        <text x="150" y="110" text-anchor="middle" fill="#94a3b8" font-size="12">Ikatan hidrogen (···) antar molekul H₂O</text>
-      </svg>
-      <div class="svg-cap">🎬 Animasi: ikatan hidrogen (···) berdenyut menunjukkan gaya tarik antarmolekul</div>
-    </div>
-  </div>
-</section>
+  <h3>D. Interaksi Antarmolekul</h3>
+  <p>Gaya yang bekerja antar molekul (bukan dalam molekul) menentukan sifat fisika seperti titik didih, titik leleh, dan tekanan uap.</p>
+  <table>
+    <tr><th>Gaya</th><th>Terjadi pada</th><th>Kekuatan</th><th>Contoh</th></tr>
+    <tr><td>Gaya London (dispersi)</td><td>Semua molekul, dominan nonpolar</td><td>Terlemah</td><td>CH₄, CO₂, gas mulia</td></tr>
+    <tr><td>Dipol-dipol</td><td>Molekul polar</td><td>Sedang</td><td>HCl, H₂S, SO₂</td></tr>
+    <tr><td>Ikatan hidrogen</td><td>H terikat pada F, O, N</td><td>Terkuat antar molekul</td><td>H₂O, NH₃, HF</td></tr>
+  </table>
 
-<!-- ================= BAB 3 ================= -->
-<section id="bab3">
-  <h2 class="section-title"><span class="num">3</span> Hidrokarbon</h2>
+  <h4>Hubungan dengan titik didih:</h4>
+  <p>Semakin kuat gaya antarmolekul → semakin tinggi titik didih.</p>
+  <p>Grafik titik didih hidrida golongan VIA: <strong>H₂O &gt; H₂Te &gt; H₂Se &gt; H₂S</strong></p>
+  <p>H₂O anomali tinggi karena ikatan hidrogen; H₂S–H₂Te naik karena Mr bertambah (gaya London makin kuat).</p>
 
-  <div class="card">
-    <h3>A. Atom Karbon berdasarkan Posisi</h3>
-    <p>Atom karbon dalam rantai hidrokarbon diklasifikasikan berdasarkan <b>jumlah atom C lain yang terikat padanya</b>:</p>
-    <div class="table-wrap">
-      <table>
-        <tr><th>Jenis</th><th>Terikat pada</th><th>Contoh</th></tr>
-        <tr><td>Primer (1°)</td><td>1 atom C lain</td><td>CH₃–</td></tr>
-        <tr><td>Sekunder (2°)</td><td>2 atom C lain</td><td>–CH₂–</td></tr>
-        <tr><td>Tersier (3°)</td><td>3 atom C lain</td><td>–CH–</td></tr>
-        <tr><td>Kuarterner (4°)</td><td>4 atom C lain</td><td>–C–</td></tr>
-      </table>
-    </div>
-    <div class="svg-wrap">
-      <svg viewBox="0 0 500 180" xmlns="http://www.w3.org/2000/svg" font-family="Courier New,monospace">
-        <g transform="translate(250,90)">
-          <text x="0" y="8" fill="#fbbf24" font-size="18" font-weight="bold" text-anchor="middle" class="anim-pulse" style="transform-origin:0px 0px">C</text>
-          <line x1="0" y1="-10" x2="0" y2="-40" stroke="#e2e8f0" stroke-width="2"/>
-          <text x="0" y="-48" fill="#38bdf8" font-size="14" text-anchor="middle">CH₃</text>
-          <text x="0" y="-58" fill="#a78bfa" font-size="10" text-anchor="middle">1°</text>
-          <line x1="12" y1="0" x2="45" y2="0" stroke="#e2e8f0" stroke-width="2"/>
-          <text x="52" y="5" fill="#38bdf8" font-size="14">CH₃</text>
-          <text x="52" y="-6" fill="#a78bfa" font-size="10">1°</text>
-          <line x1="-12" y1="0" x2="-45" y2="0" stroke="#e2e8f0" stroke-width="2"/>
-          <text x="-52" y="5" fill="#38bdf8" font-size="14" text-anchor="end">CH₃</text>
-          <text x="-52" y="-6" fill="#a78bfa" font-size="10" text-anchor="end">1°</text>
-          <line x1="0" y1="15" x2="0" y2="45" stroke="#e2e8f0" stroke-width="2"/>
-          <text x="0" y="60" fill="#38bdf8" font-size="14" text-anchor="middle">CH₃</text>
-          <text x="0" y="72" fill="#a78bfa" font-size="10" text-anchor="middle">1°</text>
-          <text x="0" y="-75" fill="#fbbf24" font-size="11" text-anchor="middle">Atom C kuarterner (4°)</text>
-        </g>
-        <g transform="translate(80,90)">
-          <text x="0" y="0" fill="#38bdf8" font-size="14" font-weight="bold">CH₃</text>
-          <line x1="30" y1="-4" x2="50" y2="-4" stroke="#e2e8f0" stroke-width="2"/>
-          <text x="55" y="0" fill="#34d399" font-size="14" font-weight="bold">CH₂</text>
-          <line x1="85" y1="-4" x2="105" y2="-4" stroke="#e2e8f0" stroke-width="2"/>
-          <text x="110" y="0" fill="#fbbf24" font-size="14" font-weight="bold">CH₃</text>
-          <text x="70" y="35" text-anchor="middle" fill="#94a3b8" font-size="11">1° – 2° – 1°</text>
-        </g>
-        <g transform="translate(360,90)">
-          <text x="0" y="0" fill="#38bdf8" font-size="14" font-weight="bold">CH₃</text>
-          <line x1="30" y1="-4" x2="55" y2="-4" stroke="#e2e8f0" stroke-width="2"/>
-          <text x="60" y="0" fill="#f87171" font-size="14" font-weight="bold">CH</text>
-          <line x1="80" y1="-4" x2="105" y2="-4" stroke="#e2e8f0" stroke-width="2"/>
-          <text x="110" y="0" fill="#38bdf8" font-size="14" font-weight="bold">CH₃</text>
-          <text x="70" y="35" text-anchor="middle" fill="#94a3b8" font-size="11">1° – 3° – 1°</text>
-        </g>
-      </svg>
-      <div class="svg-cap">🎬 Animasi: atom C pusat berdenyut menunjukkan posisinya sebagai atom kuarterner</div>
-    </div>
+  <!-- ANIMASI 3: GRAFIK TITIK DIDIH -->
+  <div class="anim-box">
+    <p class="anim-title">🎬 Animasi: Grafik Titik Didih Hidrida VIA</p>
+    <svg viewBox="0 0 400 260" width="100%" style="max-width:380px; margin:0 auto; display:block;">
+      <line x1="50" y1="220" x2="380" y2="220" stroke="#333" stroke-width="2"/>
+      <line x1="50" y1="20" x2="50" y2="220" stroke="#333" stroke-width="2"/>
+      <text x="18" y="30" font-size="11" fill="#333">°C</text>
+      <rect class="bar" x="80"  y="60"  width="55" height="160" fill="#7ED321" rx="4"/>
+      <rect class="bar" x="155" y="180" width="55" height="40"  fill="#4A90E2" rx="4"/>
+      <rect class="bar" x="230" y="190" width="55" height="30"  fill="#4A90E2" rx="4"/>
+      <rect class="bar" x="305" y="200" width="55" height="20"  fill="#4A90E2" rx="4"/>
+      <text x="107" y="240" text-anchor="middle" font-size="12" font-weight="bold">H₂O</text>
+      <text x="182" y="240" text-anchor="middle" font-size="12">H₂Te</text>
+      <text x="257" y="240" text-anchor="middle" font-size="12">H₂Se</text>
+      <text x="332" y="240" text-anchor="middle" font-size="12">H₂S</text>
+      <text class="bar-value" x="107" y="55"  text-anchor="middle" font-size="12" fill="#7ED321">100°C</text>
+      <text class="bar-value" x="182" y="175" text-anchor="middle" font-size="11" fill="#4A90E2">-2°C</text>
+      <text class="bar-value" x="257" y="185" text-anchor="middle" font-size="11" fill="#4A90E2">-41°C</text>
+      <text class="bar-value" x="332" y="195" text-anchor="middle" font-size="11" fill="#4A90E2">-60°C</text>
+    </svg>
+    <p class="anim-caption">H₂O anomali tinggi karena <strong>ikatan hidrogen</strong>. H₂S–H₂Te naik karena Mr bertambah.</p>
+    <button onclick="playGrafik()" class="btn-anim">▶ Putar Animasi</button>
   </div>
 
-  <div class="card">
-    <h3>B. Tata Nama IUPAC</h3>
-    <h4>Alkana (–ana)</h4>
-    <ol>
-      <li>Tentukan <b>rantai utama</b> (terpanjang).</li>
-      <li>Beri <b>nomor</b> dari ujung yang memberi nomor cabang terkecil.</li>
-      <li>Beri nama cabang (metil, etil, propil…) + posisi.</li>
-      <li>Akhiran <b>-ana</b>.</li>
-    </ol>
-    <p>Contoh: <b>2-metilbutana</b>, <b>2,2-dimetilpropana</b>, <b>3-etil-2-metilpentana</b></p>
-    <h4>Alkuna (–una)</h4>
-    <p>Sama seperti alkana, tetapi:</p>
-    <ul>
-      <li>Rantai utama mengandung <b>ikatan rangkap tiga (–C≡C–)</b>.</li>
-      <li>Akhiran <b>-una</b>.</li>
-      <li>Nomor ikatan rangkap tiga <b>diprioritaskan sekecil mungkin</b>.</li>
-    </ul>
-    <p>Contoh: <b>2-butuna</b>, <b>3-metil-1-butuna</b>, <b>2-pentuna</b></p>
-    <div class="svg-wrap">
-      <svg viewBox="0 0 500 180" xmlns="http://www.w3.org/2000/svg" font-family="Courier New,monospace">
-        <g transform="translate(120,60)">
-          <text x="0" y="0" fill="#38bdf8" font-size="14" font-weight="bold">CH₃</text>
-          <line x1="30" y1="-4" x2="55" y2="-4" stroke="#e2e8f0" stroke-width="2"/>
-          <text x="60" y="0" fill="#fbbf24" font-size="14" font-weight="bold" class="anim-pulse" style="transform-origin:70px 0px">CH</text>
-          <line x1="80" y1="-4" x2="105" y2="-4" stroke="#e2e8f0" stroke-width="2"/>
-          <text x="110" y="0" fill="#34d399" font-size="14" font-weight="bold">CH₂</text>
-          <line x1="140" y1="-4" x2="165" y2="-4" stroke="#e2e8f0" stroke-width="2"/>
-          <text x="170" y="0" fill="#38bdf8" font-size="14" font-weight="bold">CH₃</text>
-          <text x="60" y="-15" fill="#a78bfa" font-size="11">│</text>
-          <text x="58" y="-25" fill="#a78bfa" font-size="11">CH₃</text>
-          <text x="100" y="30" text-anchor="middle" fill="#34d399" font-size="13" font-weight="bold">2-metilbutana</text>
-          <text x="100" y="50" text-anchor="middle" fill="#94a3b8" font-size="11">(rantai utama 4 C, cabang metil di C2)</text>
-        </g>
-        <g transform="translate(120,130)">
-          <text x="0" y="0" fill="#38bdf8" font-size="14" font-weight="bold">CH₃</text>
-          <line x1="30" y1="-4" x2="50" y2="-4" stroke="#e2e8f0" stroke-width="2"/>
-          <text x="55" y="0" fill="#fbbf24" font-size="14" font-weight="bold">C</text>
-          <line x1="75" y1="-4" x2="95" y2="-4" stroke="#e2e8f0" stroke-width="2"/>
-          <line x1="70" y1="-6" x2="70" y2="-10" stroke="#e2e8f0" stroke-width="2" class="anim-dash"/>
-          <line x1="80" y1="-6" x2="80" y2="-10" stroke="#e2e8f0" stroke-width="2" class="anim-dash"/>
-          <line x1="75" y1="-15" x2="75" y2="-35" stroke="#e2e8f0" stroke-width="2"/>
-          <text x="100" y="0" fill="#fbbf24" font-size="14" font-weight="bold">C</text>
-          <line x1="120" y1="-4" x2="140" y2="-4" stroke="#e2e8f0" stroke-width="2"/>
-          <text x="145" y="0" fill="#38bdf8" font-size="14" font-weight="bold">CH₃</text>
-          <text x="75" y="-45" text-anchor="middle" fill="#38bdf8" font-size="14" font-weight="bold">CH₃</text>
-          <text x="100" y="30" text-anchor="middle" fill="#34d399" font-size="13" font-weight="bold">2-butuna</text>
-          <text x="100" y="50" text-anchor="middle" fill="#94a3b8" font-size="11">(ikatan rangkap tiga di C2)</text>
-        </g>
-      </svg>
-      <div class="svg-cap">🎬 Animasi: ikatan rangkap tiga bergerak; atom C pusat berdenyut</div>
-    </div>
+  <!-- ============================================================ -->
+  <!-- 3. HIDROKARBON                                                -->
+  <!-- ============================================================ -->
+  <h2>3. Hidrokarbon</h2>
+
+  <h3>A. Atom Karbon berdasarkan Posisi</h3>
+  <p>Atom karbon dalam rantai hidrokarbon diklasifikasikan berdasarkan jumlah atom C lain yang terikat padanya:</p>
+  <table>
+    <tr><th>Jenis</th><th>Terikat pada</th><th>Contoh</th></tr>
+    <tr><td>Primer (1°)</td><td>1 atom C lain</td><td>CH₃–</td></tr>
+    <tr><td>Sekunder (2°)</td><td>2 atom C lain</td><td>–CH₂–</td></tr>
+    <tr><td>Tersier (3°)</td><td>3 atom C lain</td><td>–CH–</td></tr>
+    <tr><td>Kuarterner (4°)</td><td>4 atom C lain</td><td>–C–</td></tr>
+  </table>
+
+  <h3>B. Tata Nama IUPAC</h3>
+  <h4>Alkana (–ana)</h4>
+  <ul>
+    <li>Tentukan rantai utama (terpanjang).</li>
+    <li>Beri nomor dari ujung yang memberi nomor cabang terkecil.</li>
+    <li>Beri nama cabang (metil, etil, propil…) + posisi.</li>
+    <li>Akhiran -ana.</li>
+  </ul>
+  <p>Contoh: 2-metilbutana, 2,2-dimetilpropana, 3-etil-2-metilpentana</p>
+
+  <h4>Alkuna (–una)</h4>
+  <p>Sama seperti alkana, tetapi:</p>
+  <ul>
+    <li>Rantai utama mengandung ikatan rangkap tiga (–C≡C–).</li>
+    <li>Akhiran -una.</li>
+    <li>Nomor ikatan rangkap tiga diprioritaskan sekecil mungkin.</li>
+  </ul>
+  <p>Contoh: 2-butuna, 3-metil-1-butuna, 2-pentuna</p>
+
+  <h3>C. Isomer</h3>
+  <h4>Isomer Struktur</h4>
+  <p>Rumus molekul sama, struktur berbeda (rantai, posisi, fungsi).</p>
+  <ul>
+    <li>Isomer rantai: C₄H₁₀ → n-butana &amp; 2-metilpropana.</li>
+    <li>Isomer posisi: C₄H₈ → 1-butena &amp; 2-butena.</li>
+  </ul>
+  <h4>Isomer Geometri (cis-trans)</h4>
+  <p>Terjadi pada alkena jika setiap atom C pada ikatan rangkap dua terikat pada dua gugus berbeda.</p>
+  <p>2-butena punya isomer cis &amp; trans; 1-butena tidak.</p>
+
+  <h3>D. Sifat Fisika Hidrokarbon</h3>
+  <ul>
+    <li>Titik didih naik seiring bertambahnya Mr (jumlah C).</li>
+    <li>Mr sama: rantai lurus &gt; rantai bercabang (luas kontak lebih besar → gaya London lebih kuat).</li>
+  </ul>
+  <div class="contoh">n-butana (0°C) &gt; 2-metilpropana (–12°C)</div>
+
+  <h3>E. Reaksi Substitusi Alkana</h3>
+  <p>Alkana + halogen (Cl₂/Br₂) + cahaya/UV → alkil halida + HX.</p>
+  <div class="rumus">CH₄ + Cl₂ → CH₃Cl + HCl</div>
+  <p>Reaksi berlangsung bertahap: CH₃Cl → CH₂Cl₂ → CHCl₃ → CCl₄.</p>
+
+  <h3>F. Reaksi Adisi Alkena — Aturan Markovnikov</h3>
+  <p><strong>Aturan Markovnikov:</strong> atom H terikat pada C ikatan rangkap yang H-nya lebih banyak; atom Br terikat pada C yang H-nya lebih sedikit.</p>
+  <div class="rumus">CH₃–CH=CH₂ + HBr → CH₃–CHBr–CH₃ (2-bromopropana, produk utama)</div>
+
+  <!-- ANIMASI 5: MARKOVNIKOV -->
+  <div class="anim-box">
+    <p class="anim-title">🎬 Animasi: Aturan Markovnikov</p>
+    <svg viewBox="0 0 500 160" width="100%">
+      <text x="250" y="30" text-anchor="middle" font-size="13" fill="#666">CH₃–CH=CH₂ + HBr</text>
+      <circle id="c1" cx="120" cy="100" r="20" fill="#ddd"/>
+      <text x="120" y="106" text-anchor="middle" font-size="13" font-weight="bold">C1</text>
+      <text x="120" y="140" text-anchor="middle" font-size="11" fill="#666">lebih banyak H</text>
+      <circle id="c2" cx="230" cy="100" r="20" fill="#ddd"/>
+      <text x="230" y="106" text-anchor="middle" font-size="13" font-weight="bold">C2</text>
+      <text x="230" y="140" text-anchor="middle" font-size="11" fill="#666">lebih sedikit H</text>
+      <line id="ikat-1" x1="140" y1="95" x2="210" y2="95" stroke="#333" stroke-width="3"/>
+      <line id="ikat-2" x1="140" y1="105" x2="210" y2="105" stroke="#333" stroke-width="3"/>
+      <circle cx="340" cy="100" r="20" fill="#ddd"/>
+      <text x="340" y="106" text-anchor="middle" font-size="13" font-weight="bold">CH₃</text>
+      <circle id="atom-h" cx="120" cy="100" r="10" fill="#4A90E2" opacity="0"/>
+      <text id="label-h" x="120" y="104" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff" opacity="0">H</text>
+      <circle id="atom-br" cx="230" cy="100" r="11" fill="#9B59B6" opacity="0"/>
+      <text id="label-br" x="230" y="104" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff" opacity="0">Br</text>
+      <text id="hasil" x="250" y="155" text-anchor="middle" font-size="12" font-weight="bold" fill="#27ae60" opacity="0">Produk utama: 2-bromopropana</text>
+    </svg>
+    <p class="anim-caption">H (biru) → C1 (H lebih banyak) | Br (ungu) → C2 (H lebih sedikit) → <strong>2-bromopropana</strong></p>
+    <button onclick="playMarkovnikov()" class="btn-anim">▶ Putar Animasi</button>
   </div>
 
-  <div class="card">
-    <h3>C. Isomer</h3>
-    <h4>Isomer Struktur</h4>
-    <p>Rumus molekul sama, struktur berbeda (rantai, posisi, fungsi).</p>
-    <ul>
-      <li><b>Isomer rantai:</b> C₄H₁₀ → n-butana & 2-metilpropana.</li>
-      <li><b>Isomer posisi:</b> C₄H₈ → 1-butena & 2-butena.</li>
-    </ul>
-    <h4>Isomer Geometri (cis-trans)</h4>
-    <div class="box info">
-      Terjadi pada alkena jika <b>setiap atom C pada ikatan rangkap dua terikat pada dua gugus berbeda</b>.
-    </div>
-    <p>2-butena punya isomer cis & trans; 1-butena tidak.</p>
-    <div class="svg-wrap">
-      <svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg" font-family="Courier New,monospace">
-        <!-- cis -->
-        <g transform="translate(120,100)">
-          <text x="0" y="-25" fill="#38bdf8" font-size="14" font-weight="bold">CH₃</text>
-          <line x1="20" y1="-20" x2="40" y2="-8" stroke="#e2e8f0" stroke-width="2"/>
-          <text x="45" y="0" fill="#fbbf24" font-size="14" font-weight="bold">C</text>
-          <line x1="55" y1="-6" x2="55" y2="-15" stroke="#e2e8f0" stroke-width="2" class="anim-dash"/>
-          <line x1="75" y1="-6" x2="75" y2="-15" stroke="#e2e8f0" stroke-width="2" class="anim-dash"/>
-          <line x1="65" y1="0" x2="65" y2="10" stroke="#e2e8f0" stroke-width="2"/>
-          <line x1="60" y1="6" x2="95" y2="6" stroke="#e2e8f0" stroke-width="2"/>
-          <text x="100" y="0" fill="#fbbf24" font-size="14" font-weight="bold">C</text>
-          <line x1="120" y1="-8" x2="140" y2="-20" stroke="#e2e8f0" stroke-width="2"/>
-          <text x="145" y="-25" fill="#38bdf8" font-size="14" font-weight="bold">CH₃</text>
-          <line x1="118" y1="0" x2="118" y2="10" stroke="#e2e8f0" stroke-width="2"/>
-          <text x="100" y="-30" fill="#38bdf8" font-size="14" font-weight="bold">H</text>
-          <text x="60" y="25" fill="#38bdf8" font-size="14" font-weight="bold">H</text>
-          <text x="65" y="60" text-anchor="middle" fill="#34d399" font-size="12">cis-2-butena</text>
-        </g>
-        <!-- trans -->
-        <g transform="translate(360,100)">
-          <text x="0" y="-25" fill="#38bdf8" font-size="14" font-weight="bold">CH₃</text>
-          <line x1="20" y1="-20" x2="40" y2="-8" stroke="#e2e8f0" stroke-width="2"/>
-          <text x="45" y="0" fill="#fbbf24" font-size="14" font-weight="bold">C</text>
-          <line x1="60" y1="6" x2="95" y2="6" stroke="#e2e8f0" stroke-width="2"/>
-          <text x="100" y="0" fill="#fbbf24" font-size="14" font-weight="bold">C</text>
-          <line x1="120" y1="8" x2="140" y2="20" stroke="#e2e8f0" stroke-width="2"/>
-          <text x="145" y="25" fill="#38bdf8" font-size="14" font-weight="bold">CH₃</text>
-          <line x1="118" y1="0" x2="118" y2="10" stroke="#e2e8f0" stroke-width="2" class="anim-dash"/>
-          <text x="100" y="-30" fill="#38bdf8" font-size="14" font-weight="bold">H</text>
-          <text x="40" y="-25" fill="#38bdf8" font-size="14" font-weight="bold">H</text>
-          <text x="65" y="60" text-anchor="middle" fill="#34d399" font-size="12">trans-2-butena</text>
-        </g>
-      </svg>
-      <div class="svg-cap">🎬 Animasi: ikatan rangkap dua bergerak; perhatikan posisi gugus CH₃ yang berbeda</div>
-    </div>
+  <!-- ============================================================ -->
+  <!-- 4. STOIKIOMETRI                                               -->
+  <!-- ============================================================ -->
+  <h2>4. Stoikiometri</h2>
+
+  <h3>A. Konsep Mol — Rumus Inti</h3>
+  <p>Mol adalah satuan jumlah zat dalam kimia. Satu mol zat mengandung 6,02 × 10²³ partikel (bilangan Avogadro).</p>
+  <div class="rumus">n = m / Mr &nbsp;·&nbsp; n = N / NA &nbsp;·&nbsp; n = V / 22,4 &nbsp;·&nbsp; n = M × V</div>
+  <p><code>n=mol</code> · <code>m=massa(g)</code> · <code>Mr=massa molar</code> · <code>N=partikel</code> · <code>NA=6,02×10²³</code> · <code>V=volume(L)</code> · <code>M=molaritas</code></p>
+  <div class="note">
+    <strong>Ingat:</strong><br>
+    • 1 mol gas pada STP (0°C, 1 atm) = 22,4 L<br>
+    • 1 mol zat = 6,02 × 10²³ partikel<br>
+    • Mr H₂O = 2(1) + 16 = 18 g/mol
   </div>
 
-  <div class="card">
-    <h3>D. Sifat Fisika Hidrokarbon</h3>
-    <p>• Titik didih <b>naik</b> seiring bertambahnya Mr (jumlah C).<br>
-    • Mr sama: rantai <b>lurus</b> &gt; rantai <b>bercabang</b> (luas kontak lebih besar → gaya London lebih kuat).</p>
-    <div class="box tip">n-butana (0°C) &gt; 2-metilpropana (–12°C)</div>
-    <div class="svg-wrap">
-      <svg viewBox="0 0 500 180" xmlns="http://www.w3.org/2000/svg">
-        <line x1="60" y1="140" x2="460" y2="140" stroke="#94a3b8" stroke-width="2"/>
-        <line x1="60" y1="140" x2="60" y2="30" stroke="#94a3b8" stroke-width="2"/>
-        <text x="260" y="165" text-anchor="middle" fill="#94a3b8" font-size="12">Jumlah atom C</text>
-        <text x="25" y="85" text-anchor="middle" fill="#94a3b8" font-size="12" transform="rotate(-90 25 85)">Titik didih</text>
-        <rect x="100" y="110" width="50" height="30" fill="#38bdf8" rx="4" style="transform-origin:125px 140px; animation:growBar 1s ease-out forwards"/>
-        <text x="125" y="103" text-anchor="middle" fill="#38bdf8" font-size="11">–162°C</text>
-        <text x="125" y="158" text-anchor="middle" fill="#e2e8f0" font-size="12">C₁</text>
-        <rect x="180" y="90" width="50" height="50" fill="#38bdf8" rx="4" style="transform-origin:205px 140px; animation:growBar 1s ease-out .2s forwards"/>
-        <text x="205" y="83" text-anchor="middle" fill="#38bdf8" font-size="11">–89°C</text>
-        <text x="205" y="158" text-anchor="middle" fill="#e2e8f0" font-size="12">C₂</text>
-        <rect x="260" y="70" width="50" height="70" fill="#38bdf8" rx="4" style="transform-origin:285px 140px; animation:growBar 1s ease-out .4s forwards"/>
-        <text x="285" y="63" text-anchor="middle" fill="#38bdf8" font-size="11">–42°C</text>
-        <text x="285" y="158" text-anchor="middle" fill="#e2e8f0" font-size="12">C₃</text>
-        <rect x="340" y="50" width="50" height="90" fill="#38bdf8" rx="4" style="transform-origin:365px 140px; animation:growBar 1s ease-out .6s forwards"/>
-        <text x="365" y="43" text-anchor="middle" fill="#38bdf8" font-size="11">0°C</text>
-        <text x="365" y="158" text-anchor="middle" fill="#e2e8f0" font-size="12">C₄</text>
-      </svg>
-      <div class="svg-cap">🎬 Animasi: batang titik didih tumbuh menunjukkan tren naik seiring jumlah C</div>
-    </div>
+  <h3>B. Hubungan Massa–Mol</h3>
+  <div class="rumus">m = n × Mr</div>
+  <div class="contoh">Contoh: 0,5 mol H₂O (Mr=18) → massa = 0,5 × 18 = 9 g.</div>
+
+  <h3>C. Stoikiometri Reaksi & Volume Gas</h3>
+  <p>Perbandingan koefisien = perbandingan mol. Alur:</p>
+  <p><code>massa → mol → bandingkan koefisien → mol zat dicari → volume/massa</code></p>
+  <div class="rumus">Vgas = n × 22,4 L (STP)</div>
+  <div class="contoh">Contoh: 4 g H₂ (Mr=2) = 2 mol. Reaksi 2H₂ + O₂ → 2H₂O, maka O₂ yang dibutuhkan = 1 mol = 22,4 L (STP).</div>
+
+  <h3>D. Penyetaraan Persamaan Reaksi</h3>
+  <p>Jumlah atom tiap unsur kiri = kanan (hukum kekekalan massa).</p>
+  <div class="rumus">CxHy + (x + y/4) O₂ → x CO₂ + (y/2) H₂O</div>
+  <div class="contoh">Contoh: C₃H₈ + 5O₂ → 3CO₂ + 4H₂O</div>
+
+  <h3>E. Molaritas Larutan</h3>
+  <div class="rumus">M = n / V = m / (Mr × V)</div>
+  <p>Untuk membuat larutan dengan M dan V tertentu:</p>
+  <div class="rumus">m = M × V × Mr</div>
+  <div class="contoh">Contoh: 500 mL NaCl 0,2 M (Mr=58,5) → m = 0,2 × 0,5 × 58,5 = 5,85 g.</div>
+
+  <h3>F. Pereaksi Pembatas</h3>
+  <p>Pereaksi pembatas adalah pereaksi yang habis terlebih dahulu dan menentukan jumlah produk.</p>
+  <ol>
+    <li>Hitung mol tiap pereaksi.</li>
+    <li>Bagi mol dengan koefisien.</li>
+    <li>Hasil terkecil = pereaksi pembatas.</li>
+    <li>Hitung sisa berdasarkan pembatas.</li>
+  </ol>
+  <div class="contoh">
+    Contoh: 4 mol H₂ + 3 mol O₂ (2H₂ + O₂ → 2H₂O)<br>
+    H₂: 4/2 = 2 · O₂: 3/1 = 3 → <strong>H₂ pembatas</strong><br>
+    O₂ bereaksi = ½ × 4 = 2 mol → sisa O₂ = 1 mol
   </div>
 
-  <div class="card">
-    <h3>E. Reaksi Substitusi Alkana</h3>
-    <p>Alkana + halogen (Cl₂/Br₂) + <b>cahaya/UV</b> → alkil halida + HX.</p>
-    <div class="formula">CH₄ + Cl₂ → CH₃Cl + HCl</div>
-    <p>Reaksi berlangsung bertahap: CH₃Cl → CH₂Cl₂ → CHCl₃ → CCl₄.</p>
-    <div class="svg-wrap">
-      <svg viewBox="0 0 500 120" xmlns="http://www.w3.org/2000/svg" font-family="Courier New,monospace">
-        <text x="20" y="50" fill="#38bdf8" font-size="16" font-weight="bold">CH₄</text>
-        <text x="70" y="50" fill="#fbbf24" font-size="18">+</text>
-        <text x="95" y="50" fill="#a78bfa" font-size="16" font-weight="bold">Cl₂</text>
-        <text x="145" y="50" fill="#fbbf24" font-size="18">→</text>
-        <text x="175" y="50" fill="#38bdf8" font-size="16" font-weight="bold" class="anim-pulse" style="transform-origin:200px 45px">CH₃Cl</text>
-        <text x="235" y="50" fill="#fbbf24" font-size="18">+</text>
-        <text x="260" y="50" fill="#f87171" font-size="16" font-weight="bold">HCl</text>
-        <text x="250" y="20" text-anchor="middle" fill="#fbbf24" font-size="12" class="anim-fade">UV / cahaya</text>
-        <text x="250" y="90" text-anchor="middle" fill="#94a3b8" font-size="11">Reaksi substitusi radikal bebas</text>
-      </svg>
-    </div>
-  </div>
+  <h3>G. Pembakaran Sempurna vs Tidak Sempurna</h3>
+  <table>
+    <tr><th>Aspek</th><th>Sempurna</th><th>Tidak Sempurna</th></tr>
+    <tr><td>Oksigen</td><td>Cukup</td><td>Kurang</td></tr>
+    <tr><td>Produk</td><td>CO₂ + H₂O</td><td>CO + H₂O (+C)</td></tr>
+    <tr><td>Dampak</td><td>Gas rumah kaca (CO₂)</td><td>CO racun, jelaga polusi</td></tr>
+    <tr><td>Contoh</td><td>CH₄ + 2O₂ → CO₂ + 2H₂O</td><td>2CH₄ + 3O₂ → 2CO + 4H₂O</td></tr>
+  </table>
+  <div class="note">CO (karbon monoksida) berbahaya karena mengikat hemoglobin lebih kuat daripada O₂ → menyebabkan keracunan, pusing, hingga kematian.</div>
 
-  <div class="card">
-    <h3>F. Reaksi Adisi Alkena — Aturan Markovnikov</h3>
-    <div class="box warn">
-      <b>Aturan Markovnikov:</b> atom H terikat pada C ikatan rangkap yang <b>H-nya lebih banyak</b>; atom Br terikat pada C yang <b>H-nya lebih sedikit</b>.
-    </div>
-    <p>CH₃–CH=CH₂ + HBr → CH₃–CHBr–CH₃ (2-bromopropana, produk utama)</p>
-    <div class="svg-wrap">
-      <svg viewBox="0 0 500 160" xmlns="http://www.w3.org/2000/svg" font-family="Courier New,monospace">
-        <g transform="translate(80,50)">
-          <text x="0" y="0" fill="#38bdf8" font-size="14" font-weight="bold">CH₃</text>
-          <line x1="30" y1="-4" x2="55" y2="-4" stroke="#e2e8f0" stroke-width="2"/>
-          <text x="60" y="0" fill="#fbbf24" font-size="14" font-weight="bold">CH</text>
-          <line x1="80" y1="-6" x2="100" y2="-6" stroke="#e2e8f0" stroke-width="2" class="anim-dash"/>
-          <line x1="80" y1="0" x2="100" y2="0" stroke="#e2e8f0" stroke-width="2" class="anim-dash"/>
-          <text x="105" y="4" fill="#fbbf24" font-size="14" font-weight="bold">CH₂</text>
-        </g>
-        <text x="230" y="54" fill="#fbbf24" font-size="16">+ HBr →</text>
-        <g transform="translate(320,50)">
-          <text x="0" y="0" fill="#38bdf8" font-size="14" font-weight="bold">CH₃</text>
-          <line x1="30" y1="-4" x2="55" y2="-4" stroke="#e2e8f0" stroke-width="2"/>
-          <text x="60" y="0" fill="#fbbf24" font-size="14" font-weight="bold">CH</text>
-          <line x1="80" y1="-4" x2="105" y2="-4" stroke="#e2e8f0" stroke-width="2"/>
-          <text x="110" y="0" fill="#fbbf24" font-size="14" font-weight="bold">CH₃</text>
-          <text x="58" y="-15" fill="#a78bfa" font-size="11">│</text>
-          <text x="54" y="-25" fill="#a78bfa" font-size="12" font-weight="bold" class="anim-float">Br</text>
-          <text x="65" y="30" text-anchor="middle" fill="#34d399" font-size="12">2-bromopropana (utama)</text>
-        </g>
-        <!-- H moving to C1, Br to C2 -->
-        <circle r="4" fill="#38bdf8">
-          <animateMotion dur="3s" repeatCount="indefinite" path="M250 50 Q 200 20 130 50"/>
-        </circle>
-        <circle r="4" fill="#a78bfa">
-          <animateMotion dur="3s" repeatCount="indefinite" path="M250 55 Q 220 90 185 55"/>
-        </circle>
-        <text x="250" y="130" text-anchor="middle" fill="#94a3b8" font-size="12">H masuk ke C yang H-nya lebih banyak (C1), Br masuk ke C yang H-nya lebih sedikit (C2)</text>
-      </svg>
-      <div class="svg-cap">🎬 Animasi: H (biru) bergerak ke C1, Br (ungu) bergerak ke C2 sesuai aturan Markovnikov</div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= BAB 4 ================= -->
-<section id="bab4">
-  <h2 class="section-title"><span class="num">4</span> Stoikiometri</h2>
-
-  <div class="card">
-    <h3>A. Konsep Mol — Rumus Inti</h3>
-    <p><b>Mol</b> adalah satuan jumlah zat dalam kimia. Satu mol zat mengandung 6,02 × 10²³ partikel (bilangan Avogadro).</p>
-    <div class="formula">n = m / Mr &nbsp;·&nbsp; n = N / N<sub>A</sub> &nbsp;·&nbsp; n = V / 22,4 &nbsp;·&nbsp; n = M × V</div>
-    <p style="font-size:.9rem;color:var(--muted)">n=mol · m=massa(g) · Mr=massa molar · N=partikel · N<sub>A</sub>=6,02×10²³ · V=volume(L) · M=molaritas</p>
-    <div class="box info">
-      <b>Ingat:</b><br>
-      • 1 mol gas pada STP (0°C, 1 atm) = 22,4 L<br>
-      • 1 mol zat = 6,02 × 10²³ partikel<br>
-      • Mr H₂O = 2(1) + 16 = 18 g/mol
-    </div>
-    <div class="svg-wrap">
-      <svg viewBox="0 0 500 180" xmlns="http://www.w3.org/2000/svg">
-        <!-- Central mol pulsing -->
-        <circle cx="250" cy="90" r="40" fill="rgba(56,189,248,.2)" stroke="#38bdf8" stroke-width="2" class="anim-pulse" style="transform-origin:250px 90px"/>
-        <text x="250" y="85" text-anchor="middle" fill="#38bdf8" font-size="18" font-weight="bold">n</text>
-        <text x="250" y="103" text-anchor="middle" fill="#e2e8f0" font-size="11">mol</text>
-        <!-- rotating dashes around center -->
-        <circle cx="250" cy="90" r="52" fill="none" stroke="#a78bfa" stroke-width="1" stroke-dasharray="3 6" class="anim-spin" style="transform-origin:250px 90px"/>
-        <!-- arrows -->
-        <line x1="210" y1="70" x2="120" y2="40" stroke="#a78bfa" stroke-width="2" marker-end="url(#m1)" class="anim-dash"/>
-        <line x1="290" y1="70" x2="380" y2="40" stroke="#a78bfa" stroke-width="2" marker-end="url(#m1)" class="anim-dash"/>
-        <line x1="210" y1="110" x2="120" y2="140" stroke="#a78bfa" stroke-width="2" marker-end="url(#m1)" class="anim-dash"/>
-        <line x1="290" y1="110" x2="380" y2="140" stroke="#a78bfa" stroke-width="2" marker-end="url(#m1)" class="anim-dash"/>
-        <defs><marker id="m1" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#a78bfa"/></marker></defs>
-        <rect x="20" y="20" width="90" height="40" rx="8" fill="rgba(251,191,36,.15)" stroke="#fbbf24"/>
-        <text x="65" y="38" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="bold">massa (g)</text>
-        <text x="65" y="52" text-anchor="middle" fill="#94a3b8" font-size="10">m = n × Mr</text>
-        <rect x="390" y="20" width="90" height="40" rx="8" fill="rgba(251,191,36,.15)" stroke="#fbbf24"/>
-        <text x="435" y="38" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="bold">partikel</text>
-        <text x="435" y="52" text-anchor="middle" fill="#94a3b8" font-size="10">N = n × N<sub>A</sub></text>
-        <rect x="20" y="120" width="90" height="40" rx="8" fill="rgba(251,191,36,.15)" stroke="#fbbf24"/>
-        <text x="65" y="138" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="bold">volume gas</text>
-        <text x="65" y="152" text-anchor="middle" fill="#94a3b8" font-size="10">V = n × 22,4</text>
-        <rect x="390" y="120" width="90" height="40" rx="8" fill="rgba(251,191,36,.15)" stroke="#fbbf24"/>
-        <text x="435" y="138" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="bold">molaritas</text>
-        <text x="435" y="152" text-anchor="middle" fill="#94a3b8" font-size="10">n = M × V</text>
-      </svg>
-      <div class="svg-cap">🎬 Animasi: pusat mol berdenyut & dikelilingi garis berputar; panah bergerak menuju 4 konsep turunan</div>
-    </div>
-  </div>
-
-  <div class="card">
-    <h3>B. Hubungan Massa–Mol</h3>
-    <div class="formula">m = n × Mr</div>
-    <p>Contoh: 0,5 mol H₂O (Mr=18) → massa = 0,5 × 18 = <b>9 g</b>.</p>
-  </div>
-
-  <div class="card">
-    <h3>C. Stoikiometri Reaksi & Volume Gas</h3>
-    <p>Perbandingan <b>koefisien = perbandingan mol</b>. Alur:</p>
-    <div class="box tip">
-      massa → mol → bandingkan koefisien → mol zat dicari → volume/massa
-    </div>
-    <div class="formula">V<sub>gas</sub> = n × 22,4 L (STP)</div>
-    <p>Contoh: 4 g H₂ (Mr=2) = 2 mol. Reaksi 2H₂ + O₂ → 2H₂O, maka O₂ yang dibutuhkan = 1 mol = 22,4 L (STP).</p>
-  </div>
-
-  <div class="card">
-    <h3>D. Penyetaraan Persamaan Reaksi</h3>
-    <p>Jumlah atom tiap unsur <b>kiri = kanan</b> (hukum kekekalan massa).</p>
-    <div class="formula">C<sub>x</sub>H<sub>y</sub> + (x + y/4) O₂ → x CO₂ + (y/2) H₂O</div>
-    <p>Contoh: C₃H₈ + 5O₂ → 3CO₂ + 4H₂O</p>
-    <div class="svg-wrap">
-      <svg viewBox="0 0 500 120" xmlns="http://www.w3.org/2000/svg" font-family="Courier New,monospace">
-        <text x="30" y="50" fill="#38bdf8" font-size="16" font-weight="bold">C₃H₈</text>
-        <text x="90" y="50" fill="#fbbf24" font-size="16">+</text>
-        <text x="110" y="50" fill="#a78bfa" font-size="16" font-weight="bold">5 O₂</text>
-        <text x="170" y="50" fill="#fbbf24" font-size="16">→</text>
-        <text x="190" y="50" fill="#34d399" font-size="16" font-weight="bold" class="anim-pulse" style="transform-origin:230px 45px">3 CO₂</text>
-        <text x="260" y="50" fill="#fbbf24" font-size="16">+</text>
-        <text x="280" y="50" fill="#38bdf8" font-size="16" font-weight="bold" class="anim-pulse" style="transform-origin:320px 45px">4 H₂O</text>
-        <text x="250" y="90" text-anchor="middle" fill="#94a3b8" font-size="12">C: 3=3 · H: 8=8 · O: 10=10 ✓ setara</text>
-      </svg>
-    </div>
-  </div>
-
-  <div class="card">
-    <h3>E. Molaritas Larutan</h3>
-    <div class="formula">M = n / V = m / (Mr × V)</div>
-    <p>Untuk membuat larutan dengan M dan V tertentu:</p>
-    <div class="formula">m = M × V × Mr</div>
-    <p>Contoh: 500 mL NaCl 0,2 M (Mr=58,5) → m = 0,2 × 0,5 × 58,5 = <b>5,85 g</b>.</p>
-  </div>
-
-  <div class="card">
-    <h3>F. Pereaksi Pembatas</h3>
-    <p>Pereaksi pembatas adalah pereaksi yang <b>habis terlebih dahulu</b> dan menentukan jumlah produk.</p>
-    <ol>
-      <li>Hitung mol tiap pereaksi.</li>
-      <li>Bagi mol dengan <b>koefisien</b>.</li>
-      <li>Hasil terkecil = <b>pereaksi pembatas</b>.</li>
-      <li>Hitung sisa berdasarkan pembatas.</li>
-    </ol>
-    <div class="box info">
-      Contoh: 4 mol H₂ + 3 mol O₂ (2H₂ + O₂ → 2H₂O)<br>
-      H₂: 4/2 = 2 · O₂: 3/1 = 3 → <b>H₂ pembatas</b><br>
-      O₂ bereaksi = ½ × 4 = 2 mol → sisa O₂ = 1 mol
-    </div>
-    <div class="svg-wrap">
-      <svg viewBox="0 0 500 180" xmlns="http://www.w3.org/2000/svg">
-        <text x="125" y="20" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="bold">Sebelum reaksi</text>
-        <g transform="translate(50,50)">
-          <circle cx="15" cy="15" r="8" fill="#38bdf8" class="anim-pulse" style="transform-origin:15px 15px"/><circle cx="35" cy="15" r="8" fill="#38bdf8" class="anim-pulse" style="transform-origin:35px 15px; animation-delay:.2s"/>
-          <circle cx="15" cy="35" r="8" fill="#38bdf8" class="anim-pulse" style="transform-origin:15px 35px; animation-delay:.4s"/><circle cx="35" cy="35" r="8" fill="#38bdf8" class="anim-pulse" style="transform-origin:35px 35px; animation-delay:.6s"/>
-          <text x="25" y="70" text-anchor="middle" fill="#38bdf8" font-size="11">4 H₂</text>
-        </g>
-        <g transform="translate(130,50)">
-          <circle cx="15" cy="15" r="10" fill="#a78bfa" class="anim-pulse" style="transform-origin:15px 15px"/><circle cx="40" cy="15" r="10" fill="#a78bfa" class="anim-pulse" style="transform-origin:40px 15px; animation-delay:.3s"/><circle cx="65" cy="15" r="10" fill="#a78bfa" class="anim-pulse" style="transform-origin:65px 15px; animation-delay:.6s"/>
-          <text x="40" y="70" text-anchor="middle" fill="#a78bfa" font-size="11">3 O₂</text>
-        </g>
-        <text x="250" y="75" fill="#fbbf24" font-size="20" class="anim-fade">→</text>
-        <text x="375" y="20" text-anchor="middle" fill="#34d399" font-size="13" font-weight="bold">Sesudah reaksi</text>
-        <g transform="translate(310,50)">
-          <rect x="0" y="0" width="22" height="22" rx="4" fill="#34d399" class="anim-float"/>
-          <rect x="26" y="0" width="22" height="22" rx="4" fill="#34d399" class="anim-float" style="animation-delay:.3s"/>
-          <rect x="52" y="0" width="22" height="22" rx="4" fill="#34d399" class="anim-float" style="animation-delay:.6s"/>
-          <rect x="78" y="0" width="22" height="22" rx="4" fill="#34d399" class="anim-float" style="animation-delay:.9s"/>
-          <text x="50" y="70" text-anchor="middle" fill="#34d399" font-size="11">4 H₂O</text>
-        </g>
-        <g transform="translate(430,50)">
-          <circle cx="15" cy="15" r="10" fill="#a78bfa" opacity=".6" class="anim-pulse" style="transform-origin:15px 15px"/>
-          <text x="15" y="70" text-anchor="middle" fill="#a78bfa" font-size="11">1 O₂ sisa</text>
-        </g>
-        <text x="250" y="150" text-anchor="middle" fill="#fbbf24" font-size="12">H₂ habis → pereaksi pembatas</text>
-      </svg>
-      <div class="svg-cap">🎬 Animasi: molekul H₂ & O₂ berdenyut; produk H₂O mengambang; O₂ sisa berdenyut pelan</div>
-    </div>
-  </div>
-
-  <div class="card">
-    <h3>G. Pembakaran Sempurna vs Tidak Sempurna</h3>
-    <div class="table-wrap">
-      <table>
-        <tr><th>Aspek</th><th>Sempurna</th><th>Tidak Sempurna</th></tr>
-        <tr><td>Oksigen</td><td>Cukup</td><td>Kurang</td></tr>
-        <tr><td>Produk</td><td>CO₂ + H₂O</td><td>CO + H₂O (+C)</td></tr>
-        <tr><td>Dampak</td><td>Gas rumah kaca (CO₂)</td><td>CO racun, jelaga polusi</td></tr>
-        <tr><td>Contoh</td><td>CH₄ + 2O₂ → CO₂ + 2H₂O</td><td>2CH₄ + 3O₂ → 2CO + 4H₂O</td></tr>
-      </table>
-    </div>
-    <div class="box warn">
-      <b>CO (karbon monoksida)</b> berbahaya karena mengikat hemoglobin lebih kuat daripada O₂ → menyebabkan keracunan, pusing, hingga kematian.
-    </div>
-    <div class="svg-wrap">
-      <svg viewBox="0 0 500 160" xmlns="http://www.w3.org/2000/svg">
-        <g transform="translate(125,80)">
-          <circle cx="0" cy="0" r="35" fill="rgba(52,211,153,.15)" stroke="#34d399" stroke-width="2" class="anim-pulse" style="transform-origin:0px 0px"/>
-          <text x="0" y="5" text-anchor="middle" fill="#34d399" font-size="14" font-weight="bold">O₂ cukup</text>
-          <text x="0" y="65" text-anchor="middle" fill="#34d399" font-size="12">Sempurna → CO₂ + H₂O</text>
-        </g>
-        <g transform="translate(375,80)">
-          <circle cx="0" cy="0" r="35" fill="rgba(248,113,113,.15)" stroke="#f87171" stroke-width="2" class="anim-shake"/>
-          <text x="0" y="5" text-anchor="middle" fill="#f87171" font-size="14" font-weight="bold">O₂ kurang</text>
-          <text x="0" y="65" text-anchor="middle" fill="#f87171" font-size="12">Tidak sempurna → CO + H₂O</text>
-        </g>
-        <path d="M160 80 L340 80" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5 5" class="anim-dash"/>
-      </svg>
-      <div class="svg-cap">🎬 Animasi: lingkaran pembakaran sempurna berdenyut tenang; pembakaran tidak sempurna bergetar (bahaya)</div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= PDF ================= -->
+  <!-- ================= PDF ================= -->
 <section id="pdf">
   <h2 class="section-title"><span class="num">📄</span> Kisi-Kisi Resmi SAS</h2>
   
@@ -1056,157 +658,401 @@
   </div>
 </section>
 
-<!-- ================= KUIS ================= -->
-<section id="kuis">
-  <h2 class="section-title"><span class="num">🧠</span> Kuis & Pembahasan</h2>
-  <div class="quiz">
-    <p style="margin-bottom:20px;color:var(--muted)">Pilih jawaban yang benar. Pembahasan muncul setelah menjawab.</p>
-    <div id="quizContainer"></div>
-    <div class="score-box" id="scoreBox" style="display:none">
-      <div>Skor Kamu</div>
-      <div class="big" id="scoreVal">0</div>
-      <div id="scoreMsg"></div>
-      <button class="btn" onclick="resetQuiz()">🔄 Ulangi Kuis</button>
+  <!-- ============================================================ -->
+  <!-- KUIS & PEMBAHASAN                                            -->
+  <!-- ============================================================ -->
+  <h2>🧠 Kuis & Pembahasan</h2>
+  <p>Pilih jawaban yang benar. Pembahasan muncul setelah menjawab.</p>
+
+  <div class="kuis-card" id="kuis-card">
+    <div class="kuis-header">
+      <span class="kuis-progress" id="kuis-progress">Soal 1 dari 20</span>
+      <span class="kuis-score" id="kuis-score">Skor: 0</span>
+    </div>
+
+    <div id="kuis-body">
+      <p class="soal-text" id="soal-text">Memuat soal…</p>
+      <div class="opsi-list" id="opsi-list"></div>
+      <div class="pembahasan" id="pembahasan"></div>
+
+      <div class="kuis-nav">
+        <button class="btn-kuis secondary" id="btn-prev" onclick="prevSoal()" disabled>← Sebelumnya</button>
+        <button class="btn-kuis" id="btn-next" onclick="nextSoal()" disabled>Selanjutnya →</button>
+      </div>
+    </div>
+
+    <div class="kuis-result" id="kuis-result">
+      <h3>🎉 Kuis Selesai!</h3>
+      <div class="big-score" id="final-score">0/20</div>
+      <p id="final-msg">Terus belajar ya!</p>
+      <button class="btn-kuis" onclick="restartKuis()" style="margin-top:16px;">🔄 Ulangi Kuis</button>
     </div>
   </div>
-</section>
+
+  <footer>
+    <p>⚗️ Kimia Kelas XI · Kisi-Kisi SAS Ganjil · TP 2026/2027</p>
+    <p>Dibuat dengan ❤️ untuk pembelajaran interaktif</p>
+  </footer>
 
 </div>
 
-<footer>
-  ⚗️ Kimia Kelas XI · SAS Ganjil TP 2026/2027<br>
-  Dibuat untuk belajar mandiri · Semangat!
-</footer>
-
+<!-- ============================================================ -->
+<!-- SCRIPT: ANIMASI GSAP + KUIS INTERAKTIF                       -->
+<!-- ============================================================ -->
 <script>
-const quizData = [
-  { q: "Atom dengan nomor atom 17 (Cl) cenderung mencapai kestabilan dengan cara...", opts: ["Melepas 1 elektron", "Menerima 1 elektron", "Melepas 7 elektron", "Menerima 7 elektron"], ans: 1, exp: "Cl memiliki konfigurasi 2,8,7 → butuh 1 elektron lagi untuk oktet, sehingga <b>menerima 1 elektron</b> membentuk Cl⁻." },
-  { q: "Senyawa ion umumnya memiliki titik leleh tinggi karena...", opts: ["Ikatan kovalen kuat", "Gaya elektrostatik antar ion sangat kuat", "Molekulnya kecil", "Tidak memiliki elektron"], ans: 1, exp: "Senyawa ion tersusun dari kation & anion yang terikat oleh <b>gaya elektrostatik kuat</b>, sehingga titik lelehnya tinggi." },
-  { q: "Molekul dengan 4 PEI dan 0 PEB memiliki bentuk...", opts: ["Linear", "Trigonal planar", "Tetrahedral", "Piramida trigonal"], ans: 2, exp: "4 PEI + 0 PEB → bentuk <b>tetrahedral</b> (contoh: CH₄)." },
-  { q: "Molekul H₂O berbentuk bengkok dan bersifat polar. Hal ini disebabkan...", opts: ["Ikatan nonpolar dan simetris", "Ikatan polar dan bentuk tidak simetris", "Ikatan ion", "Tidak ada PEB"], ans: 1, exp: "H₂O memiliki <b>ikatan polar</b> (O lebih elektronegatif) dan <b>bentuk bengkok/tidak simetris</b> akibat 2 PEB, sehingga resultan momen dipol ≠ 0 → polar." },
-  { q: "Pasangan molekul yang hanya memiliki gaya dispersi London adalah...", opts: ["H₂O dan NH₃", "CH₄ dan CO₂", "HCl dan HBr", "HF dan H₂O"], ans: 1, exp: "CH₄ dan CO₂ adalah molekul <b>nonpolar</b>, sehingga gaya antarmolekulnya hanya <b>gaya London (dispersi)</b>." },
-  { q: "Senyawa yang dapat membentuk ikatan hidrogen adalah...", opts: ["CH₄", "H₂S", "NH₃", "HCl"], ans: 2, exp: "Ikatan hidrogen terjadi jika H terikat langsung pada <b>F, O, atau N</b>. NH₃ memenuhi syarat (H–N)." },
-  { q: "Atom karbon yang terikat pada 3 atom karbon lain disebut...", opts: ["Primer", "Sekunder", "Tersier", "Kuarterner"], ans: 2, exp: "Karbon <b>tersier (3°)</b> terikat pada 3 atom C lain." },
-  { q: "Nama IUPAC dari CH₃–CH(CH₃)–CH₂–CH₃ adalah...", opts: ["2-metilbutana", "3-metilbutana", "2-metilpropana", "n-pentana"], ans: 0, exp: "Rantai utama 4 C (butana), cabang metil di posisi 2 → <b>2-metilbutana</b>." },
-  { q: "Senyawa alkena yang memiliki isomer geometri cis-trans adalah...", opts: ["1-butena", "2-butena", "propena", "etena"], ans: 1, exp: "<b>2-butena</b> memiliki setiap C ikatan rangkap terikat pada dua gugus berbeda (H dan CH₃), sehingga punya isomer cis-trans. 1-butena tidak." },
-  { q: "Produk utama adisi HBr pada CH₃–CH=CH₂ menurut aturan Markovnikov adalah...", opts: ["1-bromopropana", "2-bromopropana", "1,2-dibromopropana", "propanol"], ans: 1, exp: "Markovnikov: H ke C yang H-nya lebih banyak (C1), Br ke C yang H-nya lebih sedikit (C2) → <b>2-bromopropana</b>." },
-  { q: "Urutan titik didih yang benar untuk hidrokarbon dengan Mr sama adalah...", opts: ["Bercabang > lurus", "Lurus > bercabang", "Sama saja", "Tergantung warna"], ans: 1, exp: "Rantai <b>lurus</b> memiliki luas permukaan kontak lebih besar → gaya London lebih kuat → titik didih lebih tinggi daripada bercabang." },
-  { q: "Massa 0,5 mol H₂O (Mr = 18) adalah...", opts: ["4,5 g", "9 g", "18 g", "36 g"], ans: 1, exp: "m = n × Mr = 0,5 × 18 = <b>9 g</b>." },
-  { q: "Volume 2 mol gas O₂ pada STP adalah...", opts: ["11,2 L", "22,4 L", "44,8 L", "67,2 L"], ans: 2, exp: "V = n × 22,4 = 2 × 22,4 = <b>44,8 L</b>." },
-  { q: "Koefisien O₂ pada pembakaran sempurna C₃H₈ adalah...", opts: ["3", "4", "5", "6"], ans: 2, exp: "C₃H₈ + 5O₂ → 3CO₂ + 4H₂O. Koefisien O₂ = <b>5</b>." },
-  { q: "Untuk membuat 500 mL larutan NaCl 0,2 M (Mr = 58,5), massa NaCl yang diperlukan adalah...", opts: ["2,925 g", "5,85 g", "11,7 g", "1,17 g"], ans: 1, exp: "m = M × V × Mr = 0,2 × 0,5 × 58,5 = <b>5,85 g</b>." },
-  { q: "Pada reaksi 4 mol H₂ + 3 mol O₂ (2H₂ + O₂ → 2H₂O), pereaksi pembatasnya adalah...", opts: ["H₂", "O₂", "H₂O", "Tidak ada"], ans: 0, exp: "H₂: 4/2 = 2 · O₂: 3/1 = 3 → terkecil H₂ = <b>pereaksi pembatas</b>. Sisa O₂ = 1 mol." },
-  { q: "Pembakaran tidak sempurna hidrokarbon menghasilkan gas berbahaya yaitu...", opts: ["CO₂", "CO", "O₂", "N₂"], ans: 1, exp: "Pembakaran tidak sempurna menghasilkan <b>CO (karbon monoksida)</b> yang beracun dan berbahaya bagi kesehatan." },
-  { q: "Jumlah domain elektron pada atom pusat H₂O adalah...", opts: ["2", "3", "4", "5"], ans: 2, exp: "H₂O: 2 PEI + 2 PEB = <b>4 domain elektron</b>." },
-  { q: "Molekul berikut yang bersifat nonpolar adalah...", opts: ["H₂O", "NH₃", "CO₂", "SO₂"], ans: 2, exp: "CO₂ berbentuk <b>linear simetris</b> → resultan momen dipol = 0 → nonpolar." },
-  { q: "Nama IUPAC untuk CH₃–C≡C–CH₃ adalah...", opts: ["1-butuna", "2-butuna", "butana", "2-butena"], ans: 1, exp: "Rantai 4 C dengan ikatan rangkap tiga di posisi 2 → <b>2-butuna</b>." }
+/* ============================================================
+   BAGIAN 1: ANIMASI GSAP
+   ============================================================ */
+
+function playTransferElektron() {
+  if (!document.querySelector("#elektron-na")) return;
+  gsap.set("#elektron-na", { x: 0, y: 0, opacity: 1, scale: 1 });
+  gsap.set("#label-na, #label-cl", { opacity: 0, y: 0 });
+
+  const tl = gsap.timeline();
+  tl.to("#elektron-na", { scale: 1.5, duration: 0.35, yoyo: true, repeat: 1 })
+    .to("#elektron-na", { x: 255, duration: 1.2, ease: "power2.inOut" }, "+=0.2")
+    .to("#elektron-na", { scale: 0, opacity: 0, duration: 0.4 })
+    .to("#label-na", { opacity: 1, y: -5, duration: 0.4 }, "-=0.2")
+    .to("#label-cl", { opacity: 1, y: -5, duration: 0.4 }, "<")
+    .to("#atom-na, #atom-cl", {
+      scale: 1.08, duration: 0.5, yoyo: true, repeat: 1, transformOrigin: "center"
+    }, "-=0.2");
+}
+
+let vseprPlayed = false;
+function playVSEPR() {
+  if (!document.querySelector("#mol-ch4")) return;
+  gsap.killTweensOf("#mol-ch4, #mol-nh3, #mol-h2o, #peb-nh3, #peb-h2o-1, #peb-h2o-2");
+
+  gsap.to("#mol-ch4", { rotation: 360, duration: 6, repeat: -1, ease: "none", transformOrigin: "60px 60px" });
+  gsap.to("#mol-nh3", { rotation: 360, duration: 6, repeat: -1, ease: "none", transformOrigin: "60px 65px", delay: 0.4 });
+  gsap.to("#mol-h2o", { rotation: 360, duration: 6, repeat: -1, ease: "none", transformOrigin: "60px 70px", delay: 0.8 });
+
+  gsap.to("#peb-nh3", { scale: 1.6, duration: 0.7, repeat: -1, yoyo: true, transformOrigin: "center" });
+  gsap.to("#peb-h2o-1, #peb-h2o-2", {
+    scale: 1.6, duration: 0.7, repeat: -1, yoyo: true, transformOrigin: "center", stagger: 0.25
+  });
+
+  if (!vseprPlayed) {
+    gsap.from(".mol-card", { opacity: 0, y: 30, duration: 0.8, stagger: 0.2, ease: "back.out(1.7)" });
+    vseprPlayed = true;
+  }
+}
+
+function playGrafik() {
+  if (!document.querySelector(".bar")) return;
+  gsap.set(".bar", { scaleY: 0, transformOrigin: "bottom" });
+  gsap.set(".bar-value", { opacity: 0 });
+
+  const tl = gsap.timeline();
+  tl.to(".bar", { scaleY: 1, duration: 1, stagger: 0.25, ease: "elastic.out(1, 0.6)" })
+    .to(".bar-value", { opacity: 1, duration: 0.3, stagger: 0.1 }, "-=0.5");
+}
+
+function playDipol() {
+  if (!document.querySelector("#arrow-resultan")) return;
+  gsap.killTweensOf("#arrow-co2-l, #arrow-co2-r, #arrow-h2o-l, #arrow-h2o-r, #arrow-resultan");
+  gsap.set("#arrow-resultan", { opacity: 0, scaleY: 0, transformOrigin: "top" });
+  gsap.set("#arrow-co2-l, #arrow-co2-r, #arrow-h2o-l, #arrow-h2o-r", { opacity: 1 });
+
+  const tl = gsap.timeline();
+  tl.to("#arrow-co2-l, #arrow-co2-r", { opacity: 0.3, duration: 0.6, yoyo: true, repeat: 2 })
+    .to("#arrow-co2-l, #arrow-co2-r", { opacity: 0.2, duration: 0.5 })
+    .to("#arrow-resultan", { opacity: 1, scaleY: 1, duration: 0.8, ease: "back.out(2)" }, "+=0.3")
+    .to("#arrow-resultan", { scaleX: 1.3, duration: 0.4, yoyo: true, repeat: 1, transformOrigin: "center" });
+}
+
+function playMarkovnikov() {
+  if (!document.querySelector("#c1")) return;
+  gsap.set("#atom-h, #label-h, #atom-br, #label-br", { opacity: 0, x: 0, y: 0, scale: 1 });
+  gsap.set("#hasil", { opacity: 0, y: 10 });
+  gsap.set("#ikat-1, #ikat-2", { opacity: 1 });
+
+  const tl = gsap.timeline();
+  tl.fromTo("#atom-h", { opacity: 0, x: -60, y: -80, scale: 0.5 },
+              { opacity: 1, x: 0, y: -35, scale: 1, duration: 0.8, ease: "back.out(1.7)" })
+    .fromTo("#label-h", { opacity: 0 }, { opacity: 1, duration: 0.2 }, "-=0.4")
+    .fromTo("#atom-br", { opacity: 0, x: 60, y: -80, scale: 0.5 },
+              { opacity: 1, x: 0, y: -35, scale: 1, duration: 0.8, ease: "back.out(1.7)" }, "-=0.3")
+    .fromTo("#label-br", { opacity: 0 }, { opacity: 1, duration: 0.2 }, "-=0.4")
+    .to("#ikat-2", { opacity: 0, duration: 0.4 })
+    .to("#c1, #c2", { fill: "#7ED321", duration: 0.4 }, "-=0.3")
+    .to("#hasil", { opacity: 1, y: 0, duration: 0.6, ease: "back.out(1.5)" });
+}
+
+/* ============================================================
+   BAGIAN 2: DATA KUIS (20 SOAL)
+   ============================================================ */
+const soalKuis = [
+  {
+    q: "Atom dengan nomor atom 17 (Cl) cenderung mencapai kestabilan dengan cara...",
+    opsi: ["Melepas 1 elektron", "Menerima 1 elektron", "Melepas 7 elektron", "Menerima 7 elektron"],
+    benar: 1,
+    pembahasan: "Cl memiliki konfigurasi 2,8,7 → butuh 1 elektron lagi untuk oktet, sehingga menerima 1 elektron membentuk Cl⁻."
+  },
+  {
+    q: "Senyawa ion umumnya memiliki titik leleh tinggi karena...",
+    opsi: ["Ikatan kovalen kuat", "Gaya elektrostatik antar ion sangat kuat", "Molekulnya kecil", "Tidak memiliki elektron"],
+    benar: 1,
+    pembahasan: "Senyawa ion tersusun dari kation & anion yang terikat oleh gaya elektrostatik kuat, sehingga titik lelehnya tinggi."
+  },
+  {
+    q: "Molekul dengan 4 PEI dan 0 PEB memiliki bentuk...",
+    opsi: ["Linear", "Trigonal planar", "Tetrahedral", "Piramida trigonal"],
+    benar: 2,
+    pembahasan: "4 PEI + 0 PEB → bentuk tetrahedral (contoh: CH₄)."
+  },
+  {
+    q: "Molekul H₂O berbentuk bengkok dan bersifat polar. Hal ini disebabkan...",
+    opsi: ["Ikatan nonpolar dan simetris", "Ikatan polar dan bentuk tidak simetris", "Ikatan ion", "Tidak ada PEB"],
+    benar: 1,
+    pembahasan: "H₂O memiliki ikatan polar (O lebih elektronegatif) dan bentuk bengkok/tidak simetris akibat 2 PEB, sehingga resultan momen dipol ≠ 0 → polar."
+  },
+  {
+    q: "Pasangan molekul yang hanya memiliki gaya dispersi London adalah...",
+    opsi: ["H₂O dan NH₃", "CH₄ dan CO₂", "HCl dan HBr", "HF dan H₂O"],
+    benar: 1,
+    pembahasan: "CH₄ dan CO₂ adalah molekul nonpolar, sehingga gaya antarmolekulnya hanya gaya London (dispersi)."
+  },
+  {
+    q: "Senyawa yang dapat membentuk ikatan hidrogen adalah...",
+    opsi: ["CH₄", "H₂S", "NH₃", "HCl"],
+    benar: 2,
+    pembahasan: "Ikatan hidrogen terjadi jika H terikat langsung pada F, O, atau N. NH₃ memenuhi syarat (H–N)."
+  },
+  {
+    q: "Atom karbon yang terikat pada 3 atom karbon lain disebut...",
+    opsi: ["Primer", "Sekunder", "Tersier", "Kuarterner"],
+    benar: 2,
+    pembahasan: "Karbon tersier (3°) terikat pada 3 atom C lain."
+  },
+  {
+    q: "Nama IUPAC dari CH₃–CH(CH₃)–CH₂–CH₃ adalah...",
+    opsi: ["2-metilbutana", "3-metilbutana", "2-metilpropana", "n-pentana"],
+    benar: 0,
+    pembahasan: "Rantai utama 4 C (butana), cabang metil di posisi 2 → 2-metilbutana."
+  },
+  {
+    q: "Senyawa alkena yang memiliki isomer geometri cis-trans adalah...",
+    opsi: ["1-butena", "2-butena", "propena", "etena"],
+    benar: 1,
+    pembahasan: "2-butena memiliki setiap C ikatan rangkap terikat pada dua gugus berbeda (H dan CH₃), sehingga punya isomer cis-trans. 1-butena tidak."
+  },
+  {
+    q: "Produk utama adisi HBr pada CH₃–CH=CH₂ menurut aturan Markovnikov adalah...",
+    opsi: ["1-bromopropana", "2-bromopropana", "1,2-dibromopropana", "propanol"],
+    benar: 1,
+    pembahasan: "Markovnikov: H ke C yang H-nya lebih banyak (C1), Br ke C yang H-nya lebih sedikit (C2) → 2-bromopropana."
+  },
+  {
+    q: "Urutan titik didih yang benar untuk hidrokarbon dengan Mr sama adalah...",
+    opsi: ["Bercabang > lurus", "Lurus > bercabang", "Sama saja", "Tergantung warna"],
+    benar: 1,
+    pembahasan: "Rantai lurus memiliki luas permukaan kontak lebih besar → gaya London lebih kuat → titik didih lebih tinggi daripada bercabang."
+  },
+  {
+    q: "Massa 0,5 mol H₂O (Mr = 18) adalah...",
+    opsi: ["4,5 g", "9 g", "18 g", "36 g"],
+    benar: 1,
+    pembahasan: "m = n × Mr = 0,5 × 18 = 9 g."
+  },
+  {
+    q: "Volume 2 mol gas O₂ pada STP adalah...",
+    opsi: ["11,2 L", "22,4 L", "44,8 L", "67,2 L"],
+    benar: 2,
+    pembahasan: "V = n × 22,4 = 2 × 22,4 = 44,8 L."
+  },
+  {
+    q: "Koefisien O₂ pada pembakaran sempurna C₃H₈ adalah...",
+    opsi: ["3", "4", "5", "6"],
+    benar: 2,
+    pembahasan: "C₃H₈ + 5O₂ → 3CO₂ + 4H₂O. Koefisien O₂ = 5."
+  },
+  {
+    q: "Untuk membuat 500 mL larutan NaCl 0,2 M (Mr = 58,5), massa NaCl yang diperlukan adalah...",
+    opsi: ["2,925 g", "5,85 g", "11,7 g", "1,17 g"],
+    benar: 1,
+    pembahasan: "m = M × V × Mr = 0,2 × 0,5 × 58,5 = 5,85 g."
+  },
+  {
+    q: "Pada reaksi 4 mol H₂ + 3 mol O₂ (2H₂ + O₂ → 2H₂O), pereaksi pembatasnya adalah...",
+    opsi: ["H₂", "O₂", "H₂O", "Tidak ada"],
+    benar: 0,
+    pembahasan: "H₂: 4/2 = 2 · O₂: 3/1 = 3 → terkecil H₂ = pereaksi pembatas. Sisa O₂ = 1 mol."
+  },
+  {
+    q: "Pembakaran tidak sempurna hidrokarbon menghasilkan gas berbahaya yaitu...",
+    opsi: ["CO₂", "CO", "O₂", "N₂"],
+    benar: 1,
+    pembahasan: "Pembakaran tidak sempurna menghasilkan CO (karbon monoksida) yang beracun dan berbahaya bagi kesehatan."
+  },
+  {
+    q: "Jumlah domain elektron pada atom pusat H₂O adalah...",
+    opsi: ["2", "3", "4", "5"],
+    benar: 2,
+    pembahasan: "H₂O: 2 PEI + 2 PEB = 4 domain elektron."
+  },
+  {
+    q: "Molekul berikut yang bersifat nonpolar adalah...",
+    opsi: ["H₂O", "NH₃", "CO₂", "SO₂"],
+    benar: 2,
+    pembahasan: "CO₂ berbentuk linear simetris → resultan momen dipol = 0 → nonpolar."
+  },
+  {
+    q: "Nama IUPAC untuk CH₃–C≡C–CH₃ adalah...",
+    opsi: ["1-butuna", "2-butuna", "butana", "2-butena"],
+    benar: 1,
+    pembahasan: "Rantai 4 C dengan ikatan rangkap tiga di posisi 2 → 2-butuna."
+  }
 ];
 
-let answered = 0, correct = 0;
-const container = document.getElementById('quizContainer');
+/* ============================================================
+   BAGIAN 3: LOGIKA KUIS
+   ============================================================ */
+let idxSoal = 0;
+let jawabanUser = new Array(soalKuis.length).fill(null);
+let skor = 0;
 
-function renderQuiz(){
-  container.innerHTML = '';
-  answered = 0; correct = 0;
-  document.getElementById('scoreBox').style.display = 'none';
-  quizData.forEach((item, i) => {
-    const div = document.createElement('div');
-    div.className = 'q-item';
-    div.innerHTML = `<div class="qnum">Soal ${i+1} dari ${quizData.length}</div>
-      <div class="qtext">${item.q}</div>
-      <div class="opts"></div>
-      <div class="explain"><b>Pembahasan:</b> ${item.exp}</div>`;
-    const optsDiv = div.querySelector('.opts');
-    item.opts.forEach((opt, j) => {
-      const o = document.createElement('div');
-      o.className = 'opt';
-      o.innerHTML = `<span>${String.fromCharCode(65+j)}. ${opt}</span><span class="mark"></span>`;
-      o.onclick = () => answer(div, o, j, item.ans, optsDiv);
-      optsDiv.appendChild(o);
-    });
-    container.appendChild(div);
+function renderSoal() {
+  const s = soalKuis[idxSoal];
+  document.getElementById("kuis-progress").textContent = `Soal ${idxSoal + 1} dari ${soalKuis.length}`;
+  document.getElementById("kuis-score").textContent = `Skor: ${skor}`;
+  document.getElementById("soal-text").textContent = s.q;
+
+  const list = document.getElementById("opsi-list");
+  list.innerHTML = "";
+  s.opsi.forEach((opt, i) => {
+    const btn = document.createElement("button");
+    btn.className = "opsi";
+    btn.textContent = `${String.fromCharCode(65 + i)}. ${opt}`;
+    btn.onclick = () => jawab(i, btn);
+    if (jawabanUser[idxSoal] !== null) {
+      btn.disabled = true;
+      if (i === s.benar) btn.classList.add("benar");
+      else if (i === jawabanUser[idxSoal]) btn.classList.add("salah");
+      else btn.classList.add("dim");
+    }
+    list.appendChild(btn);
   });
-}
 
-function answer(div, el, chosen, ans, optsDiv){
-  if(div.dataset.done) return;
-  div.dataset.done = '1';
-  answered++;
-  const allOpts = optsDiv.querySelectorAll('.opt');
-  allOpts.forEach(o => o.classList.add('disabled'));
-  if(chosen === ans){
-    el.classList.add('correct');
-    el.querySelector('.mark').textContent = '✓';
-    correct++;
+  const pemb = document.getElementById("pembahasan");
+  if (jawabanUser[idxSoal] !== null) {
+    pemb.style.display = "block";
+    pemb.innerHTML = `<strong>Pembahasan:</strong> ${s.pembahasan}`;
   } else {
-    el.classList.add('wrong');
-    el.querySelector('.mark').textContent = '✗';
-    allOpts[ans].classList.add('correct');
-    allOpts[ans].querySelector('.mark').textContent = '✓';
+    pemb.style.display = "none";
   }
-  div.querySelector('.explain').classList.add('show');
-  if(answered === quizData.length) showScore();
+
+  document.getElementById("btn-prev").disabled = idxSoal === 0;
+  document.getElementById("btn-next").disabled = jawabanUser[idxSoal] === null;
+  document.getElementById("btn-next").textContent =
+    idxSoal === soalKuis.length - 1 ? "Lihat Hasil →" : "Selanjutnya →";
 }
 
-function showScore(){
-  const box = document.getElementById('scoreBox');
-  box.style.display = 'block';
-  const val = document.getElementById('scoreVal');
-  val.textContent = correct + ' / ' + quizData.length;
-  const pct = Math.round(correct/quizData.length*100);
-  let msg = '';
-  if(pct >= 90) msg = '🏆 Luar biasa! Kamu siap ujian!';
-  else if(pct >= 70) msg = '👍 Bagus! Tinggal sedikit lagi.';
-  else if(pct >= 50) msg = '💪 Cukup, terus belajar ya!';
-  else msg = '📚 Jangan menyerah, baca ulang materinya!';
-  document.getElementById('scoreMsg').innerHTML = `<p style="margin-top:10px">${msg} (${pct}%)</p>`;
-  box.scrollIntoView({behavior:'smooth', block:'center'});
-}
+function jawab(i, btn) {
+  if (jawabanUser[idxSoal] !== null) return;
+  jawabanUser[idxSoal] = i;
+  const s = soalKuis[idxSoal];
+  const semuaOpsi = document.querySelectorAll("#opsi-list .opsi");
 
-function resetQuiz(){
-  renderQuiz();
-  document.getElementById('kuis').scrollIntoView({behavior:'smooth'});
-}
-
-renderQuiz();
-
-/* ===== ANIMATION PAUSE/PLAY ===== */
-let animPaused = false;
-function toggleAnim(){
-  animPaused = !animPaused;
-  document.body.classList.toggle('anim-paused', animPaused);
-  document.getElementById('animToggle').textContent = animPaused ? '▶️' : '⏸️';
-  // pause SMIL animations
-  document.querySelectorAll('svg').forEach(svg => {
-    if(animPaused) svg.pauseAnimations && svg.pauseAnimations();
-    else svg.unpauseAnimations && svg.unpauseAnimations();
+  semuaOpsi.forEach((b, j) => {
+    b.disabled = true;
+    if (j === s.benar) b.classList.add("benar");
+    else if (j === i) b.classList.add("salah");
+    else b.classList.add("dim");
   });
+
+  if (i === s.benar) {
+    skor++;
+    gsap.fromTo(btn, { scale: 1 }, { scale: 1.05, duration: 0.2, yoyo: true, repeat: 1 });
+  } else {
+    gsap.fromTo(btn, { x: -5 }, { x: 0, duration: 0.3, ease: "elastic.out(1, 0.4)" });
+  }
+
+  document.getElementById("kuis-score").textContent = `Skor: ${skor}`;
+
+  const pemb = document.getElementById("pembahasan");
+  pemb.style.display = "block";
+  pemb.innerHTML = `<strong>Pembahasan:</strong> ${s.pembahasan}`;
+  gsap.from(pemb, { opacity: 0, y: -10, duration: 0.4 });
+
+  document.getElementById("btn-next").disabled = false;
 }
 
-/* ===== PROGRESS BAR ===== */
-window.addEventListener('scroll', () => {
-  const h = document.documentElement;
-  const p = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
-  document.getElementById('progressBar').style.width = p + '%';
-});
+function nextSoal() {
+  if (idxSoal < soalKuis.length - 1) {
+    idxSoal++;
+    renderSoal();
+    gsap.fromTo("#kuis-body", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.4 });
+  } else {
+    tampilkanHasil();
+  }
+}
 
-const sections = document.querySelectorAll('section');
-const navLinks = document.querySelectorAll('nav a');
-window.addEventListener('scroll', () => {
-  let cur = '';
-  sections.forEach(s => {
-    if(window.scrollY >= s.offsetTop - 120) cur = s.id;
-  });
-  navLinks.forEach(a => {
-    a.classList.toggle('active', a.getAttribute('href') === '#'+cur);
-  });
-});
+function prevSoal() {
+  if (idxSoal > 0) {
+    idxSoal--;
+    renderSoal();
+    gsap.fromTo("#kuis-body", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.4 });
+  }
+}
 
-navLinks.forEach(a => {
-  a.onclick = e => {
-    e.preventDefault();
-    document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'});
-  };
+function tampilkanHasil() {
+  document.getElementById("kuis-body").style.display = "none";
+  const res = document.getElementById("kuis-result");
+  res.style.display = "block";
+  document.getElementById("final-score").textContent = `${skor}/${soalKuis.length}`;
+
+  let msg = "";
+  const persen = (skor / soalKuis.length) * 100;
+  if (persen >= 90) msg = "Luar biasa! Kamu sudah sangat siap untuk SAS! 🏆";
+  else if (persen >= 75) msg = "Bagus! Sedikit lagi menuju sempurna. 💪";
+  else if (persen >= 60) msg = "Cukup baik. Ulangi bagian yang masih salah ya. 📚";
+  else msg = "Jangan menyerah! Baca ulang materi lalu coba lagi. 🔥";
+  document.getElementById("final-msg").textContent = msg;
+
+  gsap.from(res, { opacity: 0, scale: 0.8, duration: 0.6, ease: "back.out(1.7)" });
+  gsap.from("#final-score", { scale: 0, duration: 0.8, delay: 0.2, ease: "elastic.out(1, 0.5)" });
+}
+
+function restartKuis() {
+  idxSoal = 0;
+  skor = 0;
+  jawabanUser = new Array(soalKuis.length).fill(null);
+  document.getElementById("kuis-result").style.display = "none";
+  document.getElementById("kuis-body").style.display = "block";
+  renderSoal();
+  gsap.from("#kuis-body", { opacity: 0, y: 20, duration: 0.5 });
+}
+
+/* ============================================================
+   BAGIAN 4: INIT — AUTO-PLAY & RENDER KUIS
+   ============================================================ */
+document.addEventListener("DOMContentLoaded", () => {
+  // Auto-play animasi saat di-scroll
+  const map = [
+    { sel: "#svg-transfer", fn: playTransferElektron },
+    { sel: "#mol-ch4",      fn: playVSEPR },
+    { sel: ".bar",          fn: playGrafik },
+    { sel: "#mol-co2",      fn: playDipol },
+    { sel: "#c1",           fn: playMarkovnikov }
+  ];
+
+  map.forEach(({ sel, fn }) => {
+    const el = document.querySelector(sel);
+    if (!el) return;
+    const target = el.closest(".anim-box") || el;
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { fn(); obs.unobserve(e.target); }
+      });
+    }, { threshold: 0.4 });
+    obs.observe(target);
+  });
+
+  // Render kuis awal
+  renderSoal();
 });
 </script>
 </body>
