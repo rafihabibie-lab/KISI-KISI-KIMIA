@@ -3,1056 +3,1705 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>⚗️ Kimia Kelas XI — Kisi-Kisi SAS Ganjil</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<title>Bahan Ajar SAS Kimia Kelas XI Semester 1</title>
 <style>
-  :root {
-    --biru: #4A90E2;
-    --hijau: #7ED321;
-    --oranye: #F5A623;
-    --gelap: #2c3e50;
-    --bg: #f5f8fc;
-    --merah: #e74c3c;
-    --ungu: #9B59B6;
+  :root{
+    --primary:#0f766e; --primary-light:#14b8a6; --accent:#f59e0b;
+    --dark:#0b1120; --card:#ffffff; --text:#1e293b; --muted:#64748b;
+    --grad1:linear-gradient(135deg,#0f766e,#14b8a6,#06b6d4);
+    --grad2:linear-gradient(135deg,#f59e0b,#ef4444);
+    --grad3:linear-gradient(135deg,#6366f1,#8b5cf6,#ec4899);
   }
-  * { box-sizing: border-box; }
-  body {
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    margin: 0; padding: 0;
-    background: var(--bg);
-    color: var(--gelap);
-    line-height: 1.7;
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+    background:#f1f5f9; color:var(--text); line-height:1.7;
   }
-  .container { max-width: 860px; margin: 0 auto; padding: 24px 20px 60px; }
-  header {
-    text-align: center; padding: 40px 20px 24px;
-    background: linear-gradient(135deg, #4A90E2 0%, #357ABD 100%);
-    color: white; border-radius: 0 0 24px 24px; margin-bottom: 28px;
+  /* ===== PARTICLES CANVAS ===== */
+  #particles{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  /* ===== HEADER / HERO ===== */
+  header.hero{
+    position:relative;z-index:1;overflow:hidden;
+    background:var(--grad1); color:#fff; padding:80px 20px 60px; text-align:center;
   }
-  header h1 { margin: 0 0 8px; font-size: 2em; }
-  header p { margin: 0; opacity: 0.9; font-size: 0.95em; }
-
-  h2 { color: var(--biru); font-size: 1.5em; margin: 40px 0 12px;
-       padding-bottom: 8px; border-bottom: 2px solid #e3ecf7; }
-  h3 { color: #357ABD; font-size: 1.15em; margin: 28px 0 10px; }
-  h4 { color: #555; font-size: 1em; margin: 20px 0 8px; }
-  p { margin: 10px 0; }
-  ul, ol { padding-left: 22px; }
-  li { margin: 6px 0; }
-  strong { color: #1a252f; }
-  code { background: #eef4ff; padding: 2px 6px; border-radius: 4px;
-         font-size: 0.92em; color: #c0392b; }
-
-  table { width: 100%; border-collapse: collapse; margin: 14px 0;
-          font-size: 0.92em; background: white; border-radius: 10px;
-          overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
-  th { background: var(--biru); color: white; padding: 10px 12px;
-       text-align: left; font-weight: 600; }
-  td { padding: 9px 12px; border-top: 1px solid #eef2f7; }
-  tr:nth-child(even) td { background: #f9fbfe; }
-
-  .note { background: #fff8e1; border-left: 4px solid var(--oranye);
-          padding: 12px 16px; border-radius: 6px; margin: 16px 0; font-size: 0.92em; }
-  .contoh { background: #eef9f0; border-left: 4px solid var(--hijau);
-            padding: 12px 16px; border-radius: 6px; margin: 16px 0; font-size: 0.92em; }
-  .rumus { background: #f0f4ff; border: 1px dashed var(--biru);
-           padding: 12px 16px; border-radius: 8px; text-align: center;
-           font-weight: 600; margin: 16px 0; color: #2c3e50; }
-
-  /* ============ ANIMASI ============ */
-  .anim-box {
-    background: #f8fafc; border-radius: 14px; padding: 20px 18px;
-    margin: 24px 0; border: 1px solid #e3ecf7; text-align: center;
-    box-shadow: 0 2px 10px rgba(74,144,226,0.06);
+  header.hero::before{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(circle at 20% 30%,rgba(255,255,255,.18),transparent 40%),
+               radial-gradient(circle at 80% 70%,rgba(255,255,255,.12),transparent 40%);
   }
-  .anim-box .anim-title { font-size: 0.95em; font-weight: 600;
-                          color: var(--biru); margin: 0 0 4px; }
-  .anim-caption { font-size: 0.85em; color: #666; margin: 10px 0 0; line-height: 1.5; }
-  .btn-anim {
-    display: inline-block; margin-top: 14px; background: var(--biru);
-    color: #fff; border: none; padding: 9px 22px; border-radius: 8px;
-    cursor: pointer; font-size: 13px; font-weight: 600;
-    transition: transform .2s, background .2s;
+  .hero h1{font-size:clamp(1.6rem,4vw,3rem);position:relative;animation:fadeUp 1s ease}
+  .hero p{font-size:clamp(.9rem,2vw,1.2rem);opacity:.92;margin-top:14px;position:relative;animation:fadeUp 1.3s ease}
+  .badge{
+    display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);
+    padding:6px 18px;border-radius:50px;font-size:.85rem;margin-bottom:18px;
+    position:relative;animation:fadeUp .6s ease;backdrop-filter:blur(6px);
   }
-  .btn-anim:hover { background: #357ABD; transform: translateY(-2px); }
-  .btn-anim:active { transform: translateY(0); }
-
-  .mol-row { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 10px; }
-  .mol-card { text-align: center; flex: 1 1 130px; max-width: 170px; }
-  .mol-card p { font-size: 0.78em; margin: 6px 0 0; color: #555; line-height: 1.4; }
-  .mol-card strong { color: #333; font-size: 1.05em; }
-
-  .legend { display: flex; justify-content: center; gap: 16px;
-            flex-wrap: wrap; font-size: 0.75em; margin-top: 12px; color: #666; }
-  .legend span { display: inline-flex; align-items: center; gap: 5px; }
-  .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
-
-  .dipol-row { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 16px; }
-  .dipol-card { text-align: center; flex: 1 1 180px; }
-  .dipol-card p { font-size: 0.78em; margin: 6px 0 0; color: #555; line-height: 1.4; }
-  .resultan { font-weight: 700; font-size: 0.95em; }
-  .resultan.nol { color: var(--hijau); }
-  .resultan.ada { color: var(--merah); }
-
-  /* ============ KUIS ============ */
-  .kuis-section { margin-top: 40px; }
-  .kuis-card {
-    background: white; border-radius: 16px; padding: 24px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
-    border: 1px solid #e8eef7; margin-top: 20px;
+  /* ===== NAV ===== */
+  nav{
+    position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);
+    box-shadow:0 2px 20px rgba(0,0,0,.08);
   }
-  .kuis-header {
-    display: flex; justify-content: space-between; align-items: center;
-    flex-wrap: wrap; gap: 10px; margin-bottom: 16px;
+  nav ul{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;list-style:none;padding:10px}
+  nav a{
+    text-decoration:none;color:var(--primary);font-weight:600;font-size:.85rem;
+    padding:8px 14px;border-radius:8px;transition:.3s;display:inline-block;
   }
-  .kuis-progress {
-    font-size: 0.85em; color: #666; font-weight: 600;
-    background: #eef4ff; padding: 4px 12px; border-radius: 20px;
+  nav a:hover{background:var(--primary);color:#fff;transform:translateY(-2px)}
+  /* ===== LAYOUT ===== */
+  main{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:30px 18px 80px}
+  section.card{
+    background:var(--card);border-radius:20px;padding:34px 30px;margin-bottom:34px;
+    box-shadow:0 8px 30px rgba(2,6,23,.08);animation:fadeUp .8s ease both;
+    border-top:5px solid var(--primary-light);
   }
-  .kuis-score {
-    font-size: 0.85em; font-weight: 700; color: var(--hijau);
-    background: #eef9f0; padding: 4px 12px; border-radius: 20px;
+  section.card h2{
+    font-size:clamp(1.3rem,3vw,1.9rem);color:var(--primary);margin-bottom:6px;
+    display:flex;align-items:center;gap:12px;
   }
-  .soal-text {
-    font-size: 1.05em; font-weight: 600; color: #1a252f;
-    margin: 0 0 18px; line-height: 1.6;
+  section.card h2 .num{
+    background:var(--grad1);color:#fff;width:44px;height:44px;border-radius:14px;
+    display:grid;place-items:center;font-size:1.1rem;flex-shrink:0;
+    box-shadow:0 6px 16px rgba(15,118,110,.35);
   }
-  .opsi-list { display: flex; flex-direction: column; gap: 10px; }
-  .opsi {
-    background: #f8fafc; border: 2px solid #e3ecf7;
-    padding: 12px 16px; border-radius: 10px; cursor: pointer;
-    font-size: 0.95em; transition: all .2s; text-align: left;
-    color: var(--gelap); font-family: inherit;
+  h3{color:#0e7490;margin:26px 0 10px;font-size:1.15rem;border-left:4px solid var(--accent);padding-left:12px}
+  h4{color:#334155;margin:18px 0 8px;font-size:1rem}
+  p{margin-bottom:10px;text-align:justify}
+  ul,ol{margin:8px 0 14px 26px}
+  li{margin-bottom:6px}
+  strong{color:#0f172a}
+  code,.formula{
+    background:#0f172a;color:#5eead4;padding:2px 8px;border-radius:6px;
+    font-family:'Courier New',monospace;font-size:.92em;
   }
-  .opsi:hover:not(:disabled) { border-color: var(--biru); background: #eef4ff; }
-  .opsi:disabled { cursor: default; }
-  .opsi.benar { background: #eef9f0; border-color: var(--hijau); color: #27ae60; font-weight: 600; }
-  .opsi.salah { background: #fdeeee; border-color: var(--merah); color: var(--merah); }
-  .opsi.dim { opacity: 0.5; }
-
-  .pembahasan {
-    background: #f0f7ff; border-left: 4px solid var(--biru);
-    padding: 14px 16px; border-radius: 6px; margin-top: 16px;
-    font-size: 0.92em; line-height: 1.6; display: none;
+  /* ===== TABEL ===== */
+  .table-wrap{overflow-x:auto;margin:16px 0;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.06)}
+  table{width:100%;border-collapse:collapse;background:#fff;min-width:520px}
+  th{background:var(--grad1);color:#fff;padding:12px 10px;font-size:.9rem;text-align:left}
+  td{padding:10px;border-bottom:1px solid #e2e8f0;font-size:.9rem}
+  tr:nth-child(even) td{background:#f8fafc}
+  tr:hover td{background:#ecfeff;transition:.2s}
+  /* ===== FORMULA BOX ===== */
+  .formula-box{
+    background:linear-gradient(135deg,#0f172a,#1e293b);color:#e2e8f0;border-radius:16px;
+    padding:22px;margin:18px 0;text-align:center;position:relative;overflow:hidden;
+    box-shadow:0 10px 30px rgba(15,23,42,.35);
   }
-  .pembahasan strong { color: var(--biru); }
-
-  .kuis-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 20px; }
-  .btn-kuis {
-    background: var(--biru); color: white; border: none;
-    padding: 10px 24px; border-radius: 8px; cursor: pointer;
-    font-size: 14px; font-weight: 600; transition: all .2s;
+  .formula-box::before{
+    content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;
+    background:conic-gradient(from 0deg,transparent,rgba(20,184,166,.35),transparent 30%);
+    animation:spin 6s linear infinite;
   }
-  .btn-kuis:hover:not(:disabled) { background: #357ABD; transform: translateY(-2px); }
-  .btn-kuis:disabled { background: #ccc; cursor: not-allowed; }
-  .btn-kuis.secondary { background: #e3ecf7; color: var(--biru); }
-  .btn-kuis.secondary:hover:not(:disabled) { background: #d0e0f5; }
-
-  .kuis-result {
-    text-align: center; padding: 30px 20px; display: none;
+  .formula-box span{position:relative;font-size:1.25rem;font-family:'Courier New',monospace;color:#5eead4;font-weight:700}
+  /* ===== MOLEKUL ANIMASI ===== */
+  .molecule-stage{
+    display:flex;justify-content:center;align-items:center;gap:60px;flex-wrap:wrap;
+    padding:30px;background:radial-gradient(circle at 50% 50%,#ecfeff,#fff);border-radius:16px;margin:16px 0;
   }
-  .kuis-result h3 { font-size: 1.4em; color: var(--biru); margin: 0 0 10px; }
-  .kuis-result .big-score {
-    font-size: 3em; font-weight: 800; color: var(--hijau);
-    margin: 10px 0; line-height: 1;
+  .atom{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;font-size:.85rem;position:relative}
+  .atom.o{background:radial-gradient(circle at 30% 30%,#fb7185,#e11d48);box-shadow:0 0 22px rgba(225,29,72,.5)}
+  .atom.h{background:radial-gradient(circle at 30% 30%,#93c5fd,#2563eb);box-shadow:0 0 16px rgba(37,99,235,.5);width:34px;height:34px;font-size:.7rem}
+  .atom.c{background:radial-gradient(circle at 30% 30%,#475569,#0f172a);box-shadow:0 0 22px rgba(15,23,42,.5)}
+  .atom.n{background:radial-gradient(circle at 30% 30%,#a78bfa,#7c3aed);box-shadow:0 0 22px rgba(124,58,237,.5)}
+  .bond{width:50px;height:4px;background:linear-gradient(90deg,#94a3b8,#475569);border-radius:2px;position:relative}
+  .bond.double{height:10px;background:repeating-linear-gradient(90deg,#475569 0 8px,transparent 8px 12px)}
+  .bond.triple{height:14px;background:repeating-linear-gradient(90deg,#475569 0 8px,transparent 8px 12px)}
+  .mol{display:flex;align-items:center;animation:float 3s ease-in-out infinite}
+  .mol.delay{animation-delay:1.2s}
+  .mol.delay2{animation-delay:2.4s}
+  .electron{position:absolute;width:8px;height:8px;background:var(--accent);border-radius:50%;box-shadow:0 0 10px var(--accent)}
+  /* ===== VSEPR VISUAL ===== */
+  .vsepr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:16px 0}
+  .vsepr-item{
+    background:#f8fafc;border:2px solid #e2e8f0;border-radius:14px;padding:14px;text-align:center;
+    transition:.3s;cursor:default;
   }
-  .kuis-result p { color: #666; margin: 6px 0; }
-
-  /* ============ PDF ============ */
-  .pdf-box {
-    background: white; border-radius: 16px; padding: 20px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
-    border: 1px solid #e8eef7; margin-top: 20px;
+  .vsepr-item:hover{transform:translateY(-6px) scale(1.03);border-color:var(--primary-light);box-shadow:0 12px 24px rgba(20,184,166,.25)}
+  .vsepr-item .shape{font-size:1.8rem;margin-bottom:6px;display:inline-block;animation:float 4s ease-in-out infinite}
+  .vsepr-item b{display:block;color:var(--primary);font-size:.9rem}
+  .vsepr-item small{color:var(--muted);font-size:.75rem}
+  /* ===== QUIZ ===== */
+  .quiz-header{
+    background:var(--grad3);color:#fff;border-radius:20px;padding:30px;text-align:center;margin-bottom:24px;
+    box-shadow:0 10px 40px rgba(99,102,241,.4);
   }
-  .pdf-box iframe {
-    width: 100%; height: 600px; border: none; border-radius: 10px;
-    background: #f8fafc;
+  .quiz-header h2{font-size:1.8rem;margin-bottom:8px}
+  .progress-bar{height:14px;background:rgba(255,255,255,.25);border-radius:50px;overflow:hidden;margin-top:20px}
+  .progress-fill{height:100%;width:0;background:linear-gradient(90deg,#fbbf24,#f97316);transition:width .4s ease;border-radius:50px}
+  .quiz-card{
+    background:#fff;border-radius:18px;padding:24px;margin-bottom:20px;
+    box-shadow:0 6px 24px rgba(2,6,23,.08);border-left:6px solid var(--primary-light);
+    animation:fadeUp .5s ease both;
   }
-  .pdf-note {
-    font-size: 0.85em; color: #666; text-align: center;
-    margin-top: 12px; padding: 10px; background: #fff8e1;
-    border-radius: 8px;
+  .quiz-card .q-num{
+    display:inline-block;background:var(--grad1);color:#fff;padding:4px 14px;border-radius:50px;
+    font-size:.78rem;font-weight:700;margin-bottom:12px;
   }
-  .pdf-note a { color: var(--biru); font-weight: 600; }
-
-  footer {
-    text-align: center; padding: 30px 20px; color: #999;
-    font-size: 0.85em; border-top: 1px solid #e3ecf7; margin-top: 40px;
+  .quiz-card .q-text{font-weight:600;margin-bottom:14px;font-size:.98rem}
+  .options{display:grid;gap:8px}
+  .opt{
+    padding:12px 16px;border:2px solid #e2e8f0;border-radius:10px;cursor:pointer;
+    transition:.2s;font-size:.9rem;background:#f8fafc;display:flex;gap:10px;align-items:flex-start;
   }
-
-  @media (max-width: 600px) {
-    .container { padding: 16px 14px 40px; }
-    header { padding: 30px 16px 20px; }
-    header h1 { font-size: 1.5em; }
-    h2 { font-size: 1.25em; }
-    .anim-box { padding: 14px 12px; }
-    .mol-card { flex: 1 1 100px; max-width: 130px; }
-    table { font-size: 0.82em; }
-    th, td { padding: 7px 8px; }
-    .kuis-card { padding: 16px; }
-    .soal-text { font-size: 0.98em; }
-    .opsi { font-size: 0.9em; padding: 10px 12px; }
-    .pdf-box iframe { height: 400px; }
+  .opt:hover{border-color:var(--primary-light);background:#ecfeff;transform:translateX(4px)}
+  .opt.correct{border-color:#22c55e;background:#dcfce7;animation:pulseGreen .5s}
+  .opt.wrong{border-color:#ef4444;background:#fee2e2;animation:shake .4s}
+  .opt .label{font-weight:700;color:var(--primary);flex-shrink:0}
+  .explanation{
+    margin-top:14px;padding:14px;border-radius:10px;background:#fef3c7;border-left:4px solid var(--accent);
+    font-size:.88rem;display:none;animation:fadeUp .4s ease;
+  }
+  .explanation.show{display:block}
+  .explanation b{color:#b45309}
+  /* ===== SCORE PANEL ===== */
+  #scorePanel{
+    position:fixed;bottom:20px;right:20px;z-index:60;background:var(--grad3);color:#fff;
+    padding:14px 22px;border-radius:50px;font-weight:700;box-shadow:0 10px 30px rgba(99,102,241,.5);
+    animation:float 3s ease-in-out infinite;font-size:.95rem;
+  }
+  /* ===== PDF EMBED ===== */
+  .pdf-frame{width:100%;height:680px;border:none;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.15);background:#fff}
+  .pdf-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+  .btn{
+    display:inline-block;padding:12px 24px;border-radius:10px;text-decoration:none;font-weight:700;
+    transition:.3s;border:none;cursor:pointer;font-size:.9rem;
+  }
+  .btn-primary{background:var(--grad1);color:#fff;box-shadow:0 6px 18px rgba(15,118,110,.35)}
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(15,118,110,.5)}
+  .btn-accent{background:var(--grad2);color:#fff;box-shadow:0 6px 18px rgba(245,158,11,.35)}
+  .btn-accent:hover{transform:translateY(-3px)}
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes pulseGreen{0%{transform:scale(1)}50%{transform:scale(1.02)}100%{transform:scale(1)}}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  /* ===== FOOTER ===== */
+  footer{position:relative;z-index:1;text-align:center;padding:40px 20px;color:var(--muted);font-size:.85rem}
+  /* ===== RESPONSIVE ===== */
+  @media(max-width:600px){
+    section.card{padding:24px 18px}
+    .molecule-stage{gap:30px}
+    nav a{font-size:.75rem;padding:6px 10px}
+    .pdf-frame{height:460px}
   }
 </style>
 </head>
 <body>
 
-<header>
-  <h1>⚗️ Kimia Kelas XI</h1>
-  <p>Rangkuman Materi Sumatif Akhir Semester Ganjil · TP 2026/2027 · 30 Soal Pilihan Ganda</p>
+<canvas id="particles"></canvas>
+
+<header class="hero">
+  <div class="badge">📘 Sumatif Akhir Semester Ganjil 2026/2027</div>
+  <h1>Bahan Ajar Interaktif Kimia Kelas XI</h1>
+  <p>Struktur Atom • Ikatan Kimia • VSEPR & Kepolaran • Hidrokarbon • Stoikiometri</p>
+  <p style="margin-top:8px;font-size:.85rem;opacity:.8">Dilengkapi 40 kuis interaktif dengan pembahasan</p>
 </header>
 
-<div class="container">
-
-  <!-- ============================================================ -->
-  <!-- 1. KESTABILAN ATOM & IKATAN KIMIA                            -->
-  <!-- ============================================================ -->
-  <h2>1. Kestabilan Atom & Ikatan Kimia</h2>
-
-  <h3>A. Kestabilan Atom & Aturan Oktet</h3>
-  <p>Atom-atom di alam jarang berdiri sendiri; mereka cenderung bereaksi untuk mencapai keadaan stabil. Atom dikatakan stabil jika jumlah elektron valensinya memenuhi aturan oktet/duplet seperti gas mulia (He, Ne, Ar, Kr, Xe, Rn) yang bersifat inert (sukar bereaksi).</p>
+<nav>
   <ul>
-    <li><strong>Aturan duplet</strong> — elektron valensi 2 (contoh: He, H).</li>
-    <li><strong>Aturan oktet</strong> — elektron valensi 8 (contoh: Ne, Ar, Cl⁻, Na⁺).</li>
+    <li><a href="#kisi">📄 Kisi-Kisi</a></li>
+    <li><a href="#bab1">1. Ikatan Kimia</a></li>
+    <li><a href="#bab2">2. VSEPR & Molekul</a></li>
+    <li><a href="#bab3">3. Hidrokarbon</a></li>
+    <li><a href="#bab4">4. Stoikiometri</a></li>
+    <li><a href="#quiz">🎯 Kuis (40)</a></li>
   </ul>
+</nav>
 
-  <h4>Kecenderungan atom berdasarkan elektron valensi:</h4>
-  <table>
-    <tr><th>Elektron Valensi</th><th>Sifat</th><th>Kecenderungan</th><th>Contoh</th></tr>
-    <tr><td>1 – 3</td><td>Logam</td><td>Melepas e⁻ → kation</td><td>Na, Mg, Al</td></tr>
-    <tr><td>4</td><td>Semilogam</td><td>Bisa lepas/terima (kovalen)</td><td>C, Si</td></tr>
-    <tr><td>5 – 7</td><td>Nonlogam</td><td>Menerima e⁻ → anion</td><td>N, O, F, Cl</td></tr>
-    <tr><td>8</td><td>Gas mulia</td><td>Sudah stabil</td><td>Ne, Ar</td></tr>
-  </table>
+<main>
 
-  <p><strong>Contoh analisis:</strong></p>
-  <ul>
-    <li>Na (2,8,1) → lepas 1 e⁻ → Na⁺ (2,8) = oktet</li>
-    <li>Mg (2,8,2) → lepas 2 e⁻ → Mg²⁺ (2,8) = oktet</li>
-    <li>Cl (2,8,7) → terima 1 e⁻ → Cl⁻ (2,8,8) = oktet</li>
-    <li>O (2,6) → terima 2 e⁻ → O²⁻ (2,8) = oktet</li>
-  </ul>
-
-  <!-- ANIMASI 1 -->
-  <div class="anim-box">
-    <p class="anim-title">🎬 Animasi: Transfer Elektron Na → Cl</p>
-    <svg viewBox="0 0 500 200" width="100%" id="svg-transfer">
-      <circle id="atom-na" cx="100" cy="100" r="45" fill="#4A90E2" opacity="0.15" stroke="#4A90E2" stroke-width="2"/>
-      <text x="100" y="105" text-anchor="middle" font-size="20" font-weight="bold" fill="#4A90E2">Na</text>
-      <text id="label-na" x="100" y="170" text-anchor="middle" font-size="14" font-weight="bold" fill="#4A90E2" opacity="0">Na⁺</text>
-      <circle id="elektron-na" cx="145" cy="100" r="7" fill="#F5A623"/>
-      <circle id="atom-cl" cx="400" cy="100" r="55" fill="#7ED321" opacity="0.15" stroke="#7ED321" stroke-width="2"/>
-      <text x="400" y="105" text-anchor="middle" font-size="20" font-weight="bold" fill="#7ED321">Cl</text>
-      <text id="label-cl" x="400" y="180" text-anchor="middle" font-size="14" font-weight="bold" fill="#7ED321" opacity="0">Cl⁻</text>
-      <circle cx="345" cy="100" r="7" fill="#F5A623" opacity="0.3"/>
-    </svg>
-    <p class="anim-caption">Na (2,8,1) melepas 1 e⁻ → Na⁺ | Cl (2,8,7) menerima 1 e⁻ → Cl⁻</p>
-    <button onclick="playTransferElektron()" class="btn-anim">▶ Putar Animasi</button>
-  </div>
-
-  <h3>B. Pembentukan Ikatan Kimia</h3>
-  <p>Ikatan kimia terbentuk karena adanya gaya tarik-menarik antar atom/ion. Ada beberapa jenis:</p>
-  <table>
-    <tr><th>Jenis Ikatan</th><th>Terbentuk antara</th><th>Proses</th><th>Contoh</th></tr>
-    <tr><td>Ion</td><td>Logam + nonlogam</td><td>Transfer elektron</td><td>NaCl, MgCl₂, K₂O</td></tr>
-    <tr><td>Kovalen</td><td>Nonlogam + nonlogam</td><td>Pemakaian bersama e⁻</td><td>H₂, Cl₂, CH₄</td></tr>
-    <tr><td>Kovalen polar</td><td>Nonlogam beda keelektronegatifan</td><td>e⁻ tertarik ke atom lebih elektronegatif</td><td>HCl, H₂O, NH₃</td></tr>
-    <tr><td>Kovalen nonpolar</td><td>Nonlogam sejenis</td><td>e⁻ dipakai bersama merata</td><td>H₂, Cl₂, O₂, CH₄</td></tr>
-    <tr><td>Logam</td><td>Antar atom logam</td><td>Lautan elektron</td><td>Fe, Cu, Al</td></tr>
-  </table>
-
-  <h4>Contoh struktur Lewis:</h4>
-  <p>🎬 Animasi: garis ikatan bergerak (dash) menunjukkan pasangan elektron yang dipakai bersama</p>
-
-  <h3>C. Sifat Fisika Senyawa Ion vs Kovalen</h3>
-  <p>Perbedaan jenis ikatan menyebabkan perbedaan sifat fisika yang mencolok:</p>
-  <table>
-    <tr><th>Sifat</th><th>Senyawa Ion</th><th>Senyawa Kovalen</th></tr>
-    <tr><td>Daya hantar listrik</td><td>Menghantar (lelehan/larutan)</td><td>Tidak (kecuali asam/basa/garam)</td></tr>
-    <tr><td>Titik leleh/didih</td><td>Tinggi (ratusan–ribuan °C)</td><td>Rendah (puluhan °C)</td></tr>
-    <tr><td>Kelarutan dalam air</td><td>Umumnya larut</td><td>Umumnya tidak larut</td></tr>
-    <tr><td>Wujud (suhu kamar)</td><td>Padat/kristal</td><td>Gas/cair/padat lunak</td></tr>
-    <tr><td>Kekerasan</td><td>Keras & getas</td><td>Lunak</td></tr>
-  </table>
-  <div class="note"><strong>Alasan:</strong> senyawa ion punya gaya elektrostatik kuat antar ion → titik leleh tinggi. Senyawa kovalen hanya punya gaya antarmolekul lemah → titik leleh rendah.</div>
-
-  <!-- ============================================================ -->
-  <!-- 2. STRUKTUR LEWIS, VSEPR & KEPOLARAN                         -->
-  <!-- ============================================================ -->
-  <h2>2. Struktur Lewis, VSEPR & Kepolaran</h2>
-
-  <h3>A. Struktur Lewis & Domain Elektron</h3>
-  <p>Struktur Lewis adalah representasi elektron valensi dalam molekul. Elektron valensi ditulis sebagai titik (•) atau silang (×), sedangkan pasangan elektron ikatan (PEI) ditulis sebagai garis (—).</p>
-  <h4>Langkah menggambar struktur Lewis:</h4>
-  <ol>
-    <li>Tentukan jumlah elektron valensi total.</li>
-    <li>Tentukan atom pusat (biasanya atom paling elektronegatif/paling sedikit).</li>
-    <li>Hubungkan atom pusat dengan atom lain memakai PEI.</li>
-    <li>Lengkapi oktet atom lain dengan PEB.</li>
-    <li>Jika elektron kurang, buat ikatan rangkap dua/tiga.</li>
-  </ol>
-  <p><strong>Domain elektron</strong> = PEI + PEB di sekitar atom pusat.</p>
-  <div class="contoh">Contoh: H₂O punya 2 PEI + 2 PEB = 4 domain elektron.</div>
-
-  <h3>B. Teori VSEPR — Bentuk Molekul</h3>
-  <p>VSEPR (Valence Shell Electron Pair Repulsion) menyatakan bahwa pasangan elektron di sekitar atom pusat saling tolak-menolak sehingga menempati posisi yang paling berjauhan.</p>
-  <p><strong>Notasi:</strong> AXₙEₘ — A = atom pusat, X = PEI, E = PEB.</p>
-  <table>
-    <tr><th>PEI</th><th>PEB</th><th>Bentuk Molekul</th><th>Sudut</th><th>Contoh</th></tr>
-    <tr><td>2</td><td>0</td><td>Linear</td><td>180°</td><td>CO₂, BeCl₂</td></tr>
-    <tr><td>3</td><td>0</td><td>Trigonal planar</td><td>120°</td><td>BF₃</td></tr>
-    <tr><td>2</td><td>1</td><td>Bengkok/V-shaped</td><td>&lt;120°</td><td>SO₂</td></tr>
-    <tr><td>4</td><td>0</td><td>Tetrahedral</td><td>109,5°</td><td>CH₄</td></tr>
-    <tr><td>3</td><td>1</td><td>Piramida trigonal</td><td>107°</td><td>NH₃</td></tr>
-    <tr><td>2</td><td>2</td><td>Bengkok</td><td>104,5°</td><td>H₂O</td></tr>
-    <tr><td>5</td><td>0</td><td>Bipiramida trigonal</td><td>90°/120°</td><td>PCl₅</td></tr>
-    <tr><td>6</td><td>0</td><td>Oktahedral</td><td>90°</td><td>SF₆</td></tr>
-  </table>
-  <p><strong>Pengaruh PEB:</strong> PEB mendorong PEI lebih kuat → sudut ikatan mengecil:</p>
-  <div class="rumus">CH₄ (109,5°) &gt; NH₃ (107°) &gt; H₂O (104,5°)</div>
-
-  <!-- ANIMASI 2: VSEPR -->
-  <div class="anim-box">
-    <p class="anim-title">🎬 Animasi: Bentuk Molekul VSEPR</p>
-    <div class="mol-row">
-      <div class="mol-card">
-        <svg viewBox="0 0 120 120" width="110">
-          <g id="mol-ch4">
-            <line x1="60" y1="60" x2="60" y2="20" stroke="#999" stroke-width="3"/>
-            <line x1="60" y1="60" x2="95" y2="80" stroke="#999" stroke-width="3"/>
-            <line x1="60" y1="60" x2="25" y2="80" stroke="#999" stroke-width="3"/>
-            <line x1="60" y1="60" x2="60" y2="100" stroke="#999" stroke-width="3"/>
-            <circle cx="60" cy="60" r="14" fill="#333"/>
-            <circle cx="60" cy="20" r="9" fill="#4A90E2"/>
-            <circle cx="95" cy="80" r="9" fill="#4A90E2"/>
-            <circle cx="25" cy="80" r="9" fill="#4A90E2"/>
-            <circle cx="60" cy="100" r="9" fill="#4A90E2"/>
-          </g>
-        </svg>
-        <p><strong>CH₄</strong><br>Tetrahedral<br>109,5°</p>
-      </div>
-      <div class="mol-card">
-        <svg viewBox="0 0 120 120" width="110">
-          <g id="mol-nh3">
-            <line x1="60" y1="65" x2="60" y2="25" stroke="#999" stroke-width="3"/>
-            <line x1="60" y1="65" x2="95" y2="85" stroke="#999" stroke-width="3"/>
-            <line x1="60" y1="65" x2="25" y2="85" stroke="#999" stroke-width="3"/>
-            <circle cx="60" cy="65" r="14" fill="#7ED321"/>
-            <circle cx="60" cy="25" r="9" fill="#4A90E2"/>
-            <circle cx="95" cy="85" r="9" fill="#4A90E2"/>
-            <circle cx="25" cy="85" r="9" fill="#4A90E2"/>
-            <circle id="peb-nh3" cx="60" cy="100" r="8" fill="#F5A623" opacity="0.85"/>
-          </g>
-        </svg>
-        <p><strong>NH₃</strong><br>Piramida<br>107°</p>
-      </div>
-      <div class="mol-card">
-        <svg viewBox="0 0 120 120" width="110">
-          <g id="mol-h2o">
-            <line x1="60" y1="70" x2="30" y2="40" stroke="#999" stroke-width="3"/>
-            <line x1="60" y1="70" x2="90" y2="40" stroke="#999" stroke-width="3"/>
-            <circle cx="60" cy="70" r="14" fill="#F5A623"/>
-            <circle cx="30" cy="40" r="9" fill="#4A90E2"/>
-            <circle cx="90" cy="40" r="9" fill="#4A90E2"/>
-            <circle id="peb-h2o-1" cx="45" cy="95" r="8" fill="#F5A623" opacity="0.85"/>
-            <circle id="peb-h2o-2" cx="75" cy="95" r="8" fill="#F5A623" opacity="0.85"/>
-          </g>
-        </svg>
-        <p><strong>H₂O</strong><br>Bengkok<br>104,5°</p>
-      </div>
-    </div>
-    <div class="legend">
-      <span><i class="dot" style="background:#4A90E2"></i> Atom X</span>
-      <span><i class="dot" style="background:#F5A623"></i> PEB</span>
-      <span><i class="dot" style="background:#7ED321"></i> N</span>
-      <span><i class="dot" style="background:#333"></i> C</span>
-    </div>
-    <p class="anim-caption">PEB mendorong PEI → sudut mengecil: CH₄ (109,5°) &gt; NH₃ (107°) &gt; H₂O (104,5°)</p>
-    <button onclick="playVSEPR()" class="btn-anim">▶ Putar Animasi</button>
-  </div>
-
-  <h3>C. Kepolaran Molekul</h3>
-  <p>Kepolaran molekul ditentukan oleh dua faktor:</p>
-  <ol>
-    <li>Perbedaan keelektronegatifan antar atom → ikatan polar.</li>
-    <li>Bentuk molekul → menentukan apakah momen dipol saling meniadakan atau tidak.</li>
-  </ol>
-  <p><strong>Molekul polar:</strong> ikatan polar + bentuk tidak simetris → resultan momen dipol ≠ 0.</p>
-  <p><strong>Molekul nonpolar:</strong> ikatan nonpolar ATAU bentuk simetris → resultan = 0.</p>
-  <table>
-    <tr><th>Molekul</th><th>Bentuk</th><th>Kepolaran</th><th>Alasan</th></tr>
-    <tr><td>H₂O</td><td>Bengkok</td><td>Polar</td><td>Ikatan polar, bentuk tidak simetris</td></tr>
-    <tr><td>NH₃</td><td>Piramida</td><td>Polar</td><td>Ikatan polar, tidak simetris</td></tr>
-    <tr><td>CO₂</td><td>Linear</td><td>Nonpolar</td><td>Ikatan polar, tapi simetris (resultan = 0)</td></tr>
-    <tr><td>CH₄</td><td>Tetrahedral</td><td>Nonpolar</td><td>Simetris</td></tr>
-    <tr><td>BF₃</td><td>Trigonal planar</td><td>Nonpolar</td><td>Simetris</td></tr>
-    <tr><td>HCl</td><td>Linear</td><td>Polar</td><td>Beda keelektronegatifan besar</td></tr>
-  </table>
-
-  <!-- ANIMASI 4: MOMEN DIPOL -->
-  <div class="anim-box">
-    <p class="anim-title">🎬 Animasi: Momen Dipol CO₂ vs H₂O</p>
-    <div class="dipol-row">
-      <div class="dipol-card">
-        <svg viewBox="0 0 220 130" width="100%" style="max-width:210px;">
-          <defs>
-            <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="6" refY="3" orient="auto">
-              <polygon points="0 0, 8 3, 0 6" fill="#e74c3c"/>
-            </marker>
-          </defs>
-          <g id="mol-co2">
-            <circle cx="50" cy="65" r="18" fill="#F5A623"/>
-            <text x="50" y="70" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">C</text>
-            <circle cx="150" cy="65" r="18" fill="#4A90E2"/>
-            <text x="150" y="70" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">O</text>
-            <circle cx="150" cy="65" r="18" fill="#4A90E2" transform="translate(-200,0)"/>
-            <text x="150" y="70" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff" transform="translate(-200,0)">O</text>
-            <line x1="68" y1="65" x2="132" y2="65" stroke="#999" stroke-width="3"/>
-            <line x1="-32" y1="65" x2="32" y2="65" stroke="#999" stroke-width="3" transform="translate(200,0)"/>
-            <line id="arrow-co2-l" x1="52" y1="95" x2="20" y2="95" stroke="#e74c3c" stroke-width="3" marker-end="url(#arrowhead)"/>
-            <line id="arrow-co2-r" x1="148" y1="95" x2="180" y2="95" stroke="#e74c3c" stroke-width="3" marker-end="url(#arrowhead)"/>
-          </g>
-        </svg>
-        <p><strong>CO₂</strong> · Linear · Simetris<br>
-        <span class="resultan nol">Resultan = 0 → Nonpolar</span></p>
-      </div>
-      <div class="dipol-card">
-        <svg viewBox="0 0 220 130" width="100%" style="max-width:210px;">
-          <g id="mol-h2o-dipol">
-            <circle cx="110" cy="80" r="20" fill="#F5A623"/>
-            <text x="110" y="86" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">O</text>
-            <circle cx="55" cy="35" r="15" fill="#4A90E2"/>
-            <text x="55" y="40" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">H</text>
-            <circle cx="165" cy="35" r="15" fill="#4A90E2"/>
-            <text x="165" y="40" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">H</text>
-            <line x1="95" y1="65" x2="68" y2="48" stroke="#999" stroke-width="3"/>
-            <line x1="125" y1="65" x2="152" y2="48" stroke="#999" stroke-width="3"/>
-            <line id="arrow-h2o-l" x1="55" y1="35" x2="95" y2="65" stroke="#e74c3c" stroke-width="3" marker-end="url(#arrowhead)"/>
-            <line id="arrow-h2o-r" x1="165" y1="35" x2="125" y2="65" stroke="#e74c3c" stroke-width="3" marker-end="url(#arrowhead)"/>
-            <line id="arrow-resultan" x1="110" y1="80" x2="110" y2="130" stroke="#e74c3c" stroke-width="4" marker-end="url(#arrowhead)" opacity="0"/>
-          </g>
-        </svg>
-        <p><strong>H₂O</strong> · Bengkok · Tidak simetris<br>
-        <span class="resultan ada">Resultan ≠ 0 → Polar</span></p>
-      </div>
-    </div>
-    <p class="anim-caption">CO₂: panah kiri-kanan saling meniadakan. H₂O: panah membentuk resultan ke bawah (polar).</p>
-    <button onclick="playDipol()" class="btn-anim">▶ Putar Animasi</button>
-  </div>
-
-  <h3>D. Interaksi Antarmolekul</h3>
-  <p>Gaya yang bekerja antar molekul (bukan dalam molekul) menentukan sifat fisika seperti titik didih, titik leleh, dan tekanan uap.</p>
-  <table>
-    <tr><th>Gaya</th><th>Terjadi pada</th><th>Kekuatan</th><th>Contoh</th></tr>
-    <tr><td>Gaya London (dispersi)</td><td>Semua molekul, dominan nonpolar</td><td>Terlemah</td><td>CH₄, CO₂, gas mulia</td></tr>
-    <tr><td>Dipol-dipol</td><td>Molekul polar</td><td>Sedang</td><td>HCl, H₂S, SO₂</td></tr>
-    <tr><td>Ikatan hidrogen</td><td>H terikat pada F, O, N</td><td>Terkuat antar molekul</td><td>H₂O, NH₃, HF</td></tr>
-  </table>
-
-  <h4>Hubungan dengan titik didih:</h4>
-  <p>Semakin kuat gaya antarmolekul → semakin tinggi titik didih.</p>
-  <p>Grafik titik didih hidrida golongan VIA: <strong>H₂O &gt; H₂Te &gt; H₂Se &gt; H₂S</strong></p>
-  <p>H₂O anomali tinggi karena ikatan hidrogen; H₂S–H₂Te naik karena Mr bertambah (gaya London makin kuat).</p>
-
-  <!-- ANIMASI 3: GRAFIK TITIK DIDIH -->
-  <div class="anim-box">
-    <p class="anim-title">🎬 Animasi: Grafik Titik Didih Hidrida VIA</p>
-    <svg viewBox="0 0 400 260" width="100%" style="max-width:380px; margin:0 auto; display:block;">
-      <line x1="50" y1="220" x2="380" y2="220" stroke="#333" stroke-width="2"/>
-      <line x1="50" y1="20" x2="50" y2="220" stroke="#333" stroke-width="2"/>
-      <text x="18" y="30" font-size="11" fill="#333">°C</text>
-      <rect class="bar" x="80"  y="60"  width="55" height="160" fill="#7ED321" rx="4"/>
-      <rect class="bar" x="155" y="180" width="55" height="40"  fill="#4A90E2" rx="4"/>
-      <rect class="bar" x="230" y="190" width="55" height="30"  fill="#4A90E2" rx="4"/>
-      <rect class="bar" x="305" y="200" width="55" height="20"  fill="#4A90E2" rx="4"/>
-      <text x="107" y="240" text-anchor="middle" font-size="12" font-weight="bold">H₂O</text>
-      <text x="182" y="240" text-anchor="middle" font-size="12">H₂Te</text>
-      <text x="257" y="240" text-anchor="middle" font-size="12">H₂Se</text>
-      <text x="332" y="240" text-anchor="middle" font-size="12">H₂S</text>
-      <text class="bar-value" x="107" y="55"  text-anchor="middle" font-size="12" fill="#7ED321">100°C</text>
-      <text class="bar-value" x="182" y="175" text-anchor="middle" font-size="11" fill="#4A90E2">-2°C</text>
-      <text class="bar-value" x="257" y="185" text-anchor="middle" font-size="11" fill="#4A90E2">-41°C</text>
-      <text class="bar-value" x="332" y="195" text-anchor="middle" font-size="11" fill="#4A90E2">-60°C</text>
-    </svg>
-    <p class="anim-caption">H₂O anomali tinggi karena <strong>ikatan hidrogen</strong>. H₂S–H₂Te naik karena Mr bertambah.</p>
-    <button onclick="playGrafik()" class="btn-anim">▶ Putar Animasi</button>
-  </div>
-
-  <!-- ============================================================ -->
-  <!-- 3. HIDROKARBON                                                -->
-  <!-- ============================================================ -->
-  <h2>3. Hidrokarbon</h2>
-
-  <h3>A. Atom Karbon berdasarkan Posisi</h3>
-  <p>Atom karbon dalam rantai hidrokarbon diklasifikasikan berdasarkan jumlah atom C lain yang terikat padanya:</p>
-  <table>
-    <tr><th>Jenis</th><th>Terikat pada</th><th>Contoh</th></tr>
-    <tr><td>Primer (1°)</td><td>1 atom C lain</td><td>CH₃–</td></tr>
-    <tr><td>Sekunder (2°)</td><td>2 atom C lain</td><td>–CH₂–</td></tr>
-    <tr><td>Tersier (3°)</td><td>3 atom C lain</td><td>–CH–</td></tr>
-    <tr><td>Kuarterner (4°)</td><td>4 atom C lain</td><td>–C–</td></tr>
-  </table>
-
-  <h3>B. Tata Nama IUPAC</h3>
-  <h4>Alkana (–ana)</h4>
-  <ul>
-    <li>Tentukan rantai utama (terpanjang).</li>
-    <li>Beri nomor dari ujung yang memberi nomor cabang terkecil.</li>
-    <li>Beri nama cabang (metil, etil, propil…) + posisi.</li>
-    <li>Akhiran -ana.</li>
-  </ul>
-  <p>Contoh: 2-metilbutana, 2,2-dimetilpropana, 3-etil-2-metilpentana</p>
-
-  <h4>Alkuna (–una)</h4>
-  <p>Sama seperti alkana, tetapi:</p>
-  <ul>
-    <li>Rantai utama mengandung ikatan rangkap tiga (–C≡C–).</li>
-    <li>Akhiran -una.</li>
-    <li>Nomor ikatan rangkap tiga diprioritaskan sekecil mungkin.</li>
-  </ul>
-  <p>Contoh: 2-butuna, 3-metil-1-butuna, 2-pentuna</p>
-
-  <h3>C. Isomer</h3>
-  <h4>Isomer Struktur</h4>
-  <p>Rumus molekul sama, struktur berbeda (rantai, posisi, fungsi).</p>
-  <ul>
-    <li>Isomer rantai: C₄H₁₀ → n-butana &amp; 2-metilpropana.</li>
-    <li>Isomer posisi: C₄H₈ → 1-butena &amp; 2-butena.</li>
-  </ul>
-  <h4>Isomer Geometri (cis-trans)</h4>
-  <p>Terjadi pada alkena jika setiap atom C pada ikatan rangkap dua terikat pada dua gugus berbeda.</p>
-  <p>2-butena punya isomer cis &amp; trans; 1-butena tidak.</p>
-
-  <h3>D. Sifat Fisika Hidrokarbon</h3>
-  <ul>
-    <li>Titik didih naik seiring bertambahnya Mr (jumlah C).</li>
-    <li>Mr sama: rantai lurus &gt; rantai bercabang (luas kontak lebih besar → gaya London lebih kuat).</li>
-  </ul>
-  <div class="contoh">n-butana (0°C) &gt; 2-metilpropana (–12°C)</div>
-
-  <h3>E. Reaksi Substitusi Alkana</h3>
-  <p>Alkana + halogen (Cl₂/Br₂) + cahaya/UV → alkil halida + HX.</p>
-  <div class="rumus">CH₄ + Cl₂ → CH₃Cl + HCl</div>
-  <p>Reaksi berlangsung bertahap: CH₃Cl → CH₂Cl₂ → CHCl₃ → CCl₄.</p>
-
-  <h3>F. Reaksi Adisi Alkena — Aturan Markovnikov</h3>
-  <p><strong>Aturan Markovnikov:</strong> atom H terikat pada C ikatan rangkap yang H-nya lebih banyak; atom Br terikat pada C yang H-nya lebih sedikit.</p>
-  <div class="rumus">CH₃–CH=CH₂ + HBr → CH₃–CHBr–CH₃ (2-bromopropana, produk utama)</div>
-
-  <!-- ANIMASI 5: MARKOVNIKOV -->
-  <div class="anim-box">
-    <p class="anim-title">🎬 Animasi: Aturan Markovnikov</p>
-    <svg viewBox="0 0 500 160" width="100%">
-      <text x="250" y="30" text-anchor="middle" font-size="13" fill="#666">CH₃–CH=CH₂ + HBr</text>
-      <circle id="c1" cx="120" cy="100" r="20" fill="#ddd"/>
-      <text x="120" y="106" text-anchor="middle" font-size="13" font-weight="bold">C1</text>
-      <text x="120" y="140" text-anchor="middle" font-size="11" fill="#666">lebih banyak H</text>
-      <circle id="c2" cx="230" cy="100" r="20" fill="#ddd"/>
-      <text x="230" y="106" text-anchor="middle" font-size="13" font-weight="bold">C2</text>
-      <text x="230" y="140" text-anchor="middle" font-size="11" fill="#666">lebih sedikit H</text>
-      <line id="ikat-1" x1="140" y1="95" x2="210" y2="95" stroke="#333" stroke-width="3"/>
-      <line id="ikat-2" x1="140" y1="105" x2="210" y2="105" stroke="#333" stroke-width="3"/>
-      <circle cx="340" cy="100" r="20" fill="#ddd"/>
-      <text x="340" y="106" text-anchor="middle" font-size="13" font-weight="bold">CH₃</text>
-      <circle id="atom-h" cx="120" cy="100" r="10" fill="#4A90E2" opacity="0"/>
-      <text id="label-h" x="120" y="104" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff" opacity="0">H</text>
-      <circle id="atom-br" cx="230" cy="100" r="11" fill="#9B59B6" opacity="0"/>
-      <text id="label-br" x="230" y="104" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff" opacity="0">Br</text>
-      <text id="hasil" x="250" y="155" text-anchor="middle" font-size="12" font-weight="bold" fill="#27ae60" opacity="0">Produk utama: 2-bromopropana</text>
-    </svg>
-    <p class="anim-caption">H (biru) → C1 (H lebih banyak) | Br (ungu) → C2 (H lebih sedikit) → <strong>2-bromopropana</strong></p>
-    <button onclick="playMarkovnikov()" class="btn-anim">▶ Putar Animasi</button>
-  </div>
-
-  <!-- ============================================================ -->
-  <!-- 4. STOIKIOMETRI                                               -->
-  <!-- ============================================================ -->
-  <h2>4. Stoikiometri</h2>
-
-  <h3>A. Konsep Mol — Rumus Inti</h3>
-  <p>Mol adalah satuan jumlah zat dalam kimia. Satu mol zat mengandung 6,02 × 10²³ partikel (bilangan Avogadro).</p>
-  <div class="rumus">n = m / Mr &nbsp;·&nbsp; n = N / NA &nbsp;·&nbsp; n = V / 22,4 &nbsp;·&nbsp; n = M × V</div>
-  <p><code>n=mol</code> · <code>m=massa(g)</code> · <code>Mr=massa molar</code> · <code>N=partikel</code> · <code>NA=6,02×10²³</code> · <code>V=volume(L)</code> · <code>M=molaritas</code></p>
-  <div class="note">
-    <strong>Ingat:</strong><br>
-    • 1 mol gas pada STP (0°C, 1 atm) = 22,4 L<br>
-    • 1 mol zat = 6,02 × 10²³ partikel<br>
-    • Mr H₂O = 2(1) + 16 = 18 g/mol
-  </div>
-
-  <h3>B. Hubungan Massa–Mol</h3>
-  <div class="rumus">m = n × Mr</div>
-  <div class="contoh">Contoh: 0,5 mol H₂O (Mr=18) → massa = 0,5 × 18 = 9 g.</div>
-
-  <h3>C. Stoikiometri Reaksi & Volume Gas</h3>
-  <p>Perbandingan koefisien = perbandingan mol. Alur:</p>
-  <p><code>massa → mol → bandingkan koefisien → mol zat dicari → volume/massa</code></p>
-  <div class="rumus">Vgas = n × 22,4 L (STP)</div>
-  <div class="contoh">Contoh: 4 g H₂ (Mr=2) = 2 mol. Reaksi 2H₂ + O₂ → 2H₂O, maka O₂ yang dibutuhkan = 1 mol = 22,4 L (STP).</div>
-
-  <h3>D. Penyetaraan Persamaan Reaksi</h3>
-  <p>Jumlah atom tiap unsur kiri = kanan (hukum kekekalan massa).</p>
-  <div class="rumus">CxHy + (x + y/4) O₂ → x CO₂ + (y/2) H₂O</div>
-  <div class="contoh">Contoh: C₃H₈ + 5O₂ → 3CO₂ + 4H₂O</div>
-
-  <h3>E. Molaritas Larutan</h3>
-  <div class="rumus">M = n / V = m / (Mr × V)</div>
-  <p>Untuk membuat larutan dengan M dan V tertentu:</p>
-  <div class="rumus">m = M × V × Mr</div>
-  <div class="contoh">Contoh: 500 mL NaCl 0,2 M (Mr=58,5) → m = 0,2 × 0,5 × 58,5 = 5,85 g.</div>
-
-  <h3>F. Pereaksi Pembatas</h3>
-  <p>Pereaksi pembatas adalah pereaksi yang habis terlebih dahulu dan menentukan jumlah produk.</p>
-  <ol>
-    <li>Hitung mol tiap pereaksi.</li>
-    <li>Bagi mol dengan koefisien.</li>
-    <li>Hasil terkecil = pereaksi pembatas.</li>
-    <li>Hitung sisa berdasarkan pembatas.</li>
-  </ol>
-  <div class="contoh">
-    Contoh: 4 mol H₂ + 3 mol O₂ (2H₂ + O₂ → 2H₂O)<br>
-    H₂: 4/2 = 2 · O₂: 3/1 = 3 → <strong>H₂ pembatas</strong><br>
-    O₂ bereaksi = ½ × 4 = 2 mol → sisa O₂ = 1 mol
-  </div>
-
-  <h3>G. Pembakaran Sempurna vs Tidak Sempurna</h3>
-  <table>
-    <tr><th>Aspek</th><th>Sempurna</th><th>Tidak Sempurna</th></tr>
-    <tr><td>Oksigen</td><td>Cukup</td><td>Kurang</td></tr>
-    <tr><td>Produk</td><td>CO₂ + H₂O</td><td>CO + H₂O (+C)</td></tr>
-    <tr><td>Dampak</td><td>Gas rumah kaca (CO₂)</td><td>CO racun, jelaga polusi</td></tr>
-    <tr><td>Contoh</td><td>CH₄ + 2O₂ → CO₂ + 2H₂O</td><td>2CH₄ + 3O₂ → 2CO + 4H₂O</td></tr>
-  </table>
-  <div class="note">CO (karbon monoksida) berbahaya karena mengikat hemoglobin lebih kuat daripada O₂ → menyebabkan keracunan, pusing, hingga kematian.</div>
-
-  <!-- ================= PDF ================= -->
-<section id="pdf">
-  <h2 class="section-title"><span class="num">📄</span> Kisi-Kisi Resmi SAS</h2>
-  
-  <div class="card">
-    <h3>Kisi-Kisi Sumatif Akhir Semester Ganjil</h3>
-    <p style="color:var(--muted);margin-bottom:6px">
-      Kimia Kelas XI A–E · TP 2026/2027 · 30 Soal Pilihan Ganda
-    </p>
-
-    <div class="pdf-wrap">
-      <iframe 
-        src="kisi-kisi-sas-kimia.pdf#toolbar=1&navpanes=0&view=FitH" 
-        title="Kisi-Kisi SAS Kimia"
-        loading="lazy">
-      </iframe>
-    </div>
-
-    <div class="pdf-actions">
-      <a href="kisi-kisi-sas-kimia.pdf" target="_blank" class="btn">
-        📥 Buka PDF di Tab Baru
-      </a>
-      <a href="kisi-kisi-sas-kimia.pdf" download class="btn ghost">
-        ⬇️ Download PDF
-      </a>
-    </div>
-    <p style="text-align:center;color:var(--muted);font-size:.85rem;margin-top:12px">
-      💡 Jika PDF tidak tampil di HP, gunakan tombol di atas untuk membukanya.
-    </p>
+<!-- ================= KISI-KISI PDF ================= -->
+<section class="card" id="kisi">
+  <h2><span class="num">📄</span> Kisi-Kisi SAS Kimia</h2>
+  <p>Berikut adalah dokumen kisi-kisi asli Sumatif Akhir Semester Ganjil Tahun Pelajaran 2026/2027. Pelajari cakupan materinya sebelum mempelajari bahan ajar di bawah.</p>
+  <iframe class="pdf-frame" src="kisi-kisi-sas-kimia.pdf" title="Kisi-Kisi SAS Kimia"></iframe>
+  <div class="pdf-actions">
+    <a class="btn btn-primary" href="kisi-kisi-sas-kimia.pdf" target="_blank">🔗 Buka PDF di Tab Baru</a>
+    <a class="btn btn-accent" href="kisi-kisi-sas-kimia.pdf" download>⬇️ Unduh Kisi-Kisi</a>
   </div>
 </section>
 
-  <!-- ============================================================ -->
-  <!-- KUIS & PEMBAHASAN                                            -->
-  <!-- ============================================================ -->
-  <h2>🧠 Kuis & Pembahasan</h2>
-  <p>Pilih jawaban yang benar. Pembahasan muncul setelah menjawab.</p>
+<!-- ================= BAB 1 ================= -->
+<section class="card" id="bab1">
+  <h2><span class="num">1</span> Struktur Atom, Kestabilan Atom, dan Ikatan Kimia</h2>
 
-  <div class="kuis-card" id="kuis-card">
-    <div class="kuis-header">
-      <span class="kuis-progress" id="kuis-progress">Soal 1 dari 20</span>
-      <span class="kuis-score" id="kuis-score">Skor: 0</span>
+  <h3>1.1 Kestabilan Atom dan Aturan Oktet</h3>
+  <h4>1.1.1 Konfigurasi Elektron dan Elektron Valensi</h4>
+  <p>Untuk memahami kecenderungan atom mencapai kestabilan, langkah pertama adalah menuliskan konfigurasi elektron. Elektron dalam atom tersusun dalam kulit-kulit (K, L, M, N, ...) yang masing-masing mampu menampung maksimum 2n² elektron. Kulit terluar disebut <strong>kulit valensi</strong>, dan elektron yang menempatinya disebut <strong>elektron valensi</strong>. Elektron valensilah yang berperan dalam pembentukan ikatan kimia.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Unsur</th><th>Nomor Atom</th><th>Konfigurasi Elektron</th><th>Elektron Valensi</th></tr>
+    <tr><td>H</td><td>1</td><td>1</td><td>1</td></tr>
+    <tr><td>He</td><td>2</td><td>2</td><td>2</td></tr>
+    <tr><td>Li</td><td>3</td><td>2, 1</td><td>1</td></tr>
+    <tr><td>C</td><td>6</td><td>2, 4</td><td>4</td></tr>
+    <tr><td>N</td><td>7</td><td>2, 5</td><td>5</td></tr>
+    <tr><td>O</td><td>8</td><td>2, 6</td><td>6</td></tr>
+    <tr><td>F</td><td>9</td><td>2, 7</td><td>7</td></tr>
+    <tr><td>Na</td><td>11</td><td>2, 8, 1</td><td>1</td></tr>
+    <tr><td>Mg</td><td>12</td><td>2, 8, 2</td><td>2</td></tr>
+    <tr><td>Al</td><td>13</td><td>2, 8, 3</td><td>3</td></tr>
+    <tr><td>S</td><td>16</td><td>2, 8, 6</td><td>6</td></tr>
+    <tr><td>Cl</td><td>17</td><td>2, 8, 7</td><td>7</td></tr>
+    <tr><td>K</td><td>19</td><td>2, 8, 8, 1</td><td>1</td></tr>
+    <tr><td>Ca</td><td>20</td><td>2, 8, 8, 2</td><td>2</td></tr>
+  </table></div>
+
+  <h4>1.1.2 Mengapa Atom Cenderung Mencapai Kestabilan?</h4>
+  <p>Di alam, atom-atom tidak berdiri sendiri melainkan saling berikatan membentuk senyawa. Hal ini terjadi karena atom-atom tersebut <strong>tidak stabil</strong> dalam keadaan bebas. Atom dikatakan stabil apabila konfigurasi elektronnya sama dengan <strong>gas mulia</strong> (golongan VIIIA: He, Ne, Ar, Kr, Xe, Rn). Gas mulia disebut juga <strong>gas inert</strong> karena sangat sukar bereaksi. Kestabilan gas mulia disebabkan oleh <strong>kulit terluarnya terisi penuh elektron</strong>:</p>
+  <ul>
+    <li>He: 2 elektron (duplet)</li>
+    <li>Ne: 2, 8 (oktet)</li>
+    <li>Ar: 2, 8, 8 (oktet)</li>
+    <li>Kr: 2, 8, 18, 8 (oktet)</li>
+  </ul>
+  <p>Dari pengamatan ini, Lewis dan Kossel (1916) merumuskan bahwa <strong>atom-atom selain gas mulia cenderung mencapai konfigurasi elektron gas mulia</strong> dengan cara melepas elektron, menerima elektron, atau menggunakan pasangan elektron bersama. Kecenderungan memiliki 8 elektron di kulit terluar ini dikenal sebagai <strong>aturan oktet</strong> (khusus He: aturan duplet).</p>
+
+  <h4>1.1.3 Tiga Cara Atom Mencapai Kestabilan</h4>
+  <p><strong>a. Melepas Elektron (Membentuk Kation)</strong></p>
+  <p>Atom yang memiliki <strong>elektron valensi sedikit</strong> (1, 2, atau 3) cenderung <strong>melepas</strong> elektron valensinya agar konfigurasi elektronnya sama dengan gas mulia terdekat. Atom yang melepas elektron berubah menjadi <strong>ion positif (kation)</strong>.</p>
+  <ul>
+    <li>Na (2, 8, 1) → melepas 1 e⁻ → Na⁺ (2, 8) — sama dengan konfigurasi Ne</li>
+    <li>Mg (2, 8, 2) → melepas 2 e⁻ → Mg²⁺ (2, 8) — sama dengan konfigurasi Ne</li>
+    <li>Al (2, 8, 3) → melepas 3 e⁻ → Al³⁺ (2, 8) — sama dengan konfigurasi Ne</li>
+    <li>K (2, 8, 8, 1) → melepas 1 e⁻ → K⁺ (2, 8, 8) — sama dengan konfigurasi Ar</li>
+    <li>Ca (2, 8, 8, 2) → melepas 2 e⁻ → Ca²⁺ (2, 8, 8) — sama dengan konfigurasi Ar</li>
+  </ul>
+  <p>Unsur-unsur yang cenderung melepas elektron adalah <strong>logam</strong>, terutama golongan IA (alkali) dan IIA (alkali tanah).</p>
+
+  <p><strong>b. Menerima Elektron (Membentuk Anion)</strong></p>
+  <p>Atom yang memiliki <strong>elektron valensi banyak</strong> (5, 6, atau 7) cenderung <strong>menerima</strong> elektron agar kulit terluarnya terisi penuh (oktet). Atom yang menerima elektron berubah menjadi <strong>ion negatif (anion)</strong>.</p>
+  <ul>
+    <li>F (2, 7) → menerima 1 e⁻ → F⁻ (2, 8) — sama dengan konfigurasi Ne</li>
+    <li>Cl (2, 8, 7) → menerima 1 e⁻ → Cl⁻ (2, 8, 8) — sama dengan konfigurasi Ar</li>
+    <li>O (2, 6) → menerima 2 e⁻ → O²⁻ (2, 8) — sama dengan konfigurasi Ne</li>
+    <li>S (2, 8, 6) → menerima 2 e⁻ → S²⁻ (2, 8, 8) — sama dengan konfigurasi Ar</li>
+    <li>N (2, 5) → menerima 3 e⁻ → N³⁻ (2, 8) — sama dengan konfigurasi Ne</li>
+  </ul>
+  <p>Unsur-unsur yang cenderung menerima elektron adalah <strong>nonlogam</strong>, terutama golongan VIA (kalkogen) dan VIIA (halogen).</p>
+
+  <p><strong>c. Menggunakan Pasangan Elektron Bersama (Membentuk Ikatan Kovalen)</strong></p>
+  <p>Atom-atom nonlogam umumnya tidak mudah melepas maupun menerima elektron. Mereka mencapai kestabilan dengan <strong>menggunakan pasangan elektron bersama</strong> dengan atom lain, membentuk <strong>ikatan kovalen</strong>. Contoh: H₂, Cl₂, H₂O, CH₄.</p>
+
+  <h4>1.1.4 Menentukan Kecenderungan Atom Berdasarkan Nomor Atom</h4>
+  <div class="table-wrap"><table>
+    <tr><th>Elektron Valensi</th><th>Kecenderungan</th><th>Contoh</th></tr>
+    <tr><td>1</td><td>Melepas 1 e⁻</td><td>Na, K, Li</td></tr>
+    <tr><td>2</td><td>Melepas 2 e⁻</td><td>Mg, Ca</td></tr>
+    <tr><td>3</td><td>Melepas 3 e⁻</td><td>Al</td></tr>
+    <tr><td>4</td><td>Cenderung membentuk ikatan kovalen</td><td>C, Si</td></tr>
+    <tr><td>5</td><td>Menerima 3 e⁻</td><td>N, P</td></tr>
+    <tr><td>6</td><td>Menerima 2 e⁻</td><td>O, S</td></tr>
+    <tr><td>7</td><td>Menerima 1 e⁻</td><td>F, Cl, Br</td></tr>
+  </table></div>
+  <p><strong>Contoh soal</strong>: Unsur X dengan nomor atom 19 dan unsur Y dengan nomor atom 17. Bagaimana kecenderungan masing-masing atom?</p>
+  <p><strong>Penyelesaian</strong>:</p>
+  <ul>
+    <li>X (19): konfigurasi 2, 8, 8, 1 → elektron valensi 1 → cenderung <strong>melepas 1 elektron</strong> membentuk X⁺.</li>
+    <li>Y (17): konfigurasi 2, 8, 7 → elektron valensi 7 → cenderung <strong>menerima 1 elektron</strong> membentuk Y⁻.</li>
+  </ul>
+
+  <h4>1.1.5 Pengecualian Aturan Oktet</h4>
+  <ul>
+    <li><strong>BF₃</strong>: B hanya memiliki 6 elektron di kulit terluar (oktet tidak lengkap).</li>
+    <li><strong>PCl₅</strong>: P memiliki 10 elektron (oktet diperluas).</li>
+    <li><strong>SF₆</strong>: S memiliki 12 elektron (oktet diperluas).</li>
+    <li><strong>NO</strong>: memiliki elektron valensi ganjil.</li>
+  </ul>
+
+  <h3>1.2 Pembentukan Ikatan Kimia</h3>
+  <h4>1.2.1 Pengertian Ikatan Kimia</h4>
+  <p><strong>Ikatan kimia</strong> adalah gaya tarik-menarik antar atom yang menyebabkan atom-atom tersebut bergabung membentuk senyawa. Ikatan kimia terbentuk karena atom-atom berusaha mencapai konfigurasi elektron stabil seperti gas mulia. Terdapat dua jenis ikatan utama yang dibahas pada tingkat ini: <strong>ikatan ion</strong> dan <strong>ikatan kovalen</strong>.</p>
+
+  <h4>1.2.2 Ikatan Ion</h4>
+  <p><strong>Definisi</strong>: Ikatan ion adalah ikatan yang terbentuk akibat <strong>serah-terima elektron</strong> antara atom yang melepas elektron (logam) dengan atom yang menerima elektron (nonlogam). Gaya tarik-menarik elektrostatik antara ion positif dan ion negatif inilah yang membentuk ikatan ion.</p>
+  <p><strong>Proses Pembentukan NaCl</strong>:</p>
+  <ol>
+    <li>Natrium (2, 8, 1) melepas 1 elektron menjadi Na⁺ (2, 8): <code>Na → Na⁺ + e⁻</code></li>
+    <li>Klorin (2, 8, 7) menerima 1 elektron menjadi Cl⁻ (2, 8, 8): <code>Cl + e⁻ → Cl⁻</code></li>
+    <li>Ion Na⁺ dan Cl⁻ saling tarik-menarik secara elektrostatik membentuk NaCl: <code>Na⁺ + Cl⁻ → NaCl</code></li>
+  </ol>
+  <p><strong>Proses Pembentukan MgCl₂</strong>:</p>
+  <ol>
+    <li>Mg (2, 8, 2) melepas 2 elektron menjadi Mg²⁺ (2, 8).</li>
+    <li>Dua atom Cl masing-masing menerima 1 elektron menjadi 2 Cl⁻.</li>
+    <li>Mg²⁺ + 2Cl⁻ → MgCl₂.</li>
+  </ol>
+  <p><strong>Ciri-ciri senyawa ion</strong>:</p>
+  <ul>
+    <li>Terbentuk dari logam + nonlogam.</li>
+    <li>Memiliki titik leleh dan titik didih tinggi.</li>
+    <li>Dalam bentuk padat tidak menghantarkan listrik, tetapi dalam bentuk lelehan atau larutan menghantarkan listrik.</li>
+    <li>Umumnya larut dalam air.</li>
+    <li>Berbentuk kristal padat.</li>
+  </ul>
+
+  <h4>1.2.3 Ikatan Kovalen</h4>
+  <p><strong>Definisi</strong>: Ikatan kovalen adalah ikatan yang terbentuk akibat <strong>pemakaian pasangan elektron bersama</strong> oleh dua atom. Ikatan ini umumnya terjadi antara sesama atom nonlogam.</p>
+
+  <p><strong>a. Ikatan Kovalen Tunggal</strong></p>
+  <p>Terbentuk dari <strong>satu pasang elektron</strong> yang dipakai bersama.</p>
+  <ul>
+    <li>Contoh pembentukan H₂: H (1) memerlukan 1 elektron untuk mencapai duplet. Dua atom H saling memakai 1 elektron membentuk ikatan H–H.</li>
+    <li>Contoh pembentukan Cl₂: Cl (2, 8, 7) memerlukan 1 elektron untuk mencapai oktet. Dua atom Cl saling memakai 1 pasang elektron membentuk Cl–Cl.</li>
+    <li>Contoh pembentukan H₂O: O (2, 6) memerlukan 2 elektron. O berikatan dengan 2 atom H, masing-masing menyumbang 1 elektron, membentuk dua ikatan kovalen tunggal H–O–H.</li>
+  </ul>
+
+  <p><strong>b. Ikatan Kovalen Rangkap Dua</strong></p>
+  <p>Terbentuk dari <strong>dua pasang elektron</strong> yang dipakai bersama.</p>
+  <ul>
+    <li>Contoh pembentukan O₂: O (2, 6) memerlukan 2 elektron. Dua atom O saling memakai 2 pasang elektron membentuk O=O.</li>
+    <li>Contoh pembentukan CO₂: C (2, 4) memerlukan 4 elektron. C berikatan dengan 2 atom O, masing-masing membentuk ikatan rangkap dua: O=C=O.</li>
+  </ul>
+
+  <p><strong>c. Ikatan Kovalen Rangkap Tiga</strong></p>
+  <p>Terbentuk dari <strong>tiga pasang elektron</strong> yang dipakai bersama.</p>
+  <ul>
+    <li>Contoh pembentukan N₂: N (2, 5) memerlukan 3 elektron. Dua atom N saling memakai 3 pasang elektron membentuk N≡N.</li>
+    <li>Contoh pembentukan C₂H₂ (asetilena): Dua atom C berikatan rangkap tiga: H–C≡C–H.</li>
+  </ul>
+
+  <p><strong>d. Ikatan Kovalen Polar dan Nonpolar</strong></p>
+  <ul>
+    <li><strong>Kovalen nonpolar</strong>: pasangan elektron tertarik sama kuat oleh kedua atom, karena kedua atom memiliki keelektronegatifan sama atau hampir sama. Contoh: H₂, Cl₂, O₂, N₂, CH₄.</li>
+    <li><strong>Kovalen polar</strong>: pasangan elektron tertarik lebih kuat ke atom yang lebih elektronegatif, sehingga terjadi pengutuban (dipol). Contoh: HCl, H₂O, NH₃, HF.</li>
+  </ul>
+  <p><strong>Keelektronegatifan</strong> adalah kecenderungan suatu atom untuk menarik elektron dalam ikatan. Dalam tabel periodik, keelektronegatifan meningkat dari kiri ke kanan dan dari bawah ke atas. F adalah unsur paling elektronegatif (4,0), diikuti O (3,5) dan N (3,0).</p>
+
+  <h4>1.2.4 Menentukan Jenis Ikatan Berdasarkan Nomor Atom</h4>
+  <p><strong>Langkah-langkah</strong>:</p>
+  <ol>
+    <li>Tulis konfigurasi elektron masing-masing atom.</li>
+    <li>Tentukan elektron valensi.</li>
+    <li>Tentukan kecenderungan (melepas/menerima/memakai bersama).</li>
+    <li>Simpulkan jenis ikatan: logam + nonlogam → <strong>ionik</strong>; nonlogam + nonlogam → <strong>kovalen</strong>; jika perbedaan keelektronegatifan > 1,7 → <strong>ionik</strong> (dominan); jika < 1,7 → <strong>kovalen</strong> (polar/nonpolar).</li>
+  </ol>
+  <p><strong>Contoh</strong>: Unsur ₁₁Na dan ₁₇Cl.</p>
+  <ul>
+    <li>Na (2, 8, 1) → melepas 1 e⁻ → Na⁺</li>
+    <li>Cl (2, 8, 7) → menerima 1 e⁻ → Cl⁻</li>
+    <li>Ikatan yang terbentuk: <strong>ikatan ion</strong> (NaCl).</li>
+  </ul>
+  <p><strong>Contoh</strong>: Unsur ₆C dan ₈O.</p>
+  <ul>
+    <li>C (2, 4) → memerlukan 4 e⁻</li>
+    <li>O (2, 6) → memerlukan 2 e⁻</li>
+    <li>Keduanya nonlogam → <strong>ikatan kovalen</strong> (CO₂, dengan ikatan rangkap dua).</li>
+  </ul>
+  <p><strong>Contoh</strong>: Unsur ₁₂Mg dan ₈O.</p>
+  <ul>
+    <li>Mg (2, 8, 2) → melepas 2 e⁻ → Mg²⁺</li>
+    <li>O (2, 6) → menerima 2 e⁻ → O²⁻</li>
+    <li>Ikatan: <strong>ion</strong> (MgO).</li>
+  </ul>
+
+  <h4>1.2.5 Perbandingan Ikatan Ion dan Kovalen</h4>
+  <div class="table-wrap"><table>
+    <tr><th>Aspek</th><th>Ikatan Ion</th><th>Ikatan Kovalen</th></tr>
+    <tr><td>Terbentuk dari</td><td>Logam + nonlogam</td><td>Nonlogam + nonlogam</td></tr>
+    <tr><td>Mekanisme</td><td>Serah-terima elektron</td><td>Pemakaian elektron bersama</td></tr>
+    <tr><td>Partikel penyusun</td><td>Ion positif dan ion negatif</td><td>Molekul</td></tr>
+    <tr><td>Kekuatan ikatan</td><td>Kuat (elektrostatik)</td><td>Sedang hingga kuat</td></tr>
+    <tr><td>Titik leleh</td><td>Tinggi</td><td>Rendah–sedang</td></tr>
+    <tr><td>Daya hantar (padat)</td><td>Tidak menghantar</td><td>Tidak menghantar</td></tr>
+    <tr><td>Daya hantar (lelehan/larutan)</td><td>Menghantar</td><td>Umumnya tidak (kecuali asam/basa)</td></tr>
+  </table></div>
+
+  <h3>1.3 Sifat Senyawa Ion dan Kovalen</h3>
+  <h4>1.3.1 Daya Hantar Listrik</h4>
+  <p><strong>Senyawa ion</strong> menghantarkan listrik dalam bentuk <strong>lelehan</strong> atau <strong>larutan</strong> karena ion-ionnya bebas bergerak. Dalam bentuk <strong>padat</strong>, ion-ion terikat rapat dalam kisi kristal sehingga tidak bebas bergerak dan tidak menghantarkan listrik.</p>
+  <p><strong>Senyawa kovalen</strong> umumnya <strong>tidak menghantarkan listrik</strong> karena tersusun dari molekul netral. Pengecualian: senyawa kovalen polar yang terionisasi dalam air (asam, basa) dapat menghantarkan listrik, misalnya HCl dalam air menjadi H⁺ dan Cl⁻.</p>
+
+  <h4>1.3.2 Titik Leleh dan Titik Didih</h4>
+  <p><strong>Senyawa ion</strong> memiliki <strong>titik leleh dan titik didih tinggi</strong> karena untuk melelehkan atau mendidihkan diperlukan energi besar untuk memutus ikatan ion yang kuat. Contoh: NaCl meleleh pada 801°C.</p>
+  <p><strong>Senyawa kovalen</strong> memiliki <strong>titik leleh dan titik didih rendah</strong> karena gaya antarmolekul yang harus diputus relatif lemah (gaya London, dipol-dipol, ikatan hidrogen). Contoh: H₂O mendidih pada 100°C, CH₄ mendidih pada -161°C.</p>
+
+  <h4>1.3.3 Kelarutan dalam Air</h4>
+  <p><strong>Senyawa ion</strong> umumnya <strong>larut dalam air</strong> karena molekul air (polar) dapat mengelilingi ion-ion dan memisahkannya dari kisi kristal (hidrasi). Contoh: NaCl, KCl, MgSO₄ larut dalam air.</p>
+  <p><strong>Senyawa kovalen</strong>: Kovalen polar (seperti HCl, NH₃, CH₃COOH) umumnya <strong>larut</strong> dalam air. Kovalen nonpolar (seperti CH₄, CCl₄, benzene) <strong>tidak larut</strong> dalam air, tetapi larut dalam pelarut nonpolar (like dissolves like).</p>
+
+  <h4>1.3.4 Wujud dan Kekerasan</h4>
+  <p><strong>Senyawa ion</strong> berwujud <strong>padat</strong> pada suhu ruang, berbentuk kristal, <strong>keras tetapi rapuh</strong>. Rapuh karena jika diberi tekanan, ion-ion sejenis akan berdekatan dan saling menolak, sehingga kristal pecah.</p>
+  <p><strong>Senyawa kovalen</strong> dapat berwujud <strong>gas, cair, atau padat lunak</strong> pada suhu ruang. Contoh: CO₂ (gas), H₂O (cair), gula (padat lunak).</p>
+
+  <h4>1.3.5 Tabel Perbandingan Lengkap</h4>
+  <div class="table-wrap"><table>
+    <tr><th>Sifat Fisika</th><th>Senyawa Ion</th><th>Senyawa Kovalen</th></tr>
+    <tr><td>Wujud pada suhu ruang</td><td>Padat (kristal)</td><td>Gas, cair, atau padat lunak</td></tr>
+    <tr><td>Titik leleh</td><td>Tinggi (> 400°C)</td><td>Rendah (< 300°C)</td></tr>
+    <tr><td>Titik didih</td><td>Tinggi</td><td>Rendah</td></tr>
+    <tr><td>Daya hantar listrik padat</td><td>Tidak menghantar</td><td>Tidak menghantar</td></tr>
+    <tr><td>Daya hantar listrik lelehan</td><td>Menghantar</td><td>Tidak menghantar</td></tr>
+    <tr><td>Daya hantar listrik larutan</td><td>Menghantar</td><td>Tergantung (polar/asam/basa menghantar)</td></tr>
+    <tr><td>Kelarutan dalam air</td><td>Umumnya larut</td><td>Polar larut, nonpolar tidak larut</td></tr>
+    <tr><td>Kekerasan</td><td>Keras dan rapuh</td><td>Lunak</td></tr>
+    <tr><td>Contoh</td><td>NaCl, MgO, KBr</td><td>H₂O, CO₂, CH₄, HCl</td></tr>
+  </table></div>
+</section>
+
+<!-- ================= BAB 2 ================= -->
+<section class="card" id="bab2">
+  <h2><span class="num">2</span> Struktur Lewis, Teori VSEPR, Bentuk Molekul, Kepolaran, dan Interaksi Antarmolekul</h2>
+
+  <h3>2.1 Struktur Lewis</h3>
+  <h4>2.1.1 Pengertian Struktur Lewis</h4>
+  <p><strong>Struktur Lewis</strong> adalah representasi grafis yang menunjukkan <strong>susunan elektron valensi</strong> atom-atom dalam suatu molekul atau ion. Elektron valensi digambarkan sebagai titik (•) atau silang (×), sedangkan pasangan elektron ikatan digambarkan sebagai garis (—).</p>
+
+  <h4>2.1.2 Aturan Oktet dalam Struktur Lewis</h4>
+  <p>Dalam struktur Lewis, setiap atom (kecuali H) berusaha dikelilingi oleh <strong>8 elektron</strong> (oktet), sedangkan H dikelilingi <strong>2 elektron</strong> (duplet). Pasangan elektron yang tidak digunakan dalam ikatan disebut <strong>pasangan elektron bebas (PEB)</strong> atau lone pair.</p>
+
+  <h4>2.1.3 Langkah-langkah Menggambar Struktur Lewis</h4>
+  <ol>
+    <li><strong>Hitung total elektron valensi</strong> semua atom dalam molekul.</li>
+    <li><strong>Tentukan atom pusat</strong>: biasanya atom yang paling elektropositif atau yang jumlahnya paling sedikit (bukan H).</li>
+    <li><strong>Hubungkan atom pusat dengan atom terminal</strong> menggunakan ikatan tunggal (satu pasang elektron).</li>
+    <li><strong>Lengkapi oktet atom terminal</strong> dengan menambahkan PEB.</li>
+    <li><strong>Periksa oktet atom pusat</strong>. Jika belum oktet, ubah PEB dari atom terminal menjadi PEI (membentuk ikatan rangkap).</li>
+    <li><strong>Periksa total elektron</strong> agar sesuai dengan perhitungan awal.</li>
+  </ol>
+
+  <h4>2.1.4 Contoh Menggambar Struktur Lewis</h4>
+  <p><strong>a. H₂O</strong></p>
+  <ul>
+    <li>Total e⁻ valensi = 2(1) + 6 = 8</li>
+    <li>Atom pusat: O</li>
+    <li>O berikatan tunggal dengan 2 H → menggunakan 4 e⁻</li>
+    <li>Sisa 4 e⁻ menjadi 2 PEB pada O</li>
+    <li>Struktur: H–O–H dengan 2 PEB pada O</li>
+  </ul>
+  <p><strong>b. NH₃</strong></p>
+  <ul>
+    <li>Total e⁻ valensi = 5 + 3(1) = 8</li>
+    <li>Atom pusat: N</li>
+    <li>N berikatan tunggal dengan 3 H → menggunakan 6 e⁻</li>
+    <li>Sisa 2 e⁻ menjadi 1 PEB pada N</li>
+    <li>Struktur: N mengikat 3 H dengan 1 PEB</li>
+  </ul>
+  <p><strong>c. CO₂</strong></p>
+  <ul>
+    <li>Total e⁻ valensi = 4 + 2(6) = 16</li>
+    <li>Atom pusat: C</li>
+    <li>C berikatan dengan 2 O. Jika ikatan tunggal: C menggunakan 4 e⁻, masing-masing O menggunakan 2 e⁻, sisa 12 e⁻ → 3 PEB pada masing-masing O. Namun C belum oktet (hanya 4 e⁻).</li>
+    <li>Ubah 2 PEB dari masing-masing O menjadi ikatan rangkap: O=C=O</li>
+    <li>Setiap O memiliki 2 PEB. Total e⁻ = 4 (ikatan rangkap) + 4 (PEB O kiri) + 4 (PEB O kanan) = 16. Benar.</li>
+  </ul>
+  <p><strong>d. HCN</strong></p>
+  <ul>
+    <li>Total e⁻ valensi = 1 + 4 + 5 = 10</li>
+    <li>Atom pusat: C</li>
+    <li>H–C–N dengan ikatan tunggal: C menggunakan 4 e⁻, N memiliki 3 PEB. C belum oktet.</li>
+    <li>Ubah 2 PEB N menjadi ikatan rangkap tiga: H–C≡N</li>
+    <li>N memiliki 1 PEB. Total e⁻ = 2 (C–H) + 6 (C≡N) + 2 (PEB N) = 10. Benar.</li>
+  </ul>
+
+  <h4>2.1.5 Menentukan Jumlah Domain Elektron</h4>
+  <p><strong>Domain elektron</strong> adalah daerah di sekitar atom pusat yang ditempati oleh pasangan elektron, baik PEI maupun PEB.</p>
+  <p><strong>Jumlah domain elektron = jumlah PEI + jumlah PEB</strong></p>
+  <ul>
+    <li>H₂O: 2 PEI + 2 PEB = <strong>4 domain</strong></li>
+    <li>NH₃: 3 PEI + 1 PEB = <strong>4 domain</strong></li>
+    <li>CO₂: 2 PEI (ikatan rangkap dihitung 1 domain) + 0 PEB = <strong>2 domain</strong></li>
+    <li>CH₄: 4 PEI + 0 PEB = <strong>4 domain</strong></li>
+    <li>PCl₅: 5 PEI + 0 PEB = <strong>5 domain</strong></li>
+    <li>SF₆: 6 PEI + 0 PEB = <strong>6 domain</strong></li>
+  </ul>
+  <p><strong>Catatan penting</strong>: Ikatan rangkap dua atau rangkap tiga tetap dihitung sebagai <strong>satu domain</strong> karena menempati satu daerah ruang di sekitar atom pusat.</p>
+
+  <h3>2.2 Teori VSEPR dan Bentuk Molekul</h3>
+  <h4>2.2.1 Prinsip Teori VSEPR</h4>
+  <p><strong>VSEPR</strong> (Valence Shell Electron Pair Repulsion) menyatakan bahwa <strong>pasangan-pasangan elektron di sekitar atom pusat akan saling menjauh sejauh mungkin</strong> untuk meminimalkan tolakan. Tolakan terjadi antara:</p>
+  <ul>
+    <li>PEB–PEB (tolakan terbesar)</li>
+    <li>PEB–PEI (tolakan sedang)</li>
+    <li>PEI–PEI (tolakan terkecil)</li>
+  </ul>
+  <p>Karena PEB hanya terikat pada satu inti atom (lebih "gemuk"), PEB menempati ruang lebih besar daripada PEI. Akibatnya, keberadaan PEB <strong>memperkecil sudut ikatan</strong> dan <strong>mengubah bentuk molekul</strong> dari bentuk idealnya.</p>
+
+  <h4>2.2.2 Bentuk Molekul Berdasarkan Jumlah Domain</h4>
+  <div class="molecule-stage">
+    <div class="mol"><div class="atom o">O</div><div class="bond double"></div><div class="atom c">C</div><div class="bond double"></div><div class="atom o">O</div></div>
+    <div class="mol delay"><div class="atom h">H</div><div class="bond"></div><div class="atom o">O</div><div class="bond"></div><div class="atom h">H</div></div>
+    <div class="mol delay2"><div class="atom n">N</div><div class="bond"></div><div class="atom h">H</div></div>
+  </div>
+  <p><strong>a. 2 Domain Elektron (AX₂)</strong></p>
+  <p>Dua domain menempati posisi <strong>linear</strong> (sudut 180°). Tidak ada PEB. Contoh: CO₂, BeCl₂, CS₂.</p>
+  <p><strong>b. 3 Domain Elektron</strong></p>
+  <ul>
+    <li><strong>AX₃</strong> (3 PEI, 0 PEB): <strong>Trigonal planar</strong>, sudut 120°. Contoh: BF₃, SO₃, AlCl₃.</li>
+    <li><strong>AX₂E</strong> (2 PEI, 1 PEB): <strong>Bentuk V (bengkok)</strong>, sudut < 120° (sekitar 119°). Contoh: SO₂, O₃, SnCl₂.</li>
+  </ul>
+  <p><strong>c. 4 Domain Elektron</strong></p>
+  <ul>
+    <li><strong>AX₄</strong> (4 PEI, 0 PEB): <strong>Tetrahedral</strong>, sudut 109,5°. Contoh: CH₄, CCl₄, SiH₄.</li>
+    <li><strong>AX₃E</strong> (3 PEI, 1 PEB): <strong>Piramida trigonal</strong>, sudut < 109,5° (sekitar 107°). Contoh: NH₃, PCl₃, NF₃.</li>
+    <li><strong>AX₂E₂</strong> (2 PEI, 2 PEB): <strong>Bentuk V (bengkok)</strong>, sudut < 109,5° (sekitar 104,5°). Contoh: H₂O, H₂S, OF₂.</li>
+  </ul>
+  <p><strong>d. 5 Domain Elektron</strong></p>
+  <ul>
+    <li><strong>AX₅</strong> (5 PEI, 0 PEB): <strong>Trigonal bipiramidal</strong>, sudut 90° dan 120°. Contoh: PCl₅, PF₅.</li>
+    <li><strong>AX₄E</strong> (4 PEI, 1 PEB): <strong>Seesaw (jungkat-jungkit)</strong>. Contoh: SF₄, SeF₄.</li>
+    <li><strong>AX₃E₂</strong> (3 PEI, 2 PEB): <strong>Bentuk T</strong>. Contoh: ClF₃, BrF₃.</li>
+    <li><strong>AX₂E₃</strong> (2 PEI, 3 PEB): <strong>Linear</strong>. Contoh: XeF₂, I₃⁻.</li>
+  </ul>
+  <p><strong>e. 6 Domain Elektron</strong></p>
+  <ul>
+    <li><strong>AX₆</strong> (6 PEI, 0 PEB): <strong>Oktahedral</strong>, sudut 90°. Contoh: SF₆, PF₆⁻.</li>
+    <li><strong>AX₅E</strong> (5 PEI, 1 PEB): <strong>Piramida segi empat</strong>. Contoh: BrF₅, IF₅.</li>
+    <li><strong>AX₄E₂</strong> (4 PEI, 2 PEB): <strong>Segi empat planar</strong>. Contoh: XeF₄, ICl₄⁻.</li>
+  </ul>
+
+  <h4>2.2.3 Tabel Ringkasan Bentuk Molekul</h4>
+  <div class="table-wrap"><table>
+    <tr><th>Tipe</th><th>PEI</th><th>PEB</th><th>Jumlah Domain</th><th>Bentuk Molekul</th><th>Sudut Ikatan</th><th>Contoh</th></tr>
+    <tr><td>AX₂</td><td>2</td><td>0</td><td>2</td><td>Linear</td><td>180°</td><td>CO₂, BeCl₂</td></tr>
+    <tr><td>AX₃</td><td>3</td><td>0</td><td>3</td><td>Trigonal planar</td><td>120°</td><td>BF₃, SO₃</td></tr>
+    <tr><td>AX₂E</td><td>2</td><td>1</td><td>3</td><td>Bengkok (V)</td><td><120°</td><td>SO₂, O₃</td></tr>
+    <tr><td>AX₄</td><td>4</td><td>0</td><td>4</td><td>Tetrahedral</td><td>109,5°</td><td>CH₄, CCl₄</td></tr>
+    <tr><td>AX₃E</td><td>3</td><td>1</td><td>4</td><td>Piramida trigonal</td><td>~107°</td><td>NH₃, PCl₃</td></tr>
+    <tr><td>AX₂E₂</td><td>2</td><td>2</td><td>4</td><td>Bengkok (V)</td><td>~104,5°</td><td>H₂O, H₂S</td></tr>
+    <tr><td>AX₅</td><td>5</td><td>0</td><td>5</td><td>Trigonal bipiramidal</td><td>90°, 120°</td><td>PCl₅</td></tr>
+    <tr><td>AX₄E</td><td>4</td><td>1</td><td>5</td><td>Seesaw</td><td>~89°, ~117°</td><td>SF₄</td></tr>
+    <tr><td>AX₃E₂</td><td>3</td><td>2</td><td>5</td><td>Bentuk T</td><td>~87°</td><td>ClF₃</td></tr>
+    <tr><td>AX₂E₃</td><td>2</td><td>3</td><td>5</td><td>Linear</td><td>180°</td><td>XeF₂</td></tr>
+    <tr><td>AX₆</td><td>6</td><td>0</td><td>6</td><td>Oktahedral</td><td>90°</td><td>SF₆</td></tr>
+    <tr><td>AX₅E</td><td>5</td><td>1</td><td>6</td><td>Piramida segi empat</td><td>~84°</td><td>BrF₅</td></tr>
+    <tr><td>AX₄E₂</td><td>4</td><td>2</td><td>6</td><td>Segi empat planar</td><td>90°</td><td>XeF₄</td></tr>
+  </table></div>
+
+  <h4>2.2.4 Pengaruh PEB terhadap Sudut Ikatan</h4>
+  <p>Semakin banyak PEB pada atom pusat, semakin besar distorsi sudut ikatan karena tolakan PEB lebih kuat. Contoh pada 4 domain:</p>
+  <ul>
+    <li>CH₄ (0 PEB): 109,5°</li>
+    <li>NH₃ (1 PEB): 107°</li>
+    <li>H₂O (2 PEB): 104,5°</li>
+  </ul>
+  <p>Urutan sudut ikatan: <strong>CH₄ > NH₃ > H₂O</strong>.</p>
+
+  <h3>2.3 Kepolaran Molekul</h3>
+  <h4>2.3.1 Pengertian Kepolaran</h4>
+  <p><strong>Kepolaran molekul</strong> adalah sifat molekul yang memiliki <strong>dipol listrik</strong> akibat distribusi elektron yang tidak merata. Molekul polar memiliki ujung positif (δ+) dan ujung negatif (δ−), sedangkan molekul nonpolar tidak.</p>
+
+  <h4>2.3.2 Faktor Penentu Kepolaran</h4>
+  <p>Kepolaran molekul ditentukan oleh <strong>dua faktor</strong>:</p>
+  <ol>
+    <li><strong>Kepolaran ikatan</strong> (perbedaan keelektronegatifan antar atom).</li>
+    <li><strong>Bentuk molekul</strong> (simetri atau tidak simetris).</li>
+  </ol>
+  <p><strong>Ikatan polar</strong> terjadi jika ΔEN > 0 (ada perbedaan keelektronegatifan), misalnya H–Cl, O–H, C–Cl. <strong>Ikatan nonpolar</strong> terjadi jika ΔEN = 0 atau sangat kecil, misalnya H–H, Cl–Cl, C–H.</p>
+  <p><strong>Molekul nonpolar</strong> dapat memiliki ikatan polar asalkan <strong>bentuk molekulnya simetris</strong> sehingga dipol-dipol ikatan saling meniadakan (resultan = 0).</p>
+
+  <h4>2.3.3 Analisis Kepolaran Molekul</h4>
+  <p><strong>a. CO₂ (linear, simetris)</strong></p>
+  <ul>
+    <li>Ikatan C=O polar (O lebih elektronegatif).</li>
+    <li>Bentuk linear simetris: dua dipol C=O sama besar dan berlawanan arah → saling meniadakan.</li>
+    <li><strong>Molekul CO₂ nonpolar</strong>.</li>
+  </ul>
+  <p><strong>b. H₂O (bengkok, tidak simetris)</strong></p>
+  <ul>
+    <li>Ikatan O–H polar.</li>
+    <li>Bentuk bengkok: dipol tidak saling meniadakan, resultan ≠ 0.</li>
+    <li><strong>Molekul H₂O polar</strong>.</li>
+  </ul>
+  <p><strong>c. CH₄ (tetrahedral, simetris)</strong></p>
+  <ul>
+    <li>Ikatan C–H sedikit polar (C lebih elektronegatif dari H, tetapi perbedaannya kecil).</li>
+    <li>Bentuk tetrahedral simetris: dipol saling meniadakan.</li>
+    <li><strong>Molekul CH₄ nonpolar</strong>.</li>
+  </ul>
+  <p><strong>d. NH₃ (piramida trigonal, tidak simetris)</strong></p>
+  <ul>
+    <li>Ikatan N–H polar.</li>
+    <li>Bentuk piramida trigonal: ada PEB pada N yang menambah ketidaksimetrisan.</li>
+    <li><strong>Molekul NH₃ polar</strong>.</li>
+  </ul>
+  <p><strong>e. CCl₄ (tetrahedral, simetris)</strong></p>
+  <ul>
+    <li>Ikatan C–Cl polar.</li>
+    <li>Bentuk tetrahedral simetris: dipol saling meniadakan.</li>
+    <li><strong>Molekul CCl₄ nonpolar</strong>.</li>
+  </ul>
+  <p><strong>f. CHCl₃ (tetrahedral, tidak simetris)</strong></p>
+  <ul>
+    <li>Ikatan C–Cl dan C–H polar.</li>
+    <li>Bentuk tetrahedral tetapi tidak simetris (satu H berbeda dari tiga Cl).</li>
+    <li><strong>Molekul CHCl₃ polar</strong>.</li>
+  </ul>
+  <p><strong>g. HCl (linear, hanya satu ikatan polar)</strong></p>
+  <ul>
+    <li>Ikatan H–Cl polar.</li>
+    <li>Hanya ada satu ikatan polar → tidak ada yang meniadakan.</li>
+    <li><strong>Molekul HCl polar</strong>.</li>
+  </ul>
+
+  <h4>2.3.4 Ringkasan Aturan Kepolaran</h4>
+  <div class="table-wrap"><table>
+    <tr><th>Bentuk Molekul</th><th>Ikatan Polar?</th><th>Kepolaran Molekul</th></tr>
+    <tr><td>Linear simetris (CO₂, CS₂)</td><td>Ya</td><td>Nonpolar</td></tr>
+    <tr><td>Linear tidak simetris (HCl, HCN)</td><td>Ya</td><td>Polar</td></tr>
+    <tr><td>Trigonal planar simetris (BF₃, SO₃)</td><td>Ya</td><td>Nonpolar</td></tr>
+    <tr><td>Trigonal planar tidak simetris (SO₂)</td><td>Ya</td><td>Polar</td></tr>
+    <tr><td>Tetrahedral simetris (CH₄, CCl₄)</td><td>Ya</td><td>Nonpolar</td></tr>
+    <tr><td>Tetrahedral tidak simetris (CHCl₃)</td><td>Ya</td><td>Polar</td></tr>
+    <tr><td>Piramida trigonal (NH₃, PCl₃)</td><td>Ya</td><td>Polar</td></tr>
+    <tr><td>Bengkok/V (H₂O, H₂S)</td><td>Ya</td><td>Polar</td></tr>
+  </table></div>
+  <p><strong>Prinsip</strong>: <strong>Simetris → nonpolar; tidak simetris → polar</strong> (asalkan ikatannya polar).</p>
+
+  <h3>2.4 Interaksi Antarmolekul</h3>
+  <h4>2.4.1 Pengertian Gaya Antarmolekul</h4>
+  <p><strong>Gaya antarmolekul</strong> adalah gaya tarik-menarik atau tolak-menolak antara molekul-molekul yang berdekatan. Gaya ini jauh lebih lemah daripada ikatan kimia (ion/kovalen), tetapi sangat menentukan <strong>sifat fisika</strong> zat seperti titik didih, titik leleh, viskositas, dan tegangan permukaan.</p>
+
+  <h4>2.4.2 Jenis-jenis Gaya Antarmolekul</h4>
+  <p><strong>a. Gaya London (Gaya Dispersi)</strong></p>
+  <p><strong>Definisi</strong>: Gaya tarik-menarik lemah yang timbul akibat <strong>dipol sesaat</strong> yang terbentuk dari pergerakan elektron dalam molekul. Gaya ini terjadi pada <strong>semua molekul</strong>, tetapi <strong>dominan pada molekul nonpolar</strong>.</p>
+  <p><strong>Mekanisme</strong>: Elektron yang bergerak dalam molekul dapat menciptakan distribusi muatan tidak merata sesaat (dipol sesaat). Dipol sesaat ini menginduksi dipol pada molekul tetangga, sehingga terjadi tarik-menarik.</p>
+  <p><strong>Faktor yang mempengaruhi kekuatan gaya London</strong>:</p>
+  <ul>
+    <li><strong>Jumlah elektron (Mr)</strong>: semakin besar Mr, semakin banyak elektron, semakin mudah terpolarisasi, semakin kuat gaya London.</li>
+    <li><strong>Bentuk molekul</strong>: rantai lurus lebih mudah terpolarisasi daripada rantai bercabang (kontak antarmolekul lebih luas).</li>
+  </ul>
+  <p><strong>Contoh molekul yang hanya memiliki gaya London</strong>: CH₄, C₂H₆, C₃H₈, CCl₄, CO₂, H₂, O₂, N₂.</p>
+  <p><strong>Tren titik didih</strong>: Dalam deret alkana, titik didih meningkat seiring bertambahnya jumlah atom C (Mr): CH₄ (-161°C) < C₂H₆ (-89°C) < C₃H₈ (-42°C) < C₄H₁₀ (-0,5°C).</p>
+
+  <p><strong>b. Gaya Dipol–Dipol</strong></p>
+  <p><strong>Definisi</strong>: Gaya tarik-menarik antara <strong>ujung positif molekul polar</strong> dengan <strong>ujung negatif molekul polar</strong> lain.</p>
+  <p><strong>Contoh</strong>: HCl, HBr, SO₂, CHCl₃.</p>
+  <p><strong>Kekuatan</strong>: Lebih kuat daripada gaya London untuk molekul dengan Mr sebanding.</p>
+
+  <p><strong>c. Ikatan Hidrogen</strong></p>
+  <p><strong>Definisi</strong>: Gaya tarik-menarik yang <strong>sangat kuat</strong> antara atom <strong>H yang terikat langsung pada atom F, O, atau N</strong> dengan <strong>pasangan elektron bebas</strong> atom F, O, atau N pada molekul lain.</p>
+  <p><strong>Syarat</strong>: Harus ada atom H yang berikatan kovalen dengan F, O, atau N (unsur yang sangat elektronegatif dan berukuran kecil).</p>
+  <p><strong>Mengapa ikatan hidrogen kuat?</strong> Karena F, O, N sangat elektronegatif sehingga ikatan H–F, H–O, H–N sangat polar, dan atom H yang kecil dapat mendekati PEB atom F/O/N dengan sangat dekat.</p>
+  <p><strong>Contoh senyawa yang membentuk ikatan hidrogen</strong>:</p>
+  <ul>
+    <li>H₂O (air)</li>
+    <li>HF (asam fluorida)</li>
+    <li>NH₃ (amonia)</li>
+    <li>CH₃OH (metanol)</li>
+    <li>C₂H₅OH (etanol)</li>
+    <li>CH₃COOH (asam asetat)</li>
+  </ul>
+  <p><strong>Contoh senyawa yang TIDAK membentuk ikatan hidrogen</strong>:</p>
+  <ul>
+    <li>CH₄ (H terikat pada C, bukan F/O/N)</li>
+    <li>H₂S (S kurang elektronegatif)</li>
+    <li>HCl (Cl kurang elektronegatif)</li>
+    <li>HBr, HI</li>
+  </ul>
+
+  <h4>2.4.3 Grafik Titik Didih Hidrida</h4>
+  <p>Titik didih hidrida unsur golongan IVA, VA, VIA, VIIA menunjukkan pola menarik:</p>
+  <p><strong>Golongan IVA (CH₄, SiH₄, GeH₄, SnH₄)</strong>: Titik didih <strong>meningkat</strong> seiring bertambahnya Mr (gaya London semakin kuat). Tidak ada ikatan hidrogen karena H terikat pada C.</p>
+  <p><strong>Golongan VA (NH₃, PH₃, AsH₃, SbH₃)</strong>: NH₃ memiliki titik didih <strong>anomali tinggi</strong> karena ikatan hidrogen. PH₃, AsH₃, SbH₃ mengikuti tren Mr (gaya London).</p>
+  <p><strong>Golongan VIA (H₂O, H₂S, H₂Se, H₂Te)</strong>: H₂O memiliki titik didih <strong>sangat anomali tinggi</strong> karena ikatan hidrogen yang kuat (setiap molekul H₂O dapat membentuk hingga 4 ikatan hidrogen). H₂S, H₂Se, H₂Te mengikuti tren Mr.</p>
+  <p><strong>Golongan VIIA (HF, HCl, HBr, HI)</strong>: HF memiliki titik didih <strong>anomali tinggi</strong> karena ikatan hidrogen. HCl, HBr, HI mengikuti tren Mr.</p>
+  <p><strong>Kesimpulan</strong>: Ikatan hidrogen menyebabkan titik didih H₂O, HF, dan NH₃ jauh lebih tinggi daripada yang diperkirakan berdasarkan Mr saja.</p>
+
+  <h4>2.4.4 Perbandingan Kekuatan Gaya Antarmolekul</h4>
+  <p>Urutan kekuatan dari yang terlemah ke terkuat:</p>
+  <div class="formula-box"><span>Gaya London < Dipol–Dipol < Ikatan Hidrogen < Ikatan Kovalen < Ikatan Ion</span></div>
+
+  <h4>2.4.5 Pengaruh Gaya Antarmolekul terhadap Sifat Fisika</h4>
+  <div class="table-wrap"><table>
+    <tr><th>Sifat Fisika</th><th>Hubungan dengan Gaya Antarmolekul</th></tr>
+    <tr><td>Titik didih</td><td>Semakin kuat gaya antarmolekul → titik didih semakin tinggi</td></tr>
+    <tr><td>Titik leleh</td><td>Semakin kuat gaya antarmolekul → titik leleh semakin tinggi</td></tr>
+    <tr><td>Viskositas (kekentalan)</td><td>Semakin kuat gaya antarmolekul → viskositas semakin besar</td></tr>
+    <tr><td>Tegangan permukaan</td><td>Semakin kuat gaya antarmolekul → tegangan permukaan semakin besar</td></tr>
+    <tr><td>Tekanan uap</td><td>Semakin kuat gaya antarmolekul → tekanan uap semakin rendah (sukar menguap)</td></tr>
+    <tr><td>Kalor penguapan</td><td>Semakin kuat gaya antarmolekul → kalor penguapan semakin besar</td></tr>
+  </table></div>
+  <p><strong>Contoh aplikasi</strong>:</p>
+  <ul>
+    <li>Air (H₂O) memiliki titik didih 100°C, jauh lebih tinggi daripada H₂S (-60°C) meskipun Mr H₂S lebih besar. Ini karena H₂O membentuk ikatan hidrogen, sedangkan H₂S tidak.</li>
+    <li>Etanol (C₂H₅OH) memiliki titik didih 78°C, lebih tinggi daripada dietil eter (C₂H₅OC₂H₅) yang titik didihnya 35°C, meskipun Mr eter lebih besar. Etanol dapat membentuk ikatan hidrogen (O–H), sedangkan eter tidak memiliki H yang terikat pada O.</li>
+  </ul>
+</section>
+
+<!-- ================= BAB 3 ================= -->
+<section class="card" id="bab3">
+  <h2><span class="num">3</span> Hidrokarbon dan Tata Nama IUPAC</h2>
+
+  <h3>3.1 Kekhasan Atom Karbon</h3>
+  <h4>3.1.1 Konfigurasi Elektron Karbon</h4>
+  <p>Atom karbon (₆C) memiliki konfigurasi elektron <strong>2, 4</strong>. Dengan 4 elektron valensi, karbon dapat membentuk <strong>4 ikatan kovalen</strong> dengan atom lain. Kemampuan karbon membentuk 4 ikatan inilah yang menjadi dasar kekhasan senyawa karbon.</p>
+
+  <h4>3.1.2 Katenasi</h4>
+  <p><strong>Katenasi</strong> adalah kemampuan atom karbon untuk <strong>berikatan dengan atom karbon lain</strong> membentuk rantai yang panjang, baik rantai lurus, bercabang, maupun siklik (melingkar). Kemampuan ini menyebabkan jumlah senyawa karbon sangat banyak (lebih dari 10 juta senyawa yang dikenal).</p>
+
+  <h4>3.1.3 Jenis Atom Karbon Berdasarkan Jumlah Ikatan C–C</h4>
+  <p>Berdasarkan jumlah atom karbon lain yang terikat padanya, atom karbon dibedakan menjadi:</p>
+  <p><strong>a. Atom Karbon Primer (1°)</strong></p>
+  <p>Atom C yang <strong>terikat pada 1 atom C lain</strong>. Atom C primer selalu berada di <strong>ujung rantai</strong> dan mengikat 3 atom H (gugus –CH₃).</p>
+  <p><strong>b. Atom Karbon Sekunder (2°)</strong></p>
+  <p>Atom C yang <strong>terikat pada 2 atom C lain</strong>. Atom C sekunder mengikat 2 atom H (gugus –CH₂–).</p>
+  <p><strong>c. Atom Karbon Tersier (3°)</strong></p>
+  <p>Atom C yang <strong>terikat pada 3 atom C lain</strong>. Atom C tersier mengikat 1 atom H (gugus –CH–).</p>
+  <p><strong>d. Atom Karbon Kuarterner (4°)</strong></p>
+  <p>Atom C yang <strong>terikat pada 4 atom C lain</strong>. Atom C kuarterner tidak mengikat atom H (gugus –C–).</p>
+
+  <h4>3.1.4 Contoh Menghitung Atom Karbon</h4>
+  <p><strong>Contoh 1</strong>: 2-metilbutana</p>
+  <pre style="background:#0f172a;color:#5eead4;padding:14px;border-radius:10px;overflow-x:auto;font-size:.85rem">
+      CH₃
+      |
+CH₃–CH–CH₂–CH₃</pre>
+  <ul>
+    <li>C-1 (CH₃ ujung kiri): terikat pada 1 C (C-2) → <strong>primer</strong></li>
+    <li>C-2 (CH): terikat pada 3 C (C-1, C-3, dan cabang CH₃) → <strong>tersier</strong></li>
+    <li>C-3 (CH₂): terikat pada 2 C (C-2, C-4) → <strong>sekunder</strong></li>
+    <li>C-4 (CH₃ ujung kanan): terikat pada 1 C (C-3) → <strong>primer</strong></li>
+    <li>Cabang CH₃: terikat pada 1 C (C-2) → <strong>primer</strong></li>
+  </ul>
+  <p>Jumlah: 3 primer, 1 sekunder, 1 tersier, 0 kuarterner.</p>
+
+  <p><strong>Contoh 2</strong>: 2,2-dimetilpropana (neopentana)</p>
+  <pre style="background:#0f172a;color:#5eead4;padding:14px;border-radius:10px;overflow-x:auto;font-size:.85rem">
+      CH₃
+      |
+CH₃–C–CH₃
+      |
+      CH₃</pre>
+  <ul>
+    <li>C pusat: terikat pada 4 C → <strong>kuarterner</strong></li>
+    <li>Keempat CH₃: masing-masing terikat pada 1 C → <strong>primer</strong></li>
+  </ul>
+  <p>Jumlah: 4 primer, 0 sekunder, 0 tersier, 1 kuarterner.</p>
+
+  <p><strong>Contoh 3</strong>: 3-etil-2-metilpentana</p>
+  <pre style="background:#0f172a;color:#5eead4;padding:14px;border-radius:10px;overflow-x:auto;font-size:.85rem">
+      CH₂–CH₃
+      |
+CH₃–CH–CH–CH₂–CH₃
+   |
+   CH₃</pre>
+  <ul>
+    <li>C-1 (CH₃): primer</li>
+    <li>C-2 (CH): terikat pada C-1, C-3, dan cabang CH₃ → tersier</li>
+    <li>C-3 (CH): terikat pada C-2, C-4, dan cabang etil → tersier</li>
+    <li>C-4 (CH₂): sekunder</li>
+    <li>C-5 (CH₃): primer</li>
+    <li>Cabang CH₃ pada C-2: primer</li>
+    <li>Cabang CH₂ pada etil: sekunder (terikat pada C-3 dan CH₃)</li>
+    <li>Cabang CH₃ pada etil: primer</li>
+  </ul>
+  <p>Jumlah: 4 primer, 2 sekunder, 2 tersier, 0 kuarterner.</p>
+
+  <h3>3.2 Tata Nama Alkana</h3>
+  <h4>3.2.1 Rumus Umum dan Deret Homolog</h4>
+  <p><strong>Alkana</strong> adalah hidrokarbon jenuh dengan ikatan tunggal. Rumus umum: <strong>CₙH₂ₙ₊₂</strong>.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Jumlah C</th><th>Nama</th><th>Rumus Molekul</th><th>Rumus Struktur</th></tr>
+    <tr><td>1</td><td>Metana</td><td>CH₄</td><td>CH₄</td></tr>
+    <tr><td>2</td><td>Etana</td><td>C₂H₆</td><td>CH₃–CH₃</td></tr>
+    <tr><td>3</td><td>Propana</td><td>C₃H₈</td><td>CH₃–CH₂–CH₃</td></tr>
+    <tr><td>4</td><td>Butana</td><td>C₄H₁₀</td><td>CH₃–CH₂–CH₂–CH₃</td></tr>
+    <tr><td>5</td><td>Pentana</td><td>C₅H₁₂</td><td>CH₃–(CH₂)₃–CH₃</td></tr>
+    <tr><td>6</td><td>Heksana</td><td>C₆H₁₄</td><td>CH₃–(CH₂)₄–CH₃</td></tr>
+    <tr><td>7</td><td>Heptana</td><td>C₇H₁₆</td><td>CH₃–(CH₂)₅–CH₃</td></tr>
+    <tr><td>8</td><td>Oktana</td><td>C₈H₁₈</td><td>CH₃–(CH₂)₆–CH₃</td></tr>
+    <tr><td>9</td><td>Nonana</td><td>C₉H₂₀</td><td>CH₃–(CH₂)₇–CH₃</td></tr>
+    <tr><td>10</td><td>Dekana</td><td>C₁₀H₂₂</td><td>CH₃–(CH₂)₈–CH₃</td></tr>
+  </table></div>
+
+  <h4>3.2.2 Gugus Alkil</h4>
+  <p><strong>Gugus alkil</strong> adalah gugus yang terbentuk dari alkana yang kehilangan satu atom H. Rumus umum: <strong>CₙH₂ₙ₊₁–</strong>.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Alkana</th><th>Gugus Alkil</th><th>Rumus</th></tr>
+    <tr><td>Metana</td><td>Metil</td><td>–CH₃</td></tr>
+    <tr><td>Etana</td><td>Etil</td><td>–C₂H₅</td></tr>
+    <tr><td>Propana</td><td>Propil</td><td>–C₃H₇</td></tr>
+    <tr><td>Butana</td><td>Butil</td><td>–C₄H₉</td></tr>
+    <tr><td>Pentana</td><td>Pentil</td><td>–C₅H₁₁</td></tr>
+  </table></div>
+  <p><strong>Isomer gugus propil dan butil</strong>:</p>
+  <ul>
+    <li>Propil: n-propil (–CH₂–CH₂–CH₃) dan isopropil (–CH(CH₃)₂)</li>
+    <li>Butil: n-butil, sek-butil, isobutil, ters-butil</li>
+  </ul>
+
+  <h4>3.2.3 Aturan Penamaan IUPAC Alkana</h4>
+  <p><strong>Langkah-langkah</strong>:</p>
+  <ol>
+    <li><strong>Tentukan rantai utama</strong>: rantai karbon <strong>terpanjang</strong> yang kontinu. Jika ada dua rantai sama panjang, pilih yang memiliki <strong>cabang lebih banyak</strong>.</li>
+    <li><strong>Nomori rantai utama</strong>: mulai dari ujung yang memberikan <strong>nomor cabang terkecil</strong>. Jika ada beberapa cabang, bandingkan nomor cabang secara keseluruhan (nomor pertama yang berbeda menentukan).</li>
+    <li><strong>Identifikasi dan nama cabang</strong>: tentukan gugus alkil yang terikat pada rantai utama.</li>
+    <li><strong>Susun nama</strong>: Tulis nomor posisi cabang, tanda hubung, nama cabang, lalu nama rantai utama. Jika ada cabang sejenis lebih dari satu, gunakan awalan <strong>di- (2), tri- (3), tetra- (4), penta- (5)</strong>. Jika ada cabang berbeda, urutkan <strong>secara alfabetis</strong> (etil sebelum metil, propil sebelum metil, dll.). Awalan di-, tri-, tetra- <strong>tidak</strong> dihitung dalam pengurutan alfabetis. Pisahkan angka dengan koma (,), dan pisahkan angka dengan huruf dengan tanda hubung (-).</li>
+    <li><strong>Rantai utama diberi nama sesuai jumlah atom C</strong>: metana (1), etana (2), propana (3), butana (4), pentana (5), heksana (6), heptana (7), oktana (8), nonana (9), dekana (10).</li>
+  </ol>
+
+  <h4>3.2.4 Contoh Penamaan Alkana</h4>
+  <p><strong>Contoh 1</strong>:</p>
+  <pre style="background:#0f172a;color:#5eead4;padding:14px;border-radius:10px;overflow-x:auto;font-size:.85rem">
+CH₃–CH₂–CH–CH₃
+         |
+         CH₃</pre>
+  <ul>
+    <li>Rantai terpanjang: 4 atom C (butana).</li>
+    <li>Penomoran dari kiri: cabang metil di C-3. Dari kanan: cabang metil di C-2.</li>
+    <li>Pilih nomor terkecil: dari kanan → cabang di C-2.</li>
+    <li>Nama: <strong>2-metilbutana</strong>.</li>
+  </ul>
+  <p><strong>Contoh 2</strong>:</p>
+  <pre style="background:#0f172a;color:#5eead4;padding:14px;border-radius:10px;overflow-x:auto;font-size:.85rem">
+CH₃–CH–CH–CH₂–CH₃
+   |  |
+  CH₃ CH₃</pre>
+  <ul>
+    <li>Rantai terpanjang: 5 atom C (pentana).</li>
+    <li>Penomoran dari kiri: cabang di C-2 dan C-3. Dari kanan: cabang di C-3 dan C-4.</li>
+    <li>Pilih dari kiri (2,3) karena lebih kecil dari (3,4).</li>
+    <li>Dua cabang metil → <strong>dimetil</strong>.</li>
+    <li>Nama: <strong>2,3-dimetilpentana</strong>.</li>
+  </ul>
+  <p><strong>Contoh 3</strong>:</p>
+  <pre style="background:#0f172a;color:#5eead4;padding:14px;border-radius:10px;overflow-x:auto;font-size:.85rem">
+      CH₂–CH₃
+      |
+CH₃–CH–CH₂–CH₃</pre>
+  <ul>
+    <li>Rantai terpanjang: 5 atom C (pentana) — rantai yang melalui cabang etil.</li>
+    <li>Penomoran dari kanan: cabang etil di C-3.</li>
+    <li>Nama: <strong>3-etilpentana</strong>.</li>
+  </ul>
+  <p><strong>Contoh 4</strong>:</p>
+  <pre style="background:#0f172a;color:#5eead4;padding:14px;border-radius:10px;overflow-x:auto;font-size:.85rem">
+CH₃–CH–CH₂–CH–CH₃
+   |        |
+  CH₃      C₂H₅</pre>
+  <ul>
+    <li>Rantai terpanjang: 5 atom C (pentana).</li>
+    <li>Penomoran dari kiri: cabang metil di C-2, etil di C-4. Dari kanan: etil di C-2, metil di C-4.</li>
+    <li>Pilih dari kanan (2,4) karena etil lebih rendah prioritasnya? <strong>Tidak</strong>, bandingkan nomor secara keseluruhan: dari kiri (2,4), dari kanan (2,4) — sama. Maka pilih yang memberi nomor lebih rendah pada cabang yang <strong>diurutkan alfabetis</strong> (etil sebelum metil): dari kanan, etil di C-2, metil di C-4 → <strong>(2-etil-4-metilpentana)</strong>.</li>
+    <li>Nama: <strong>2-etil-4-metilpentana</strong>.</li>
+  </ul>
+
+  <h4>3.2.5 Kesalahan Umum dalam Penamaan</h4>
+  <ol>
+    <li><strong>Salah menentukan rantai utama</strong>: harus rantai terpanjang, bukan selalu rantai horizontal.</li>
+    <li><strong>Salah penomoran</strong>: harus dari ujung yang memberi nomor cabang terkecil.</li>
+    <li><strong>Lupa mengurutkan alfabetis</strong>: etil ditulis sebelum metil.</li>
+    <li><strong>Salah menggunakan awalan</strong>: di- untuk 2 cabang sejenis, bukan untuk cabang berbeda.</li>
+  </ol>
+
+  <h3>3.3 Tata Nama Alkuna</h3>
+  <h4>3.3.1 Rumus Umum dan Deret Homolog</h4>
+  <p><strong>Alkuna</strong> adalah hidrokarbon tak jenuh yang memiliki <strong>ikatan rangkap tiga</strong> (C≡C). Rumus umum: <strong>CₙH₂ₙ₋₂</strong>.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Jumlah C</th><th>Nama</th><th>Rumus Molekul</th><th>Rumus Struktur</th></tr>
+    <tr><td>2</td><td>Etuna (asetilena)</td><td>C₂H₂</td><td>H–C≡C–H</td></tr>
+    <tr><td>3</td><td>Propuna</td><td>C₃H₄</td><td>CH₃–C≡CH</td></tr>
+    <tr><td>4</td><td>Butuna</td><td>C₄H₆</td><td>CH₃–C≡C–CH₃</td></tr>
+    <tr><td>5</td><td>Pentuna</td><td>C₅H₈</td><td>CH₃–CH₂–C≡C–CH₃</td></tr>
+  </table></div>
+
+  <h4>3.3.2 Aturan Penamaan IUPAC Alkuna</h4>
+  <p><strong>Langkah-langkah</strong>:</p>
+  <ol>
+    <li><strong>Tentukan rantai utama</strong>: rantai terpanjang yang <strong>mengandung ikatan rangkap tiga</strong>.</li>
+    <li><strong>Nomori rantai</strong> dari ujung yang <strong>paling dekat dengan ikatan rangkap tiga</strong> sehingga ikatan rangkap tiga mendapat nomor terkecil.</li>
+    <li><strong>Identifikasi cabang</strong> dan posisinya.</li>
+    <li><strong>Susun nama</strong>: nomor cabang – nama cabang – nomor ikatan rangkap tiga – nama rantai utama dengan akhiran <strong>-una</strong>.</li>
+  </ol>
+  <p><strong>Catatan</strong>: Prioritas penomoran adalah <strong>ikatan rangkap tiga</strong> terlebih dahulu, baru kemudian cabang. Jika ikatan rangkap tiga berada di tengah rantai (nomor sama dari kedua ujung), maka penomoran dipilih berdasarkan cabang terkecil.</p>
+
+  <h4>3.3.3 Contoh Penamaan Alkuna</h4>
+  <p><strong>Contoh 1</strong>: <code>CH₃–C≡C–CH₃</code></p>
+  <ul>
+    <li>Rantai 4 C dengan ikatan rangkap tiga di C-2.</li>
+    <li>Nama: <strong>2-butuna</strong> (atau but-2-una).</li>
+  </ul>
+  <p><strong>Contoh 2</strong>: <code>CH≡C–CH₂–CH₃</code></p>
+  <ul>
+    <li>Rantai 4 C dengan ikatan rangkap tiga di C-1.</li>
+    <li>Nama: <strong>1-butuna</strong> (atau but-1-una).</li>
+  </ul>
+  <p><strong>Contoh 3</strong>:</p>
+  <pre style="background:#0f172a;color:#5eead4;padding:14px;border-radius:10px;overflow-x:auto;font-size:.85rem">
+CH₃–CH–C≡CH
+   |
+   CH₃</pre>
+  <ul>
+    <li>Rantai terpanjang yang mengandung ikatan rangkap tiga: 4 C (butuna).</li>
+    <li>Penomoran dari kanan (dekat ikatan rangkap tiga): ikatan rangkap di C-1, cabang metil di C-3.</li>
+    <li>Nama: <strong>3-metil-1-butuna</strong>.</li>
+  </ul>
+  <p><strong>Contoh 4</strong>:</p>
+  <pre style="background:#0f172a;color:#5eead4;padding:14px;border-radius:10px;overflow-x:auto;font-size:.85rem">
+CH₃–C≡C–CH–CH₃
+         |
+         CH₃</pre>
+  <ul>
+    <li>Rantai terpanjang yang mengandung ikatan rangkap tiga: 5 C (pentuna).</li>
+    <li>Penomoran dari kiri (dekat ikatan rangkap tiga): ikatan rangkap di C-2, cabang metil di C-4.</li>
+    <li>Nama: <strong>4-metil-2-pentuna</strong>.</li>
+  </ul>
+
+  <h3>3.4 Isomer Struktur</h3>
+  <h4>3.4.1 Pengertian Isomer</h4>
+  <p><strong>Isomer</strong> adalah senyawa-senyawa yang memiliki <strong>rumus molekul sama</strong> tetapi <strong>rumus struktur berbeda</strong>. Isomer memiliki sifat fisika dan kimia yang berbeda.</p>
+
+  <h4>3.4.2 Jenis-jenis Isomer Struktur</h4>
+  <p><strong>a. Isomer Rantai (Isomer Kerangka)</strong></p>
+  <p>Perbedaan susunan rantai karbon: lurus vs bercabang.</p>
+  <p>Contoh: C₄H₁₀ memiliki 2 isomer:</p>
+  <ul>
+    <li>n-butana: CH₃–CH₂–CH₂–CH₃ (rantai lurus)</li>
+    <li>2-metilpropana: CH₃–CH(CH₃)–CH₃ (rantai bercabang)</li>
+  </ul>
+  <p>Contoh: C₅H₁₂ memiliki 3 isomer:</p>
+  <ul>
+    <li>n-pentana: CH₃–CH₂–CH₂–CH₂–CH₃</li>
+    <li>2-metilbutana: CH₃–CH(CH₃)–CH₂–CH₃</li>
+    <li>2,2-dimetilpropana: C(CH₃)₄</li>
+  </ul>
+
+  <p><strong>b. Isomer Posisi</strong></p>
+  <p>Perbedaan posisi gugus fungsi atau ikatan rangkap pada rantai karbon.</p>
+  <p>Contoh: C₄H₈ (alkena):</p>
+  <ul>
+    <li>1-butena: CH₂=CH–CH₂–CH₃</li>
+    <li>2-butena: CH₃–CH=CH–CH₃</li>
+  </ul>
+  <p>Contoh: C₃H₈O (alkohol):</p>
+  <ul>
+    <li>1-propanol: CH₃–CH₂–CH₂–OH</li>
+    <li>2-propanol: CH₃–CH(OH)–CH₃</li>
+  </ul>
+
+  <p><strong>c. Isomer Fungsi</strong></p>
+  <p>Perbedaan gugus fungsi.</p>
+  <p>Contoh: C₂H₆O:</p>
+  <ul>
+    <li>Etanol (alkohol): CH₃–CH₂–OH</li>
+    <li>Dimetil eter (eter): CH₃–O–CH₃</li>
+  </ul>
+  <p>Contoh: C₃H₆O:</p>
+  <ul>
+    <li>Propanal (aldehida): CH₃–CH₂–CHO</li>
+    <li>Propanon (keton): CH₃–CO–CH₃</li>
+  </ul>
+
+  <h4>3.4.3 Cara Mengidentifikasi Isomer</h4>
+  <p>Dua senyawa merupakan isomer jika:</p>
+  <ol>
+    <li><strong>Rumus molekulnya sama</strong> (jumlah atom C, H, dan unsur lain sama).</li>
+    <li><strong>Rumus strukturnya berbeda</strong>.</li>
+  </ol>
+  <p>Jika rumus molekul berbeda, maka bukan isomer.</p>
+  <p><strong>Contoh soal</strong>: Manakah yang merupakan isomer dari C₅H₁₂?</p>
+  <ul>
+    <li>(a) CH₃–CH₂–CH₂–CH₂–CH₃ → C₅H₁₂ ✓ isomer</li>
+    <li>(b) CH₃–CH(CH₃)–CH₂–CH₃ → C₅H₁₂ ✓ isomer</li>
+    <li>(c) CH₃–CH₂–CH₂–CH₃ → C₄H₁₀ ✗ bukan isomer (rumus molekul berbeda)</li>
+    <li>(d) C(CH₃)₄ → C₅H₁₂ ✓ isomer</li>
+  </ul>
+  <p><strong>Jawaban</strong>: (a), (b), dan (d) adalah isomer C₅H₁₂; (c) bukan.</p>
+
+  <h3>3.5 Isomer Geometri Alkena</h3>
+  <h4>3.5.1 Pengertian Isomer Geometri</h4>
+  <p><strong>Isomer geometri</strong> (cis-trans) adalah isomer yang terjadi karena <strong>perbedaan posisi gugus</strong> di sekitar <strong>ikatan rangkap dua</strong> (C=C) yang tidak dapat berputar bebas.</p>
+
+  <h4>3.5.2 Syarat Isomer Geometri</h4>
+  <p>Isomer cis-trans terjadi jika:</p>
+  <ol>
+    <li>Terdapat <strong>ikatan rangkap dua</strong> C=C.</li>
+    <li><strong>Masing-masing atom C</strong> pada ikatan rangkap dua terikat pada <strong>dua gugus yang berbeda</strong>.</li>
+  </ol>
+  <p>Jika salah satu atom C pada ikatan rangkap dua terikat pada dua gugus yang sama (misalnya dua atom H), maka tidak ada isomer geometri.</p>
+
+  <h4>3.5.3 Cis dan Trans</h4>
+  <ul>
+    <li><strong>Cis</strong>: gugus-gugus yang sejenis berada pada <strong>sisi yang sama</strong> dari ikatan rangkap dua.</li>
+    <li><strong>Trans</strong>: gugus-gugus yang sejenis berada pada <strong>sisi yang berlawanan</strong>.</li>
+  </ul>
+
+  <h4>3.5.4 Contoh Isomer Geometri</h4>
+  <p><strong>a. 2-butena (C₄H₈)</strong></p>
+  <pre style="background:#0f172a;color:#5eead4;padding:14px;border-radius:10px;overflow-x:auto;font-size:.85rem">
+Cis-2-butena:
+    CH₃       CH₃
+      \       /
+       C = C
+      /       \
+     H         H
+
+Trans-2-butena:
+    CH₃       H
+      \       /
+       C = C
+      /       \
+     H         CH₃</pre>
+  <p>Kedua atom C pada C=C terikat pada CH₃ dan H (berbeda) → memiliki isomer cis-trans.</p>
+  <p><strong>b. 1-butena (C₄H₈)</strong>: <code>CH₂=CH–CH₂–CH₃</code></p>
+  <p>C-1 terikat pada dua atom H (sama) → <strong>tidak memiliki</strong> isomer geometri.</p>
+  <p><strong>c. 2-pentena (C₅H₁₀)</strong>: <code>CH₃–CH=CH–CH₂–CH₃</code></p>
+  <p>C-2 terikat pada CH₃ dan H; C-3 terikat pada CH₂CH₃ dan H → memiliki isomer cis-trans.</p>
+
+  <h4>3.5.5 Sifat Fisika Isomer Cis-Trans</h4>
+  <p>Isomer cis dan trans memiliki sifat fisika berbeda:</p>
+  <ul>
+    <li><strong>Titik didih</strong>: isomer cis umumnya memiliki titik didih lebih tinggi karena lebih polar (dipol tidak simetris).</li>
+    <li><strong>Titik leleh</strong>: isomer trans umumnya memiliki titik leleh lebih tinggi karena bentuknya lebih simetris dan mudah dikemas dalam kisi kristal.</li>
+    <li><strong>Kelarutan</strong>: isomer cis lebih larut dalam pelarut polar.</li>
+  </ul>
+
+  <h3>3.6 Sifat Fisika Hidrokarbon</h3>
+  <h4>3.6.1 Titik Didih</h4>
+  <p><strong>Faktor yang mempengaruhi titik didih hidrokarbon</strong>:</p>
+  <ol>
+    <li><strong>Massa molekul relatif (Mr)</strong>: Semakin besar Mr, semakin banyak elektron, semakin kuat gaya London, semakin tinggi titik didih. Contoh dalam deret alkana: CH₄ (-161°C) < C₂H₆ (-89°C) < C₃H₈ (-42°C) < C₄H₁₀ (-0,5°C) < C₅H₁₂ (36°C).</li>
+    <li><strong>Bentuk rantai</strong>: Untuk Mr yang sama, <strong>rantai lurus memiliki titik didih lebih tinggi</strong> daripada rantai bercabang karena rantai lurus memiliki permukaan kontak antarmolekul yang lebih luas → gaya London lebih efektif. Rantai bercabang lebih kompak → kontak antarmolekul lebih kecil → gaya London lebih lemah. Contoh (C₅H₁₂): n-pentana 36°C; 2-metilbutana 28°C; 2,2-dimetilpropana 9,5°C.</li>
+    <li><strong>Jenis ikatan</strong>: Alkuna > alkena > alkana (untuk jumlah C sama), karena alkuna dan alkena sedikit lebih polar dan lebih mudah terpolarisasi. Contoh (C₂): Etana (C₂H₆) -89°C; Etena (C₂H₄) -104°C; Etuna (C₂H₂) -84°C (paling tinggi karena bentuk linear memungkinkan packing lebih rapat).</li>
+  </ol>
+
+  <h4>3.6.2 Kelarutan</h4>
+  <p>Hidrokarbon bersifat <strong>nonpolar</strong>, sehingga tidak larut dalam air (pelarut polar), tetapi larut dalam pelarut nonpolar seperti CCl₄, eter, benzene (like dissolves like).</p>
+
+  <h4>3.6.3 Wujud pada Suhu Ruang</h4>
+  <ul>
+    <li>C₁–C₄: gas</li>
+    <li>C₅–C₁₇: cair</li>
+    <li>C₁₈ ke atas: padat</li>
+  </ul>
+
+  <h3>3.7 Reaksi Substitusi Alkana</h3>
+  <h4>3.7.1 Pengertian Reaksi Substitusi</h4>
+  <p><strong>Reaksi substitusi</strong> adalah reaksi penggantian satu atom atau gugus atom dengan atom atau gugus lain. Pada alkana, reaksi substitusi terjadi dengan <strong>halogen</strong> (Cl₂, Br₂) dengan bantuan <strong>cahaya UV</strong> atau <strong>panas</strong>.</p>
+
+  <h4>3.7.2 Reaksi Substitusi dengan Klorin</h4>
+  <p><strong>Reaksi umum</strong>: <code>CₙH₂ₙ₊₂ + Cl₂ → CₙH₂ₙ₊₁Cl + HCl</code></p>
+  <p><strong>Contoh pada metana</strong>:</p>
+  <pre style="background:#0f172a;color:#5eead4;padding:14px;border-radius:10px;overflow-x:auto;font-size:.85rem">
+CH₄ + Cl₂ → CH₃Cl + HCl       (klorometana)
+CH₃Cl + Cl₂ → CH₂Cl₂ + HCl    (diklorometana)
+CH₂Cl₂ + Cl₂ → CHCl₃ + HCl    (triklorometana/kloroform)
+CHCl₃ + Cl₂ → CCl₄ + HCl      (tetraklorometana)</pre>
+  <p>Reaksi berlangsung bertahap dan sulit berhenti pada satu tahap. Produk yang dominan bergantung pada perbandingan reaktan dan kondisi reaksi.</p>
+
+  <h4>3.7.3 Substitusi pada Alkana yang Lebih Kompleks</h4>
+  <p>Pada alkana dengan atom H yang tidak setara (misalnya propana), substitusi lebih mudah terjadi pada atom C yang memiliki <strong>atom H tersier atau sekunder</strong> karena radikal yang terbentuk lebih stabil.</p>
+  <p><strong>Contoh</strong>: Propana + Cl₂</p>
+  <pre style="background:#0f172a;color:#5eead4;padding:14px;border-radius:10px;overflow-x:auto;font-size:.85rem">
+CH₃–CH₂–CH₃ + Cl₂ → CH₃–CHCl–CH₃ (2-kloropropana, produk dominan)
+                  + CH₃–CH₂–CH₂Cl (1-kloropropana, produk minor)</pre>
+  <p><strong>Alasan</strong>: Radikal sekunder (pada C-2) lebih stabil daripada radikal primer (pada C-1). Semakin stabil radikal, semakin mudah terbentuk, sehingga produk dominan adalah 2-kloropropana.</p>
+
+  <h4>3.7.4 Mekanisme Reaksi Substitusi (Radikal Bebas)</h4>
+  <ol>
+    <li><strong>Inisiasi</strong>: Cl₂ → 2Cl• (dengan bantuan UV)</li>
+    <li><strong>Propagasi</strong>: Cl• + CH₄ → CH₃• + HCl; CH₃• + Cl₂ → CH₃Cl + Cl•</li>
+    <li><strong>Terminasi</strong>: Cl• + Cl• → Cl₂; CH₃• + CH₃• → C₂H₆; CH₃• + Cl• → CH₃Cl</li>
+  </ol>
+
+  <h3>3.8 Reaksi Adisi Alkena (Aturan Markovnikov)</h3>
+  <h4>3.8.1 Pengertian Reaksi Adisi</h4>
+  <p><strong>Reaksi adisi</strong> adalah reaksi penambahan atom atau gugus atom pada ikatan rangkap dua atau rangkap tiga, sehingga ikatan rangkap berubah menjadi ikatan tunggal.</p>
+
+  <h4>3.8.2 Adisi HBr pada Alkena</h4>
+  <p><strong>Reaksi umum</strong>: <code>CₙH₂ₙ + HBr → CₙH₂ₙ₊₁Br</code></p>
+  <p><strong>Aturan Markovnikov</strong>: Pada adisi HX (HBr, HCl, HI) ke alkena tak simetris, atom <strong>H</strong> akan terikat pada atom C yang <strong>memiliki lebih banyak atom H</strong>, sedangkan <strong>X</strong> terikat pada atom C yang <strong>memiliki lebih sedikit atom H</strong>.</p>
+  <p><strong>Contoh</strong>: Adisi HBr pada propena</p>
+  <pre style="background:#0f172a;color:#5eead4;padding:14px;border-radius:10px;overflow-x:auto;font-size:.85rem">
+CH₃–CH=CH₂ + HBr → CH₃–CHBr–CH₃ (2-bromopropana, produk utama)
+                  + CH₃–CH₂–CH₂Br (1-bromopropana, produk minor)</pre>
+  <p><strong>Penjelasan</strong>: Ikatan rangkap C=C putus, H dari HBr masuk ke C-1 (yang memiliki lebih banyak H), Br masuk ke C-2 (yang memiliki lebih sedikit H). Produk utama adalah 2-bromopropana.</p>
+
+  <h4>3.8.3 Dasar Teori Markovnikov</h4>
+  <p>Aturan Markovnikov didasarkan pada <strong>stabilitas karbokation</strong> (ion karbon positif) yang terbentuk sebagai intermediet:</p>
+  <ol>
+    <li>H⁺ dari HBr menyerang C=C. Jika H⁺ masuk ke C-1, karbokation terbentuk di C-2 (sekunder). Jika H⁺ masuk ke C-2, karbokation terbentuk di C-1 (primer).</li>
+    <li>Karbokation <strong>sekunder lebih stabil</strong> daripada primer karena efek induksi dan hiperkonjugasi dari gugus alkil.</li>
+    <li>Oleh karena itu, jalur yang melalui karbokation sekunder lebih disukai → produk utama adalah 2-bromopropana.</li>
+  </ol>
+  <p><strong>Urutan stabilitas karbokation</strong>: tersier (3°) > sekunder (2°) > primer (1°) > metil.</p>
+
+  <h4>3.8.4 Adisi pada Alkena Simetris</h4>
+  <p>Jika alkena simetris (misalnya etena, CH₂=CH₂), adisi HBr hanya menghasilkan satu produk:</p>
+  <pre style="background:#0f172a;color:#5eead4;padding:14px;border-radius:10px;overflow-x:auto;font-size:.85rem">
+CH₂=CH₂ + HBr → CH₃–CH₂Br (bromoetana)</pre>
+
+  <h4>3.8.5 Adisi Lain pada Alkena</h4>
+  <ul>
+    <li><strong>Hidrogenasi</strong>: CₙH₂ₙ + H₂ → CₙH₂ₙ₊₂ (dengan katalis Ni/Pt/Pd)</li>
+    <li><strong>Hidrasi</strong>: CₙH₂ₙ + H₂O → CₙH₂ₙ₊₁OH (dengan katalis asam)</li>
+    <li><strong>Adisi Br₂</strong>: CₙH₂ₙ + Br₂ → CₙH₂ₙBr₂ (air bromin memudar → uji ikatan rangkap)</li>
+  </ul>
+
+  <h3>3.9 Isomer dan Sifat Fisika Alkuna</h3>
+  <h4>3.9.1 Isomer Alkuna</h4>
+  <p>Alkuna memiliki isomer posisi dan isomer rantai. Contoh untuk C₄H₆:</p>
+  <ul>
+    <li>1-butuna: CH≡C–CH₂–CH₃</li>
+    <li>2-butuna: CH₃–C≡C–CH₃</li>
+  </ul>
+  <p>Keduanya adalah isomer posisi.</p>
+
+  <h4>3.9.2 Sifat Fisika Alkuna</h4>
+  <p><strong>Titik didih alkuna</strong>:</p>
+  <ul>
+    <li>Meningkat seiring bertambahnya Mr.</li>
+    <li><strong>Ikatan rangkap tiga internal</strong> (seperti 2-butuna) memiliki titik didih <strong>lebih tinggi</strong> daripada ikatan rangkap tiga terminal (1-butuna) dengan Mr sama, karena bentuk rantai yang lebih lurus memungkinkan kontak antarmolekul lebih efektif.</li>
+  </ul>
+  <p>Contoh: 1-butuna 8°C; 2-butuna 27°C.</p>
+  <p><strong>Kelarutan</strong>: Alkuna tidak larut dalam air, larut dalam pelarut nonpolar.</p>
+</section>
+
+<!-- ================= BAB 4 ================= -->
+<section class="card" id="bab4">
+  <h2><span class="num">4</span> Stoikiometri</h2>
+
+  <h3>4.1 Konsep Mol</h3>
+  <h4>4.1.1 Pengertian Mol</h4>
+  <p><strong>Mol</strong> adalah satuan jumlah zat dalam Sistem Internasional (SI). Satu mol didefinisikan sebagai jumlah zat yang mengandung <strong>6,022 × 10²³ partikel</strong> (atom, molekul, ion, atau elektron). Bilangan ini disebut <strong>Bilangan Avogadro (L)</strong>.</p>
+  <p><strong>Mengapa 6,022 × 10²³?</strong> Karena bilangan ini dipilih sehingga massa 1 mol suatu zat (dalam gram) sama dengan massa atom relatif (Ar) atau massa molekul relatif (Mr) zat tersebut.</p>
+
+  <h4>4.1.2 Hubungan Mol dengan Massa</h4>
+  <div class="formula-box"><span>n = m / Mr &nbsp;&nbsp;atau&nbsp;&nbsp; m = n × Mr</span></div>
+  <p>Keterangan: n = jumlah mol (mol); m = massa zat (gram); Mr = massa molekul relatif (g/mol) atau Ar untuk atom.</p>
+  <ul>
+    <li>Massa 1 mol H₂O = 18 gram (Mr H₂O = 2(1) + 16 = 18)</li>
+    <li>Massa 0,5 mol NaCl = 0,5 × 58,5 = 29,25 gram (Mr NaCl = 23 + 35,5 = 58,5)</li>
+    <li>Mol dari 9 gram H₂O = 9/18 = 0,5 mol</li>
+  </ul>
+
+  <h4>4.1.3 Hubungan Mol dengan Jumlah Partikel</h4>
+  <div class="formula-box"><span>N = n × L &nbsp;&nbsp;atau&nbsp;&nbsp; n = N / L</span></div>
+  <p>Keterangan: N = jumlah partikel; L = 6,022 × 10²³ partikel/mol.</p>
+  <ul>
+    <li>Jumlah molekul dalam 2 mol CO₂ = 2 × 6,022 × 10²³ = 1,2044 × 10²⁴ molekul</li>
+    <li>Mol dari 3,01 × 10²³ atom Fe = (3,01 × 10²³) / (6,022 × 10²³) = 0,5 mol</li>
+  </ul>
+
+  <h4>4.1.4 Hubungan Mol dengan Volume Gas</h4>
+  <p><strong>Pada STP (Standard Temperature and Pressure)</strong>: 0°C, 1 atm → <code>V = n × 22,4 L/mol</code></p>
+  <p><strong>Pada RTP (Room Temperature and Pressure)</strong>: 25°C, 1 atm → <code>V = n × 24 L/mol</code></p>
+  <ul>
+    <li>Volume 2 mol gas O₂ pada STP = 2 × 22,4 = 44,8 L</li>
+    <li>Mol dari 11,2 L gas N₂ pada STP = 11,2/22,4 = 0,5 mol</li>
+  </ul>
+
+  <h4>4.1.5 Hubungan Mol dengan Molaritas</h4>
+  <p><strong>Molaritas (M)</strong> menyatakan jumlah mol zat terlarut per liter larutan.</p>
+  <div class="formula-box"><span>M = n / V(L) &nbsp;&nbsp;atau&nbsp;&nbsp; n = M × V(L)</span></div>
+  <p>Keterangan: M = molaritas (mol/L atau M); V = volume larutan (liter).</p>
+  <ul>
+    <li>Mol NaOH dalam 500 mL larutan 0,2 M = 0,2 × 0,5 = 0,1 mol</li>
+    <li>Molaritas larutan yang dibuat dari 4 gram NaOH (Mr = 40) dalam 250 mL air: n = 4/40 = 0,1 mol; M = 0,1 / 0,25 = 0,4 M</li>
+  </ul>
+
+  <h4>4.1.6 Ringkasan Hubungan Mol</h4>
+  <div class="molecule-stage" style="background:linear-gradient(135deg,#f0fdfa,#ecfeff)">
+    <div style="text-align:center">
+      <div class="atom o" style="margin:0 auto 8px;width:70px;height:70px;font-size:1.1rem">n</div>
+      <b style="color:var(--primary)">MOL</b>
+      <div style="font-size:.75rem;color:var(--muted);margin-top:4px">pusat segala perhitungan</div>
     </div>
-
-    <div id="kuis-body">
-      <p class="soal-text" id="soal-text">Memuat soal…</p>
-      <div class="opsi-list" id="opsi-list"></div>
-      <div class="pembahasan" id="pembahasan"></div>
-
-      <div class="kuis-nav">
-        <button class="btn-kuis secondary" id="btn-prev" onclick="prevSoal()" disabled>← Sebelumnya</button>
-        <button class="btn-kuis" id="btn-next" onclick="nextSoal()" disabled>Selanjutnya →</button>
-      </div>
-    </div>
-
-    <div class="kuis-result" id="kuis-result">
-      <h3>🎉 Kuis Selesai!</h3>
-      <div class="big-score" id="final-score">0/20</div>
-      <p id="final-msg">Terus belajar ya!</p>
-      <button class="btn-kuis" onclick="restartKuis()" style="margin-top:16px;">🔄 Ulangi Kuis</button>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:.8rem">
+      <div style="background:#fff;padding:10px 14px;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,.06)">m = n × Mr</div>
+      <div style="background:#fff;padding:10px 14px;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,.06)">N = n × L</div>
+      <div style="background:#fff;padding:10px 14px;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,.06)">V = n × 22,4</div>
+      <div style="background:#fff;padding:10px 14px;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,.06)">M = n / V</div>
     </div>
   </div>
 
-  <footer>
-    <p>⚗️ Kimia Kelas XI · Kisi-Kisi SAS Ganjil · TP 2026/2027</p>
-    <p>Dibuat dengan ❤️ untuk pembelajaran interaktif</p>
-  </footer>
+  <h3>4.2 Penyetaraan Persamaan Reaksi</h3>
+  <h4>4.2.1 Hukum Kekekalan Massa</h4>
+  <p><strong>Hukum Lavoisier</strong>: Dalam reaksi kimia, <strong>massa zat sebelum dan sesudah reaksi adalah sama</strong>. Artinya, jumlah atom setiap unsur di ruas kiri (reaktan) harus sama dengan jumlah atom setiap unsur di ruas kanan (produk).</p>
 
-</div>
+  <h4>4.2.2 Langkah-langkah Penyetaraan</h4>
+  <ol>
+    <li>Tulis <strong>persamaan kerangka</strong> (rumus kimia reaktan dan produk).</li>
+    <li>Hitung jumlah atom setiap unsur di kedua ruas.</li>
+    <li>Setarakan atom <strong>logam</strong> terlebih dahulu (jika ada).</li>
+    <li>Setarakan atom <strong>nonlogam</strong> (C, N, S, dll.).</li>
+    <li>Setarakan atom <strong>H</strong>.</li>
+    <li>Setarakan atom <strong>O</strong>.</li>
+    <li>Periksa kembali jumlah semua atom.</li>
+    <li>Gunakan koefisien <strong>bilangan bulat terkecil</strong>.</li>
+  </ol>
 
-<!-- ============================================================ -->
-<!-- SCRIPT: ANIMASI GSAP + KUIS INTERAKTIF                       -->
-<!-- ============================================================ -->
+  <h4>4.2.3 Contoh Penyetaraan</h4>
+  <p><strong>Contoh 1</strong>: Pembakaran metana</p>
+  <pre style="background:#0f172a;color:#5eead4;padding:14px;border-radius:10px;overflow-x:auto;font-size:.85rem">
+CH₄ + O₂ → CO₂ + H₂O  (belum setara)
+C: 1 = 1 ✓
+H: 4 = 2 ✗ → koefisien H₂O menjadi 2
+O: 2 = 2 + 1 = 3 ✗ → koefisien O₂ menjadi 2
+
+CH₄ + 2O₂ → CO₂ + 2H₂O  (setara)
+Periksa: C: 1=1; H: 4=4; O: 4=2+2=4 ✓</pre>
+
+  <p><strong>Contoh 2</strong>: Pembakaran propana</p>
+  <pre style="background:#0f172a;color:#5eead4;padding:14px;border-radius:10px;overflow-x:auto;font-size:.85rem">
+C₃H₈ + O₂ → CO₂ + H₂O  (belum setara)
+C: 3 → CO₂ koefisien 3
+H: 8 → H₂O koefisien 4
+O: kanan = 3(2) + 4(1) = 10 → O₂ koefisien 5
+
+C₃H₈ + 5O₂ → 3CO₂ + 4H₂O  (setara)
+Periksa: C: 3=3; H: 8=8; O: 10=6+4=10 ✓</pre>
+
+  <p><strong>Contoh 3</strong>: Pembakaran oktana</p>
+  <pre style="background:#0f172a;color:#5eead4;padding:14px;border-radius:10px;overflow-x:auto;font-size:.85rem">
+C₈H₁₈ + O₂ → CO₂ + H₂O
+C: 8 → 8CO₂
+H: 18 → 9H₂O
+O: 8(2) + 9(1) = 25 → O₂ koefisien 25/2
+
+Kalikan 2 untuk bilangan bulat:
+2C₈H₁₈ + 25O₂ → 16CO₂ + 18H₂O
+Periksa: C: 16=16; H: 36=36; O: 50=32+18=50 ✓</pre>
+
+  <h4>4.2.4 Persamaan Reaksi Setara vs Tidak Setara</h4>
+  <p><strong>Persamaan setara</strong> jika jumlah atom setiap unsur di ruas kiri = ruas kanan. <strong>Persamaan tidak setara</strong> jika ada unsur yang jumlahnya berbeda.</p>
+  <p><strong>Contoh identifikasi</strong>:</p>
+  <ul>
+    <li>H₂ + O₂ → H₂O (tidak setara, O: 2≠1)</li>
+    <li>2H₂ + O₂ → 2H₂O (setara)</li>
+    <li>N₂ + 3H₂ → 2NH₃ (setara)</li>
+    <li>N₂ + H₂ → NH₃ (tidak setara)</li>
+  </ul>
+
+  <h3>4.3 Stoikiometri Reaksi dan Volume Gas</h3>
+  <h4>4.3.1 Perbandingan Koefisien = Perbandingan Mol</h4>
+  <p>Pada persamaan reaksi setara, <strong>koefisien reaksi</strong> menyatakan <strong>perbandingan mol</strong> zat-zat yang bereaksi dan hasil reaksi.</p>
+  <p><strong>Contoh</strong>: <code>N₂ + 3H₂ → 2NH₃</code></p>
+  <p>Perbandingan mol: N₂ : H₂ : NH₃ = 1 : 3 : 2</p>
+  <p>Jika 2 mol N₂ bereaksi:</p>
+  <ul>
+    <li>H₂ yang dibutuhkan = (3/1) × 2 = 6 mol</li>
+    <li>NH₃ yang dihasilkan = (2/1) × 2 = 4 mol</li>
+  </ul>
+
+  <h4>4.3.2 Hukum Gay-Lussac (Perbandingan Volume)</h4>
+  <p>Pada suhu dan tekanan yang sama, <strong>perbandingan volume gas-gas yang bereaksi dan hasil reaksi</strong> sama dengan <strong>perbandingan koefisien</strong> reaksinya.</p>
+  <p><strong>Contoh</strong>: <code>N₂(g) + 3H₂(g) → 2NH₃(g)</code></p>
+  <p>Jika 10 L N₂ bereaksi:</p>
+  <ul>
+    <li>Volume H₂ = 3 × 10 = 30 L</li>
+    <li>Volume NH₃ = 2 × 10 = 20 L</li>
+  </ul>
+
+  <h4>4.3.3 Hubungan Volume Gas dengan Mol</h4>
+  <p>Pada suhu dan tekanan sama, volume gas sebanding dengan jumlah mol (Hukum Avogadro): <code>V₁/V₂ = n₁/n₂</code></p>
+
+  <h3>4.4 Hubungan Mol dan Massa Zat dalam Reaksi</h3>
+  <h4>4.4.1 Langkah Penyelesaian Soal Stoikiometri</h4>
+  <ol>
+    <li><strong>Tulis persamaan reaksi setara</strong>.</li>
+    <li><strong>Konversi data yang diketahui</strong> (massa, volume, jumlah partikel) menjadi <strong>mol</strong>.</li>
+    <li><strong>Gunakan perbandingan koefisien</strong> untuk mencari mol zat yang ditanyakan.</li>
+    <li><strong>Konversi mol</strong> zat yang ditanyakan menjadi besaran yang diminta (massa, volume, partikel).</li>
+  </ol>
+
+  <h4>4.4.2 Contoh Soal dan Penyelesaian</h4>
+  <p><strong>Soal 1</strong>: Berapa gram CO₂ yang dihasilkan dari pembakaran sempurna 8 gram CH₄? (Ar C=12, H=1, O=16)</p>
+  <p><strong>Penyelesaian</strong>:</p>
+  <ol>
+    <li>Persamaan setara: CH₄ + 2O₂ → CO₂ + 2H₂O</li>
+    <li>Mol CH₄ = massa / Mr = 8/16 = 0,5 mol</li>
+    <li>Perbandingan koefisien CH₄ : CO₂ = 1 : 1 → mol CO₂ = 0,5 mol</li>
+    <li>Massa CO₂ = mol × Mr = 0,5 × 44 = <strong>22 gram</strong></li>
+  </ol>
+
+  <p><strong>Soal 2</strong>: Berapa liter gas O₂ (STP) yang diperlukan untuk membakar 4 gram CH₄?</p>
+  <p><strong>Penyelesaian</strong>:</p>
+  <ol>
+    <li>CH₄ + 2O₂ → CO₂ + 2H₂O</li>
+    <li>Mol CH₄ = 4/16 = 0,25 mol</li>
+    <li>Mol O₂ = (2/1) × 0,25 = 0,5 mol</li>
+    <li>Volume O₂ (STP) = 0,5 × 22,4 = <strong>11,2 liter</strong></li>
+  </ol>
+
+  <p><strong>Soal 3</strong>: Berapa gram H₂O yang terbentuk jika 5,6 L gas C₃H₈ (STP) dibakar sempurna?</p>
+  <p><strong>Penyelesaian</strong>:</p>
+  <ol>
+    <li>C₃H₈ + 5O₂ → 3CO₂ + 4H₂O</li>
+    <li>Mol C₃H₈ = 5,6/22,4 = 0,25 mol</li>
+    <li>Mol H₂O = (4/1) × 0,25 = 1 mol</li>
+    <li>Massa H₂O = 1 × 18 = <strong>18 gram</strong></li>
+  </ol>
+
+  <h3>4.5 Molaritas Larutan</h3>
+  <h4>4.5.1 Pengertian Molaritas</h4>
+  <p><strong>Molaritas (M)</strong> adalah jumlah mol zat terlarut dalam <strong>satu liter larutan</strong>. Satuan: mol/L atau M (molar).</p>
+  <div class="formula-box"><span>M = n / V(L) &nbsp;&nbsp;atau&nbsp;&nbsp; M = (m / Mr) × (1000 / V(mL))</span></div>
+
+  <h4>4.5.2 Contoh Perhitungan Molaritas</h4>
+  <p><strong>Soal 1</strong>: Hitung molaritas larutan yang dibuat dengan melarutkan 4 gram NaOH (Mr=40) dalam air hingga volume 500 mL.</p>
+  <ul>
+    <li>n = 4/40 = 0,1 mol</li>
+    <li>V = 500 mL = 0,5 L</li>
+    <li>M = 0,1/0,5 = <strong>0,2 M</strong></li>
+  </ul>
+  <p><strong>Soal 2</strong>: Hitung massa NaCl (Mr=58,5) yang diperlukan untuk membuat 250 mL larutan NaCl 0,4 M.</p>
+  <ul>
+    <li>n = M × V = 0,4 × 0,25 = 0,1 mol</li>
+    <li>massa = n × Mr = 0,1 × 58,5 = <strong>5,85 gram</strong></li>
+  </ul>
+  <p><strong>Soal 3</strong>: Hitung volume larutan HCl 2 M yang mengandung 0,5 mol HCl.</p>
+  <ul>
+    <li>V = n/M = 0,5/2 = <strong>0,25 L = 250 mL</strong></li>
+  </ul>
+
+  <h4>4.5.3 Pengenceran Larutan</h4>
+  <p>Saat larutan diencerkan (ditambah pelarut), <strong>jumlah mol zat terlarut tetap</strong>, tetapi volume bertambah sehingga molaritas berkurang.</p>
+  <div class="formula-box"><span>M₁ × V₁ = M₂ × V₂</span></div>
+  <p><strong>Contoh</strong>: 100 mL larutan HCl 2 M diencerkan dengan air hingga volume 500 mL. Hitung molaritas akhir.</p>
+  <ul>
+    <li>M₁V₁ = M₂V₂</li>
+    <li>2 × 100 = M₂ × 500</li>
+    <li>M₂ = 200/500 = <strong>0,4 M</strong></li>
+  </ul>
+
+  <h3>4.6 Pereaksi Pembatas</h3>
+  <h4>4.6.1 Pengertian Pereaksi Pembatas</h4>
+  <p><strong>Pereaksi pembatas</strong> adalah pereaksi yang <strong>habis terlebih dahulu</strong> dalam reaksi kimia, sehingga <strong>membatasi jumlah produk</strong> yang terbentuk. Pereaksi lain yang tidak habis disebut <strong>pereaksi berlebih (ekses)</strong>.</p>
+
+  <h4>4.6.2 Langkah Menentukan Pereaksi Pembatas</h4>
+  <ol>
+    <li>Tulis persamaan reaksi setara.</li>
+    <li>Konversi semua pereaksi yang diketahui menjadi <strong>mol</strong>.</li>
+    <li>Bagi mol masing-masing pereaksi dengan <strong>koefisiennya</strong>.</li>
+    <li>Pereaksi dengan <strong>hasil bagi terkecil</strong> adalah <strong>pereaksi pembatas</strong>.</li>
+    <li>Hitung mol produk berdasarkan mol pereaksi pembatas.</li>
+    <li>Hitung sisa pereaksi lain: <code>mol sisa = mol awal − (koefisien pereaksi lain / koefisien pembatas) × mol pembatas</code></li>
+  </ol>
+
+  <h4>4.6.3 Contoh Soal Pereaksi Pembatas</h4>
+  <p><strong>Soal 1</strong>: Reaksi: 2H₂ + O₂ → 2H₂O. Jika 4 mol H₂ bereaksi dengan 3 mol O₂, tentukan: (a) Pereaksi pembatas; (b) Mol H₂O yang terbentuk; (c) Mol pereaksi yang tersisa.</p>
+  <p><strong>Penyelesaian</strong>:</p>
+  <ul>
+    <li>(a) Bagi mol dengan koefisien: H₂: 4/2 = 2; O₂: 3/1 = 3. Pereaksi pembatas: <strong>H₂</strong> (hasil bagi terkecil = 2)</li>
+    <li>(b) Mol H₂O = (2/2) × 4 = <strong>4 mol</strong></li>
+    <li>(c) O₂ yang bereaksi = (1/2) × 4 = 2 mol. Sisa O₂ = 3 − 2 = <strong>1 mol</strong></li>
+  </ul>
+
+  <p><strong>Soal 2</strong>: 10 gram CaCO₃ (Mr=100) direaksikan dengan 100 mL HCl 1 M. Reaksi: CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂. Tentukan: (a) Pereaksi pembatas; (b) Volume CO₂ pada STP; (c) Massa CaCO₃ yang tersisa.</p>
+  <p><strong>Penyelesaian</strong>:</p>
+  <ul>
+    <li>Mol CaCO₃ = 10/100 = 0,1 mol</li>
+    <li>Mol HCl = 1 × 0,1 = 0,1 mol</li>
+    <li>Bagi dengan koefisien: CaCO₃: 0,1/1 = 0,1; HCl: 0,1/2 = 0,05. Pereaksi pembatas: <strong>HCl</strong> (0,05 < 0,1)</li>
+    <li>Mol CO₂ = (1/2) × 0,1 = 0,05 mol</li>
+    <li>Volume CO₂ (STP) = 0,05 × 22,4 = <strong>1,12 liter</strong></li>
+    <li>CaCO₃ yang bereaksi = (1/2) × 0,1 = 0,05 mol</li>
+    <li>Sisa CaCO₃ = 0,1 − 0,05 = 0,05 mol → massa = 0,05 × 100 = <strong>5 gram</strong></li>
+  </ul>
+
+  <h3>4.7 Stoikiometri Reaksi Pembakaran</h3>
+  <h4>4.7.1 Pembakaran Sempurna</h4>
+  <p><strong>Pembakaran sempurna</strong> terjadi jika hidrokarbon bereaksi dengan <strong>O₂ berlebih</strong>, menghasilkan <strong>CO₂ dan H₂O</strong>.</p>
+  <p><strong>Persamaan umum</strong>: <code>CₙH₂ₙ₊₂ + (3n+1)/2 O₂ → n CO₂ + (n+1) H₂O</code></p>
+  <p>Contoh:</p>
+  <ul>
+    <li>CH₄ + 2O₂ → CO₂ + 2H₂O</li>
+    <li>C₃H₈ + 5O₂ → 3CO₂ + 4H₂O</li>
+    <li>C₈H₁₈ + 25/2 O₂ → 8CO₂ + 9H₂O</li>
+  </ul>
+
+  <h4>4.7.2 Pembakaran Tidak Sempurna</h4>
+  <p><strong>Pembakaran tidak sempurna</strong> terjadi jika <strong>O₂ terbatas</strong>, menghasilkan <strong>CO (karbon monoksida), C (jelaga), dan H₂O</strong>.</p>
+  <p>Contoh:</p>
+  <pre style="background:#0f172a;color:#5eead4;padding:14px;border-radius:10px;overflow-x:auto;font-size:.85rem">
+2CH₄ + 3O₂ → 2CO + 4H₂O  (menghasilkan CO)
+CH₄ + O₂ → C + 2H₂O       (menghasilkan jelaga)</pre>
+
+  <h4>4.7.3 Dampak Pembakaran Tidak Sempurna</h4>
+  <p><strong>a. Karbon monoksida (CO)</strong></p>
+  <ul>
+    <li>CO tidak berwarna, tidak berbau, sangat beracun.</li>
+    <li>CO mengikat <strong>hemoglobin</strong> (Hb) dalam darah <strong>lebih kuat</strong> daripada O₂ (sekitar 200–250 kali lebih kuat), membentuk karboksihemoglobin (HbCO).</li>
+    <li>Akibatnya, darah tidak dapat mengangkut O₂ ke jaringan tubuh → keracunan, pusing, sesak napas, hingga kematian.</li>
+  </ul>
+  <p><strong>b. Partikulat karbon (jelaga)</strong></p>
+  <ul>
+    <li>Mencemari udara dan menyebabkan penyakit pernapasan (ISPA, asma, bronkitis).</li>
+    <li>Menyebabkan pemanasan global karena menyerap radiasi matahari.</li>
+  </ul>
+  <p><strong>c. Gas rumah kaca (CO₂)</strong></p>
+  <ul>
+    <li>Pembakaran sempurna menghasilkan CO₂ yang merupakan gas rumah kaca utama penyebab pemanasan global.</li>
+  </ul>
+  <p><strong>d. Oksida nitrogen (NOₓ) dan sulfur (SOₓ)</strong></p>
+  <ul>
+    <li>Jika bahan bakar mengandung N dan S, pembakaran menghasilkan NOₓ dan SOₓ yang menyebabkan <strong>hujan asam</strong>.</li>
+  </ul>
+
+  <h4>4.7.4 Contoh Soal Pembakaran</h4>
+  <p><strong>Soal</strong>: 2 liter gas metana (STP) dibakar tidak sempurna menghasilkan CO dan H₂O. Tentukan volume CO yang dihasilkan dan massa jelaga jika sebagian metana menghasilkan C.</p>
+  <p><strong>Penyelesaian</strong>:</p>
+  <ul>
+    <li>Reaksi: 2CH₄ + 3O₂ → 2CO + 4H₂O</li>
+    <li>Mol CH₄ = 2/22,4 = 0,089 mol</li>
+    <li>Mol CO = (2/2) × 0,089 = 0,089 mol</li>
+    <li>Volume CO (STP) = 0,089 × 22,4 = <strong>2 liter</strong> (sama dengan volume CH₄ karena perbandingan koefisien 1:1)</li>
+  </ul>
+</section>
+
+<!-- ================= QUIZ 40 SOAL ================= -->
+<section id="quiz">
+  <div class="quiz-header">
+    <h2>🎯 Kuis Interaktif — 40 Soal</h2>
+    <p>Pilih jawaban yang paling tepat. Pembahasan muncul setelah menjawab.</p>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <p style="margin-top:10px;font-size:.85rem"><span id="answeredCount">0</span> / 40 soal dijawab</p>
+  </div>
+  <div id="quizContainer"></div>
+</section>
+
+<!-- ================= RINGKASAN RUMUS ================= -->
+<section class="card">
+  <h2><span class="num">∑</span> Ringkasan Rumus Penting</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Konsep</th><th>Rumus</th></tr>
+    <tr><td>Mol dari massa</td><td><code>n = m / Mr</code></td></tr>
+    <tr><td>Mol dari partikel</td><td><code>n = N / 6,022×10²³</code></td></tr>
+    <tr><td>Mol dari volume gas STP</td><td><code>n = V / 22,4</code></td></tr>
+    <tr><td>Mol dari volume gas RTP</td><td><code>n = V / 24</code></td></tr>
+    <tr><td>Massa dari mol</td><td><code>m = n × Mr</code></td></tr>
+    <tr><td>Volume gas STP dari mol</td><td><code>V = n × 22,4</code></td></tr>
+    <tr><td>Molaritas</td><td><code>M = n / V(L)</code></td></tr>
+    <tr><td>Mol dari molaritas</td><td><code>n = M × V(L)</code></td></tr>
+    <tr><td>Pengenceran</td><td><code>M₁V₁ = M₂V₂</code></td></tr>
+    <tr><td>Pereaksi pembatas</td><td>bandingkan mol/koefisien</td></tr>
+    <tr><td>Perbandingan koefisien</td><td><code>mol zat = (koefisien zat / koefisien diketahui) × mol diketahui</code></td></tr>
+  </table></div>
+</section>
+
+<!-- ================= TIPS ================= -->
+<section class="card">
+  <h2><span class="num">💡</span> Tips Persiapan SAS</h2>
+  <ol>
+    <li><strong>Stoikiometri</strong>: Latih soal hitungan dari mol → massa → volume → pereaksi pembatas. Ini bagian dengan bobot hitungan terbanyak. Pastikan selalu menulis persamaan reaksi setara sebelum menghitung.</li>
+    <li><strong>Hidrokarbon</strong>: Hafalkan aturan penamaan IUPAC (alkana dan alkuna) dan latih menentukan isomer. Pahami Markovnikov dan substitusi alkana. Perhatikan prioritas penomoran: ikatan rangkap tiga > cabang.</li>
+    <li><strong>Ikatan & VSEPR</strong>: Hafalkan tabel bentuk molekul (AX₂, AX₃, AX₄, AX₂E₂, dll.) dan kaitkan dengan kepolaran. Ingat: simetris → nonpolar, tidak simetris → polar.</li>
+    <li><strong>Interaksi Antarmolekul</strong>: Pahami mengapa H₂O, HF, NH₃ titik didihnya anomali tinggi (ikatan hidrogen). Hafalkan syarat ikatan hidrogen: H terikat langsung pada F, O, atau N.</li>
+    <li><strong>Sifat Ion vs Kovalen</strong>: Hafalkan tabel perbandingan (daya hantar, titik leleh, kelarutan). Ingat: ion menghantar dalam lelehan/larutan, kovalen umumnya tidak.</li>
+    <li><strong>Latihan Soal</strong>: Kerjakan soal-soal dari buku cetak dan pastikan memahami <strong>konsep</strong>, bukan hanya menghafal rumus. Untuk soal hitungan, selalu perhatikan satuan dan konversi (mL ke L, gram ke mol, dll.).</li>
+  </ol>
+</section>
+
+</main>
+
+<div id="scorePanel">⭐ Skor: <span id="score">0</span></div>
+
+<footer>
+  <p><strong>Bahan Ajar SAS Kimia Kelas XI Semester 1</strong> — TP 2026/2027</p>
+  <p style="margin-top:6px">Dibuat untuk persiapan Sumatif Akhir Semester Ganjil</p>
+</footer>
+
 <script>
-/* ============================================================
-   BAGIAN 1: ANIMASI GSAP
-   ============================================================ */
-
-function playTransferElektron() {
-  if (!document.querySelector("#elektron-na")) return;
-  gsap.set("#elektron-na", { x: 0, y: 0, opacity: 1, scale: 1 });
-  gsap.set("#label-na, #label-cl", { opacity: 0, y: 0 });
-
-  const tl = gsap.timeline();
-  tl.to("#elektron-na", { scale: 1.5, duration: 0.35, yoyo: true, repeat: 1 })
-    .to("#elektron-na", { x: 255, duration: 1.2, ease: "power2.inOut" }, "+=0.2")
-    .to("#elektron-na", { scale: 0, opacity: 0, duration: 0.4 })
-    .to("#label-na", { opacity: 1, y: -5, duration: 0.4 }, "-=0.2")
-    .to("#label-cl", { opacity: 1, y: -5, duration: 0.4 }, "<")
-    .to("#atom-na, #atom-cl", {
-      scale: 1.08, duration: 0.5, yoyo: true, repeat: 1, transformOrigin: "center"
-    }, "-=0.2");
-}
-
-let vseprPlayed = false;
-function playVSEPR() {
-  if (!document.querySelector("#mol-ch4")) return;
-  gsap.killTweensOf("#mol-ch4, #mol-nh3, #mol-h2o, #peb-nh3, #peb-h2o-1, #peb-h2o-2");
-
-  gsap.to("#mol-ch4", { rotation: 360, duration: 6, repeat: -1, ease: "none", transformOrigin: "60px 60px" });
-  gsap.to("#mol-nh3", { rotation: 360, duration: 6, repeat: -1, ease: "none", transformOrigin: "60px 65px", delay: 0.4 });
-  gsap.to("#mol-h2o", { rotation: 360, duration: 6, repeat: -1, ease: "none", transformOrigin: "60px 70px", delay: 0.8 });
-
-  gsap.to("#peb-nh3", { scale: 1.6, duration: 0.7, repeat: -1, yoyo: true, transformOrigin: "center" });
-  gsap.to("#peb-h2o-1, #peb-h2o-2", {
-    scale: 1.6, duration: 0.7, repeat: -1, yoyo: true, transformOrigin: "center", stagger: 0.25
+/* ===================== PARTICLES BACKGROUND ===================== */
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let particles = [];
+function resizeCanvas(){canvas.width=innerWidth;canvas.height=innerHeight}
+resizeCanvas();
+addEventListener('resize',resizeCanvas);
+const colors = ['rgba(20,184,166,','rgba(245,158,11,','rgba(99,102,241,','rgba(236,72,153,'];
+for(let i=0;i<60;i++){
+  particles.push({
+    x:Math.random()*canvas.width, y:Math.random()*canvas.height,
+    r:Math.random()*3+1, dx:(Math.random()-.5)*.4, dy:(Math.random()-.5)*.4,
+    c:colors[Math.floor(Math.random()*colors.length)]
   });
-
-  if (!vseprPlayed) {
-    gsap.from(".mol-card", { opacity: 0, y: 30, duration: 0.8, stagger: 0.2, ease: "back.out(1.7)" });
-    vseprPlayed = true;
-  }
 }
-
-function playGrafik() {
-  if (!document.querySelector(".bar")) return;
-  gsap.set(".bar", { scaleY: 0, transformOrigin: "bottom" });
-  gsap.set(".bar-value", { opacity: 0 });
-
-  const tl = gsap.timeline();
-  tl.to(".bar", { scaleY: 1, duration: 1, stagger: 0.25, ease: "elastic.out(1, 0.6)" })
-    .to(".bar-value", { opacity: 1, duration: 0.3, stagger: 0.1 }, "-=0.5");
+function drawParticles(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles.forEach(p=>{
+    p.x+=p.dx; p.y+=p.dy;
+    if(p.x<0||p.x>canvas.width)p.dx*=-1;
+    if(p.y<0||p.y>canvas.height)p.dy*=-1;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=p.c+'0.25)';
+    ctx.fill();
+  });
+  requestAnimationFrame(drawParticles);
 }
+drawParticles();
 
-function playDipol() {
-  if (!document.querySelector("#arrow-resultan")) return;
-  gsap.killTweensOf("#arrow-co2-l, #arrow-co2-r, #arrow-h2o-l, #arrow-h2o-r, #arrow-resultan");
-  gsap.set("#arrow-resultan", { opacity: 0, scaleY: 0, transformOrigin: "top" });
-  gsap.set("#arrow-co2-l, #arrow-co2-r, #arrow-h2o-l, #arrow-h2o-r", { opacity: 1 });
+/* ===================== 40 QUIZ ===================== */
+const quizzes = [
+  // BAB 1 — Ikatan Kimia (10 soal)
+  {q:"Unsur dengan nomor atom 11 (Na) cenderung mencapai kestabilan dengan cara...",
+   o:["Menerima 1 elektron","Melepas 1 elektron","Memakai 2 pasang elektron bersama","Melepas 7 elektron"],
+   a:1, e:"Na memiliki konfigurasi 2, 8, 1. Dengan melepas 1 elektron, Na menjadi Na⁺ (2, 8) yang stabil seperti Ne."},
+  {q:"Unsur ₈O dan ₁₂Mg jika berikatan akan membentuk ikatan...",
+   o:["Kovalen nonpolar","Kovalen polar","Ion","Hidrogen"],
+   a:2, e:"Mg adalah logam (melepas 2 e⁻ → Mg²⁺), O adalah nonlogam (menerima 2 e⁻ → O²⁻). Logam + nonlogam → ikatan ion (MgO)."},
+  {q:"Pasangan unsur berikut yang membentuk ikatan kovalen adalah...",
+   o:["Na dan Cl","Mg dan O","C dan O","K dan Br"],
+   a:2, e:"C dan O keduanya nonlogam → ikatan kovalen (CO₂). Pasangan lain adalah logam + nonlogam → ionik."},
+  {q:"Senyawa ion dalam bentuk padat tidak menghantarkan listrik karena...",
+   o:["Tidak memiliki elektron","Ion-ionnya terikat rapat dalam kisi kristal","Tidak larut dalam air","Merupakan molekul netral"],
+   a:1, e:"Dalam bentuk padat, ion-ion terikat rapat dalam kisi kristal sehingga tidak bebas bergerak. Dalam lelehan/larutan, ion bebas bergerak dan menghantarkan listrik."},
+  {q:"Berikut yang merupakan ciri senyawa kovalen adalah...",
+   o:["Titik leleh tinggi","Larut dalam air dan menghantarkan listrik","Titik leleh rendah dan umumnya tidak menghantarkan listrik","Berbentuk kristal keras"],
+   a:2, e:"Senyawa kovalen umumnya memiliki titik leleh rendah karena gaya antarmolekul lemah, dan tidak menghantarkan listrik karena tersusun dari molekul netral."},
+  {q:"Atom ₁₇Cl mencapai kestabilan dengan cara...",
+   o:["Melepas 7 elektron","Menerima 1 elektron","Melepas 1 elektron","Menerima 7 elektron"],
+   a:1, e:"Cl (2, 8, 7) memerlukan 1 elektron untuk mencapai oktet (2, 8, 8) seperti Ar."},
+  {q:"Ikatan yang terbentuk antara H dan Cl dalam HCl adalah...",
+   o:["Ion","Kovalen polar","Kovalen nonpolar","Logam"],
+   a:1, e:"H dan Cl adalah nonlogam → kovalen. Karena Cl lebih elektronegatif dari H, pasangan elektron tertarik ke Cl → kovalen polar."},
+  {q:"Senyawa MgCl₂ terbentuk melalui...",
+   o:["Pemakaian elektron bersama","Serah-terima elektron","Ikatan hidrogen","Gaya London"],
+   a:1, e:"Mg melepas 2 elektron menjadi Mg²⁺, dua Cl masing-masing menerima 1 elektron menjadi Cl⁻. Terjadi serah-terima elektron → ikatan ion."},
+  {q:"Perbedaan keelektronegatifan yang besar (>1,7) antara dua atom cenderung membentuk ikatan...",
+   o:["Kovalen nonpolar","Kovalen polar","Ion","Hidrogen"],
+   a:2, e:"Jika ΔEN > 1,7, ikatan bersifat ionik karena elektron hampir sepenuhnya berpindah dari atom yang kurang elektronegatif ke yang lebih elektronegatif."},
+  {q:"Natrium klorida (NaCl) memiliki titik leleh tinggi karena...",
+   o:["Memiliki gaya London yang kuat","Tersusun dari molekul polar","Terdapat gaya elektrostatik kuat antara ion Na⁺ dan Cl⁻","Memiliki ikatan hidrogen"],
+   a:2, e:"NaCl tersusun dari ion Na⁺ dan Cl⁻ yang terikat oleh gaya elektrostatik kuat, sehingga diperlukan energi besar untuk melelehkannya (titik leleh 801°C)."},
 
-  const tl = gsap.timeline();
-  tl.to("#arrow-co2-l, #arrow-co2-r", { opacity: 0.3, duration: 0.6, yoyo: true, repeat: 2 })
-    .to("#arrow-co2-l, #arrow-co2-r", { opacity: 0.2, duration: 0.5 })
-    .to("#arrow-resultan", { opacity: 1, scaleY: 1, duration: 0.8, ease: "back.out(2)" }, "+=0.3")
-    .to("#arrow-resultan", { scaleX: 1.3, duration: 0.4, yoyo: true, repeat: 1, transformOrigin: "center" });
-}
+  // BAB 2 — VSEPR, Kepolaran, Interaksi (10 soal)
+  {q:"Jumlah domain elektron di sekitar atom pusat pada molekul H₂O adalah...",
+   o:["2","3","4","5"],
+   a:2, e:"H₂O memiliki 2 PEI (ikatan O–H) + 2 PEB pada O = 4 domain elektron."},
+  {q:"Bentuk molekul CH₄ berdasarkan teori VSEPR adalah...",
+   o:["Linear","Trigonal planar","Tetrahedral","Piramida trigonal"],
+   a:2, e:"CH₄ memiliki 4 PEI dan 0 PEB (AX₄) → bentuk tetrahedral dengan sudut 109,5°."},
+  {q:"Molekul NH₃ memiliki bentuk...",
+   o:["Tetrahedral","Piramida trigonal","Bentuk V","Linear"],
+   a:1, e:"NH₃ memiliki 3 PEI + 1 PEB (AX₃E) → bentuk piramida trigonal dengan sudut ~107°."},
+  {q:"Molekul CO₂ bersifat nonpolar karena...",
+   o:["Ikatan C=O nonpolar","Bentuknya linear simetris sehingga dipol saling meniadakan","Tidak memiliki pasangan elektron bebas","Memiliki ikatan hidrogen"],
+   a:1, e:"CO₂ memiliki ikatan C=O yang polar, tetapi bentuknya linear simetris (O=C=O) sehingga dua dipol sama besar dan berlawanan arah saling meniadakan → nonpolar."},
+  {q:"Molekul berikut yang bersifat polar adalah...",
+   o:["CO₂","CH₄","CCl₄","H₂O"],
+   a:3, e:"H₂O memiliki bentuk bengkok (tidak simetris) sehingga dipol O–H tidak saling meniadakan → polar. CO₂, CH₄, dan CCl₄ simetris → nonpolar."},
+  {q:"Senyawa yang dapat membentuk ikatan hidrogen adalah...",
+   o:["CH₄","H₂S","NH₃","HCl"],
+   a:2, e:"Ikatan hidrogen terbentuk jika H terikat langsung pada F, O, atau N. NH₃ memenuhi syarat (N–H). CH₄ (C–H), H₂S (S–H), dan HCl (Cl–H) tidak."},
+  {q:"Titik didih H₂O jauh lebih tinggi daripada H₂S karena...",
+   o:["Mr H₂O lebih besar","H₂O membentuk ikatan hidrogen, H₂S tidak","H₂O nonpolar, H₂S polar","H₂O memiliki ikatan ion"],
+   a:1, e:"H₂O dapat membentuk ikatan hidrogen (O sangat elektronegatif), sedangkan H₂S tidak (S kurang elektronegatif). Ikatan hidrogen jauh lebih kuat daripada gaya London/dipol-dipol."},
+  {q:"Molekul yang hanya memiliki gaya dispersi London adalah...",
+   o:["HCl","H₂O","CH₄","NH₃"],
+   a:2, e:"CH₄ adalah molekul nonpolar, sehingga gaya antarmolekulnya hanya gaya London (dispersi). HCl, H₂O, dan NH₃ adalah polar."},
+  {q:"Sudut ikatan H₂O (~104,5°) lebih kecil daripada CH₄ (109,5°) karena...",
+   o:["H₂O memiliki 2 PEB yang tolakannya lebih besar","H₂O memiliki ikatan rangkap","H₂O lebih besar Mr-nya","H₂O nonpolar"],
+   a:0, e:"H₂O memiliki 2 PEB pada O. Tolakan PEB–PEB lebih besar daripada PEI–PEI, sehingga sudut ikatan terkompresi dari 109,5° menjadi ~104,5°."},
+  {q:"Urutan kekuatan gaya antarmolekul dari terlemah ke terkuat adalah...",
+   o:["Ikatan hidrogen < London < dipol-dipol","London < dipol-dipol < ikatan hidrogen","Dipol-dipol < London < ikatan hidrogen","London < ikatan hidrogen < dipol-dipol"],
+   a:1, e:"Urutan: gaya London (terlemah) < dipol-dipol < ikatan hidrogen < ikatan kovalen < ikatan ion."},
 
-function playMarkovnikov() {
-  if (!document.querySelector("#c1")) return;
-  gsap.set("#atom-h, #label-h, #atom-br, #label-br", { opacity: 0, x: 0, y: 0, scale: 1 });
-  gsap.set("#hasil", { opacity: 0, y: 10 });
-  gsap.set("#ikat-1, #ikat-2", { opacity: 1 });
+  // BAB 3 — Hidrokarbon (12 soal)
+  {q:"Nama IUPAC senyawa CH₃–CH(CH₃)–CH₂–CH₃ adalah...",
+   o:["2-metilbutana","3-metilbutana","2-metilpropana","n-pentana"],
+   a:0, e:"Rantai terpanjang 4 C (butana), cabang metil di C-2 (penomoran dari ujung terdekat cabang). Nama: 2-metilbutana."},
+  {q:"Jumlah atom karbon primer pada 2,2-dimetilpropana adalah...",
+   o:["1","2","3","4"],
+   a:3, e:"2,2-dimetilpropana: C(CH₃)₄. C pusat adalah kuarterner (terikat 4 C), keempat CH₃ adalah primer (masing-masing terikat 1 C). Jadi ada 4 atom C primer."},
+  {q:"Nama IUPAC senyawa CH₃–C≡C–CH₃ adalah...",
+   o:["1-butuna","2-butuna","butana","2-butena"],
+   a:1, e:"Rantai 4 C dengan ikatan rangkap tiga di C-2. Nama: 2-butuna."},
+  {q:"Senyawa yang merupakan isomer dari C₅H₁₂ adalah...",
+   o:["CH₃–CH₂–CH₂–CH₃","CH₃–CH(CH₃)–CH₂–CH₃","CH₃–CH₂–CH₂–CH₂–CH₃","CH₃–CH₂–CH₃"],
+   a:1, e:"C₅H₁₂ adalah pentana. Isomernya: n-pentana, 2-metilbutana, 2,2-dimetilpropana. Opsi (a) C₄H₁₀, (c) C₅H₁₂ (n-pentana) juga isomer, tapi yang diminta 'salah satu' — jawaban paling tepat adalah 2-metilbutana (opsi b). Opsi (d) C₃H₈ bukan isomer."},
+  {q:"Senyawa alkena yang memiliki isomer geometri cis-trans adalah...",
+   o:["CH₂=CH–CH₂–CH₃","CH₃–CH=CH–CH₃","CH₂=CH₂","CH₂=C(CH₃)₂"],
+   a:1, e:"2-butena (CH₃–CH=CH–CH₃) memiliki dua gugus berbeda (CH₃ dan H) pada masing-masing C ikatan rangkap → memiliki isomer cis-trans. 1-butena memiliki dua H pada C-1 → tidak."},
+  {q:"Produk utama adisi HBr pada propena (CH₃–CH=CH₂) adalah...",
+   o:["1-bromopropana","2-bromopropana","1,2-dibromopropana","propanol"],
+   a:1, e:"Menurut aturan Markovnikov, H masuk ke C yang lebih banyak H (C-1), Br masuk ke C yang lebih sedikit H (C-2) → 2-bromopropana sebagai produk utama."},
+  {q:"Reaksi CH₄ + Cl₂ → CH₃Cl + HCl merupakan jenis reaksi...",
+   o:["Adisi","Substitusi","Eliminasi","Polimerisasi"],
+   a:1, e:"Reaksi substitusi adalah penggantian atom H pada alkana dengan atom lain (Cl). Berlangsung dengan bantuan UV."},
+  {q:"Urutan titik didih yang benar untuk C₅H₁₂ adalah...",
+   o:["n-pentana < 2-metilbutana < 2,2-dimetilpropana","n-pentana > 2-metilbutana > 2,2-dimetilpropana","2-metilbutana > n-pentana > 2,2-dimetilpropana","2,2-dimetilpropana > n-pentana > 2-metilbutana"],
+   a:1, e:"Untuk Mr sama, rantai lurus memiliki titik didih lebih tinggi karena kontak antarmolekul lebih luas (gaya London lebih efektif). n-pentana (36°C) > 2-metilbutana (28°C) > 2,2-dimetilpropana (9,5°C)."},
+  {q:"Senyawa yang BUKAN isomer dari C₄H₈ adalah...",
+   o:["1-butena","2-butena","siklobutana","butana"],
+   a:3, e:"Butana memiliki rumus C₄H₁₀, bukan C₄H₈. 1-butena, 2-butena, dan siklobutana memiliki rumus C₄H₈ (isomer)."},
+  {q:"Nama IUPAC senyawa berikut: CH₃–CH(CH₃)–C≡CH",
+   o:["3-metil-1-butuna","2-metil-3-butuna","3-metilbutana","2-metilbutuna"],
+   a:0, e:"Rantai terpanjang yang mengandung ikatan rangkap tiga: 4 C (butuna). Penomoran dari kanan (dekat ikatan rangkap tiga): ikatan rangkap di C-1, cabang metil di C-3. Nama: 3-metil-1-butuna."},
+  {q:"Jumlah atom karbon tersier pada 2,3-dimetilbutana adalah...",
+   o:["0","1","2","3"],
+   a:2, e:"2,3-dimetilbutana: CH₃–CH(CH₃)–CH(CH₃)–CH₃. C-2 dan C-3 masing-masing terikat pada 3 C → keduanya tersier. Jadi ada 2 atom C tersier."},
+  {q:"Sifat fisika alkuna yang benar adalah...",
+   o:["Titik didih 1-butuna > 2-butuna","Titik didih 2-butuna > 1-butuna","Keduanya memiliki titik didih sama","Alkuna larut sempurna dalam air"],
+   a:1, e:"2-butuna (ikatan rangkap tiga internal) memiliki titik didih lebih tinggi (27°C) daripada 1-butuna (8°C) karena bentuk rantai lebih lurus → kontak antarmolekul lebih efektif."},
 
-  const tl = gsap.timeline();
-  tl.fromTo("#atom-h", { opacity: 0, x: -60, y: -80, scale: 0.5 },
-              { opacity: 1, x: 0, y: -35, scale: 1, duration: 0.8, ease: "back.out(1.7)" })
-    .fromTo("#label-h", { opacity: 0 }, { opacity: 1, duration: 0.2 }, "-=0.4")
-    .fromTo("#atom-br", { opacity: 0, x: 60, y: -80, scale: 0.5 },
-              { opacity: 1, x: 0, y: -35, scale: 1, duration: 0.8, ease: "back.out(1.7)" }, "-=0.3")
-    .fromTo("#label-br", { opacity: 0 }, { opacity: 1, duration: 0.2 }, "-=0.4")
-    .to("#ikat-2", { opacity: 0, duration: 0.4 })
-    .to("#c1, #c2", { fill: "#7ED321", duration: 0.4 }, "-=0.3")
-    .to("#hasil", { opacity: 1, y: 0, duration: 0.6, ease: "back.out(1.5)" });
-}
-
-/* ============================================================
-   BAGIAN 2: DATA KUIS (20 SOAL)
-   ============================================================ */
-const soalKuis = [
-  {
-    q: "Atom dengan nomor atom 17 (Cl) cenderung mencapai kestabilan dengan cara...",
-    opsi: ["Melepas 1 elektron", "Menerima 1 elektron", "Melepas 7 elektron", "Menerima 7 elektron"],
-    benar: 1,
-    pembahasan: "Cl memiliki konfigurasi 2,8,7 → butuh 1 elektron lagi untuk oktet, sehingga menerima 1 elektron membentuk Cl⁻."
-  },
-  {
-    q: "Senyawa ion umumnya memiliki titik leleh tinggi karena...",
-    opsi: ["Ikatan kovalen kuat", "Gaya elektrostatik antar ion sangat kuat", "Molekulnya kecil", "Tidak memiliki elektron"],
-    benar: 1,
-    pembahasan: "Senyawa ion tersusun dari kation & anion yang terikat oleh gaya elektrostatik kuat, sehingga titik lelehnya tinggi."
-  },
-  {
-    q: "Molekul dengan 4 PEI dan 0 PEB memiliki bentuk...",
-    opsi: ["Linear", "Trigonal planar", "Tetrahedral", "Piramida trigonal"],
-    benar: 2,
-    pembahasan: "4 PEI + 0 PEB → bentuk tetrahedral (contoh: CH₄)."
-  },
-  {
-    q: "Molekul H₂O berbentuk bengkok dan bersifat polar. Hal ini disebabkan...",
-    opsi: ["Ikatan nonpolar dan simetris", "Ikatan polar dan bentuk tidak simetris", "Ikatan ion", "Tidak ada PEB"],
-    benar: 1,
-    pembahasan: "H₂O memiliki ikatan polar (O lebih elektronegatif) dan bentuk bengkok/tidak simetris akibat 2 PEB, sehingga resultan momen dipol ≠ 0 → polar."
-  },
-  {
-    q: "Pasangan molekul yang hanya memiliki gaya dispersi London adalah...",
-    opsi: ["H₂O dan NH₃", "CH₄ dan CO₂", "HCl dan HBr", "HF dan H₂O"],
-    benar: 1,
-    pembahasan: "CH₄ dan CO₂ adalah molekul nonpolar, sehingga gaya antarmolekulnya hanya gaya London (dispersi)."
-  },
-  {
-    q: "Senyawa yang dapat membentuk ikatan hidrogen adalah...",
-    opsi: ["CH₄", "H₂S", "NH₃", "HCl"],
-    benar: 2,
-    pembahasan: "Ikatan hidrogen terjadi jika H terikat langsung pada F, O, atau N. NH₃ memenuhi syarat (H–N)."
-  },
-  {
-    q: "Atom karbon yang terikat pada 3 atom karbon lain disebut...",
-    opsi: ["Primer", "Sekunder", "Tersier", "Kuarterner"],
-    benar: 2,
-    pembahasan: "Karbon tersier (3°) terikat pada 3 atom C lain."
-  },
-  {
-    q: "Nama IUPAC dari CH₃–CH(CH₃)–CH₂–CH₃ adalah...",
-    opsi: ["2-metilbutana", "3-metilbutana", "2-metilpropana", "n-pentana"],
-    benar: 0,
-    pembahasan: "Rantai utama 4 C (butana), cabang metil di posisi 2 → 2-metilbutana."
-  },
-  {
-    q: "Senyawa alkena yang memiliki isomer geometri cis-trans adalah...",
-    opsi: ["1-butena", "2-butena", "propena", "etena"],
-    benar: 1,
-    pembahasan: "2-butena memiliki setiap C ikatan rangkap terikat pada dua gugus berbeda (H dan CH₃), sehingga punya isomer cis-trans. 1-butena tidak."
-  },
-  {
-    q: "Produk utama adisi HBr pada CH₃–CH=CH₂ menurut aturan Markovnikov adalah...",
-    opsi: ["1-bromopropana", "2-bromopropana", "1,2-dibromopropana", "propanol"],
-    benar: 1,
-    pembahasan: "Markovnikov: H ke C yang H-nya lebih banyak (C1), Br ke C yang H-nya lebih sedikit (C2) → 2-bromopropana."
-  },
-  {
-    q: "Urutan titik didih yang benar untuk hidrokarbon dengan Mr sama adalah...",
-    opsi: ["Bercabang > lurus", "Lurus > bercabang", "Sama saja", "Tergantung warna"],
-    benar: 1,
-    pembahasan: "Rantai lurus memiliki luas permukaan kontak lebih besar → gaya London lebih kuat → titik didih lebih tinggi daripada bercabang."
-  },
-  {
-    q: "Massa 0,5 mol H₂O (Mr = 18) adalah...",
-    opsi: ["4,5 g", "9 g", "18 g", "36 g"],
-    benar: 1,
-    pembahasan: "m = n × Mr = 0,5 × 18 = 9 g."
-  },
-  {
-    q: "Volume 2 mol gas O₂ pada STP adalah...",
-    opsi: ["11,2 L", "22,4 L", "44,8 L", "67,2 L"],
-    benar: 2,
-    pembahasan: "V = n × 22,4 = 2 × 22,4 = 44,8 L."
-  },
-  {
-    q: "Koefisien O₂ pada pembakaran sempurna C₃H₈ adalah...",
-    opsi: ["3", "4", "5", "6"],
-    benar: 2,
-    pembahasan: "C₃H₈ + 5O₂ → 3CO₂ + 4H₂O. Koefisien O₂ = 5."
-  },
-  {
-    q: "Untuk membuat 500 mL larutan NaCl 0,2 M (Mr = 58,5), massa NaCl yang diperlukan adalah...",
-    opsi: ["2,925 g", "5,85 g", "11,7 g", "1,17 g"],
-    benar: 1,
-    pembahasan: "m = M × V × Mr = 0,2 × 0,5 × 58,5 = 5,85 g."
-  },
-  {
-    q: "Pada reaksi 4 mol H₂ + 3 mol O₂ (2H₂ + O₂ → 2H₂O), pereaksi pembatasnya adalah...",
-    opsi: ["H₂", "O₂", "H₂O", "Tidak ada"],
-    benar: 0,
-    pembahasan: "H₂: 4/2 = 2 · O₂: 3/1 = 3 → terkecil H₂ = pereaksi pembatas. Sisa O₂ = 1 mol."
-  },
-  {
-    q: "Pembakaran tidak sempurna hidrokarbon menghasilkan gas berbahaya yaitu...",
-    opsi: ["CO₂", "CO", "O₂", "N₂"],
-    benar: 1,
-    pembahasan: "Pembakaran tidak sempurna menghasilkan CO (karbon monoksida) yang beracun dan berbahaya bagi kesehatan."
-  },
-  {
-    q: "Jumlah domain elektron pada atom pusat H₂O adalah...",
-    opsi: ["2", "3", "4", "5"],
-    benar: 2,
-    pembahasan: "H₂O: 2 PEI + 2 PEB = 4 domain elektron."
-  },
-  {
-    q: "Molekul berikut yang bersifat nonpolar adalah...",
-    opsi: ["H₂O", "NH₃", "CO₂", "SO₂"],
-    benar: 2,
-    pembahasan: "CO₂ berbentuk linear simetris → resultan momen dipol = 0 → nonpolar."
-  },
-  {
-    q: "Nama IUPAC untuk CH₃–C≡C–CH₃ adalah...",
-    opsi: ["1-butuna", "2-butuna", "butana", "2-butena"],
-    benar: 1,
-    pembahasan: "Rantai 4 C dengan ikatan rangkap tiga di posisi 2 → 2-butuna."
-  }
+  // BAB 4 — Stoikiometri (8 soal)
+  {q:"Jumlah mol dalam 18 gram H₂O (Mr = 18) adalah...",
+   o:["0,5 mol","1 mol","2 mol","18 mol"],
+   a:1, e:"n = m / Mr = 18 / 18 = 1 mol."},
+  {q:"Volume 2 mol gas O₂ pada STP adalah...",
+   o:["11,2 L","22,4 L","44,8 L","2 L"],
+   a:2, e:"V = n × 22,4 = 2 × 22,4 = 44,8 L."},
+  {q:"Koefisien yang tepat untuk menyetarakan C₃H₈ + O₂ → CO₂ + H₂O adalah...",
+   o:["1, 2, 3, 4","1, 5, 3, 4","1, 3, 3, 4","2, 5, 6, 8"],
+   a:1, e:"C₃H₈ + 5O₂ → 3CO₂ + 4H₂O. Periksa: C: 3=3; H: 8=8; O: 10=6+4=10. Setara."},
+  {q:"Massa CO₂ (Mr=44) yang dihasilkan dari pembakaran sempurna 0,5 mol CH₄ adalah...",
+   o:["11 gram","22 gram","44 gram","88 gram"],
+   a:1, e:"CH₄ + 2O₂ → CO₂ + 2H₂O. Mol CO₂ = mol CH₄ = 0,5 mol. Massa = 0,5 × 44 = 22 gram."},
+  {q:"Molaritas larutan yang dibuat dari 4 gram NaOH (Mr=40) dalam 500 mL larutan adalah...",
+   o:["0,1 M","0,2 M","0,4 M","2 M"],
+   a:1, e:"n = 4/40 = 0,1 mol; V = 0,5 L; M = 0,1/0,5 = 0,2 M."},
+  {q:"Pada reaksi 2H₂ + O₂ → 2H₂O, jika 4 mol H₂ bereaksi dengan 3 mol O₂, pereaksi pembatasnya adalah...",
+   o:["H₂","O₂","H₂O","Tidak ada"],
+   a:0, e:"Bagi mol dengan koefisien: H₂: 4/2 = 2; O₂: 3/1 = 3. Hasil bagi terkecil adalah H₂ → H₂ pereaksi pembatas."},
+  {q:"Pembakaran tidak sempurna hidrokarbon menghasilkan gas beracun yaitu...",
+   o:["CO₂","CO","H₂O","O₂"],
+   a:1, e:"Pembakaran tidak sempurna menghasilkan CO (karbon monoksida) yang sangat beracun karena mengikat hemoglobin lebih kuat daripada O₂."},
+  {q:"Jika 100 mL larutan HCl 2 M diencerkan hingga 500 mL, molaritas akhirnya adalah...",
+   o:["0,2 M","0,4 M","1 M","4 M"],
+   a:1, e:"M₁V₁ = M₂V₂ → 2 × 100 = M₂ × 500 → M₂ = 200/500 = 0,4 M."}
 ];
 
-/* ============================================================
-   BAGIAN 3: LOGIKA KUIS
-   ============================================================ */
-let idxSoal = 0;
-let jawabanUser = new Array(soalKuis.length).fill(null);
-let skor = 0;
+/* Render quiz */
+const container = document.getElementById('quizContainer');
+let score = 0, answered = 0;
+const letters = ['A','B','C','D'];
 
-function renderSoal() {
-  const s = soalKuis[idxSoal];
-  document.getElementById("kuis-progress").textContent = `Soal ${idxSoal + 1} dari ${soalKuis.length}`;
-  document.getElementById("kuis-score").textContent = `Skor: ${skor}`;
-  document.getElementById("soal-text").textContent = s.q;
+quizzes.forEach((item, idx) => {
+  const card = document.createElement('div');
+  card.className = 'quiz-card';
+  card.style.animationDelay = (idx * 0.03) + 's';
+  let optsHTML = '';
+  item.o.forEach((opt, i) => {
+    optsHTML += `<div class="opt" data-idx="${idx}" data-opt="${i}"><span class="label">${letters[i]}.</span><span>${opt}</span></div>`;
+  });
+  card.innerHTML = `
+    <span class="q-num">Soal ${idx+1} / 40</span>
+    <div class="q-text">${item.q}</div>
+    <div class="options">${optsHTML}</div>
+    <div class="explanation" id="exp-${idx}"><b>💡 Pembahasan:</b> ${item.e}</div>
+  `;
+  container.appendChild(card);
+});
 
-  const list = document.getElementById("opsi-list");
-  list.innerHTML = "";
-  s.opsi.forEach((opt, i) => {
-    const btn = document.createElement("button");
-    btn.className = "opsi";
-    btn.textContent = `${String.fromCharCode(65 + i)}. ${opt}`;
-    btn.onclick = () => jawab(i, btn);
-    if (jawabanUser[idxSoal] !== null) {
-      btn.disabled = true;
-      if (i === s.benar) btn.classList.add("benar");
-      else if (i === jawabanUser[idxSoal]) btn.classList.add("salah");
-      else btn.classList.add("dim");
-    }
-    list.appendChild(btn);
+/* Handle answer */
+container.addEventListener('click', (e) => {
+  const opt = e.target.closest('.opt');
+  if (!opt) return;
+  const idx = +opt.dataset.idx;
+  const optIdx = +opt.dataset.opt;
+  const card = opt.closest('.quiz-card');
+  if (card.dataset.done) return;
+  card.dataset.done = '1';
+
+  const correct = quizzes[idx].a;
+  const allOpts = card.querySelectorAll('.opt');
+  allOpts.forEach(o => {
+    const i = +o.dataset.opt;
+    if (i === correct) o.classList.add('correct');
+    if (i === optIdx && i !== correct) o.classList.add('wrong');
+    o.style.pointerEvents = 'none';
   });
 
-  const pemb = document.getElementById("pembahasan");
-  if (jawabanUser[idxSoal] !== null) {
-    pemb.style.display = "block";
-    pemb.innerHTML = `<strong>Pembahasan:</strong> ${s.pembahasan}`;
-  } else {
-    pemb.style.display = "none";
-  }
-
-  document.getElementById("btn-prev").disabled = idxSoal === 0;
-  document.getElementById("btn-next").disabled = jawabanUser[idxSoal] === null;
-  document.getElementById("btn-next").textContent =
-    idxSoal === soalKuis.length - 1 ? "Lihat Hasil →" : "Selanjutnya →";
-}
-
-function jawab(i, btn) {
-  if (jawabanUser[idxSoal] !== null) return;
-  jawabanUser[idxSoal] = i;
-  const s = soalKuis[idxSoal];
-  const semuaOpsi = document.querySelectorAll("#opsi-list .opsi");
-
-  semuaOpsi.forEach((b, j) => {
-    b.disabled = true;
-    if (j === s.benar) b.classList.add("benar");
-    else if (j === i) b.classList.add("salah");
-    else b.classList.add("dim");
-  });
-
-  if (i === s.benar) {
-    skor++;
-    gsap.fromTo(btn, { scale: 1 }, { scale: 1.05, duration: 0.2, yoyo: true, repeat: 1 });
-  } else {
-    gsap.fromTo(btn, { x: -5 }, { x: 0, duration: 0.3, ease: "elastic.out(1, 0.4)" });
-  }
-
-  document.getElementById("kuis-score").textContent = `Skor: ${skor}`;
-
-  const pemb = document.getElementById("pembahasan");
-  pemb.style.display = "block";
-  pemb.innerHTML = `<strong>Pembahasan:</strong> ${s.pembahasan}`;
-  gsap.from(pemb, { opacity: 0, y: -10, duration: 0.4 });
-
-  document.getElementById("btn-next").disabled = false;
-}
-
-function nextSoal() {
-  if (idxSoal < soalKuis.length - 1) {
-    idxSoal++;
-    renderSoal();
-    gsap.fromTo("#kuis-body", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.4 });
-  } else {
-    tampilkanHasil();
-  }
-}
-
-function prevSoal() {
-  if (idxSoal > 0) {
-    idxSoal--;
-    renderSoal();
-    gsap.fromTo("#kuis-body", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.4 });
-  }
-}
-
-function tampilkanHasil() {
-  document.getElementById("kuis-body").style.display = "none";
-  const res = document.getElementById("kuis-result");
-  res.style.display = "block";
-  document.getElementById("final-score").textContent = `${skor}/${soalKuis.length}`;
-
-  let msg = "";
-  const persen = (skor / soalKuis.length) * 100;
-  if (persen >= 90) msg = "Luar biasa! Kamu sudah sangat siap untuk SAS! 🏆";
-  else if (persen >= 75) msg = "Bagus! Sedikit lagi menuju sempurna. 💪";
-  else if (persen >= 60) msg = "Cukup baik. Ulangi bagian yang masih salah ya. 📚";
-  else msg = "Jangan menyerah! Baca ulang materi lalu coba lagi. 🔥";
-  document.getElementById("final-msg").textContent = msg;
-
-  gsap.from(res, { opacity: 0, scale: 0.8, duration: 0.6, ease: "back.out(1.7)" });
-  gsap.from("#final-score", { scale: 0, duration: 0.8, delay: 0.2, ease: "elastic.out(1, 0.5)" });
-}
-
-function restartKuis() {
-  idxSoal = 0;
-  skor = 0;
-  jawabanUser = new Array(soalKuis.length).fill(null);
-  document.getElementById("kuis-result").style.display = "none";
-  document.getElementById("kuis-body").style.display = "block";
-  renderSoal();
-  gsap.from("#kuis-body", { opacity: 0, y: 20, duration: 0.5 });
-}
-
-/* ============================================================
-   BAGIAN 4: INIT — AUTO-PLAY & RENDER KUIS
-   ============================================================ */
-document.addEventListener("DOMContentLoaded", () => {
-  // Auto-play animasi saat di-scroll
-  const map = [
-    { sel: "#svg-transfer", fn: playTransferElektron },
-    { sel: "#mol-ch4",      fn: playVSEPR },
-    { sel: ".bar",          fn: playGrafik },
-    { sel: "#mol-co2",      fn: playDipol },
-    { sel: "#c1",           fn: playMarkovnikov }
-  ];
-
-  map.forEach(({ sel, fn }) => {
-    const el = document.querySelector(sel);
-    if (!el) return;
-    const target = el.closest(".anim-box") || el;
-    const obs = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) { fn(); obs.unobserve(e.target); }
-      });
-    }, { threshold: 0.4 });
-    obs.observe(target);
-  });
-
-  // Render kuis awal
-  renderSoal();
+  if (optIdx === correct) score++;
+  answered++;
+  document.getElementById('score').textContent = score;
+  document.getElementById('answeredCount').textContent = answered;
+  document.getElementById('progressFill').style.width = (answered/40*100) + '%';
+  document.getElementById('exp-' + idx).classList.add('show');
 });
 </script>
 </body>
