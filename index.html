@@ -44,8 +44,8 @@
   }
   nav ul{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;list-style:none;padding:10px}
   nav a{
-    text-decoration:none;color:var(--primary);font-weight:600;font-size:.85rem;
-    padding:8px 14px;border-radius:8px;transition:.3s;display:inline-block;
+    text-decoration:none;color:var(--primary);font-weight:600;font-size:.82rem;
+    padding:8px 12px;border-radius:8px;transition:.3s;display:inline-block;
   }
   nav a:hover{background:var(--primary);color:#fff;transform:translateY(-2px)}
   /* ===== LAYOUT ===== */
@@ -57,7 +57,7 @@
   }
   section.card h2{
     font-size:clamp(1.3rem,3vw,1.9rem);color:var(--primary);margin-bottom:6px;
-    display:flex;align-items:center;gap:12px;
+    display:flex;align-items:center;gap:12px;flex-wrap:wrap;
   }
   section.card h2 .num{
     background:var(--grad1);color:#fff;width:44px;height:44px;border-radius:14px;
@@ -73,6 +73,10 @@
   code,.formula{
     background:#0f172a;color:#5eead4;padding:2px 8px;border-radius:6px;
     font-family:'Courier New',monospace;font-size:.92em;
+  }
+  pre{
+    background:#0f172a;color:#5eead4;padding:14px;border-radius:10px;
+    overflow-x:auto;font-size:.85rem;line-height:1.5;margin:10px 0;
   }
   /* ===== TABEL ===== */
   .table-wrap{overflow-x:auto;margin:16px 0;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.06)}
@@ -92,7 +96,7 @@
     background:conic-gradient(from 0deg,transparent,rgba(20,184,166,.35),transparent 30%);
     animation:spin 6s linear infinite;
   }
-  .formula-box span{position:relative;font-size:1.25rem;font-family:'Courier New',monospace;color:#5eead4;font-weight:700}
+  .formula-box span{position:relative;font-size:1.2rem;font-family:'Courier New',monospace;color:#5eead4;font-weight:700}
   /* ===== MOLEKUL ANIMASI ===== */
   .molecule-stage{
     display:flex;justify-content:center;align-items:center;gap:60px;flex-wrap:wrap;
@@ -105,11 +109,50 @@
   .atom.n{background:radial-gradient(circle at 30% 30%,#a78bfa,#7c3aed);box-shadow:0 0 22px rgba(124,58,237,.5)}
   .bond{width:50px;height:4px;background:linear-gradient(90deg,#94a3b8,#475569);border-radius:2px;position:relative}
   .bond.double{height:10px;background:repeating-linear-gradient(90deg,#475569 0 8px,transparent 8px 12px)}
-  .bond.triple{height:14px;background:repeating-linear-gradient(90deg,#475569 0 8px,transparent 8px 12px)}
   .mol{display:flex;align-items:center;animation:float 3s ease-in-out infinite}
   .mol.delay{animation-delay:1.2s}
   .mol.delay2{animation-delay:2.4s}
-  .electron{position:absolute;width:8px;height:8px;background:var(--accent);border-radius:50%;box-shadow:0 0 10px var(--accent)}
+  /* ===== STRUKTUR LEWIS GRID ===== */
+  .lewis-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:20px;margin:20px 0;
+  }
+  .lewis-card{
+    background:linear-gradient(180deg,#f8fafc,#fff);
+    border:2px solid #e2e8f0;border-radius:16px;padding:18px;text-align:center;
+    transition:.35s ease;position:relative;overflow:hidden;
+  }
+  .lewis-card::before{
+    content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;
+    background:linear-gradient(90deg,transparent,rgba(20,184,166,.08),transparent);
+    transition:.6s;
+  }
+  .lewis-card:hover{border-color:var(--primary-light);transform:translateY(-6px);box-shadow:0 14px 30px rgba(20,184,166,.25)}
+  .lewis-card:hover::before{left:100%}
+  .lewis-card h5{
+    color:var(--primary);font-size:1rem;margin-bottom:10px;
+    display:flex;align-items:center;justify-content:center;gap:6px;
+  }
+  .lewis-card svg{display:block;margin:0 auto}
+  .lewis-card .info{
+    margin-top:10px;font-size:.78rem;color:var(--muted);
+    background:#f1f5f9;border-radius:8px;padding:8px 10px;line-height:1.5;
+  }
+  .lewis-card .info b{color:var(--primary)}
+  .lewis-card .tag{
+    display:inline-block;font-size:.7rem;padding:2px 10px;border-radius:50px;
+    background:var(--grad2);color:#fff;font-weight:700;margin-top:6px;
+  }
+  .lewis-card .tag.polar{background:var(--grad3)}
+  .lewis-card .tag.nonpolar{background:var(--grad1)}
+  .lewis-legend{
+    display:flex;gap:20px;flex-wrap:wrap;justify-content:center;
+    background:#f8fafc;padding:14px;border-radius:12px;margin:14px 0;font-size:.85rem;
+  }
+  .lewis-legend span{display:flex;align-items:center;gap:8px}
+  .lewis-legend .dot{width:14px;height:14px;border-radius:50%}
+  .lewis-legend .dot.bond{background:#475569;height:4px;border-radius:2px;width:20px}
+  .lewis-legend .dot.peb{background:#f59e0b;box-shadow:0 0 8px #f59e0b}
   /* ===== VSEPR VISUAL ===== */
   .vsepr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:16px 0}
   .vsepr-item{
@@ -176,14 +219,16 @@
   @keyframes spin{to{transform:rotate(360deg)}}
   @keyframes pulseGreen{0%{transform:scale(1)}50%{transform:scale(1.02)}100%{transform:scale(1)}}
   @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  @keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.3)}}
   /* ===== FOOTER ===== */
   footer{position:relative;z-index:1;text-align:center;padding:40px 20px;color:var(--muted);font-size:.85rem}
   /* ===== RESPONSIVE ===== */
   @media(max-width:600px){
     section.card{padding:24px 18px}
     .molecule-stage{gap:30px}
-    nav a{font-size:.75rem;padding:6px 10px}
+    nav a{font-size:.72rem;padding:6px 9px}
     .pdf-frame{height:460px}
+    .lewis-grid{grid-template-columns:1fr}
   }
 </style>
 </head>
@@ -194,7 +239,7 @@
 <header class="hero">
   <div class="badge">📘 Sumatif Akhir Semester Ganjil 2026/2027</div>
   <h1>Bahan Ajar Interaktif Kimia Kelas XI</h1>
-  <p>Struktur Atom • Ikatan Kimia • VSEPR & Kepolaran • Hidrokarbon • Stoikiometri</p>
+  <p>Struktur Atom • Ikatan Kimia • Struktur Lewis • VSEPR & Kepolaran • Hidrokarbon • Stoikiometri</p>
   <p style="margin-top:8px;font-size:.85rem;opacity:.8">Dilengkapi 40 kuis interaktif dengan pembahasan</p>
 </header>
 
@@ -203,6 +248,7 @@
     <li><a href="#kisi">📄 Kisi-Kisi</a></li>
     <li><a href="#bab1">1. Ikatan Kimia</a></li>
     <li><a href="#bab2">2. VSEPR & Molekul</a></li>
+    <li><a href="#lewis">🔬 Struktur Lewis</a></li>
     <li><a href="#bab3">3. Hidrokarbon</a></li>
     <li><a href="#bab4">4. Stoikiometri</a></li>
     <li><a href="#quiz">🎯 Kuis (40)</a></li>
@@ -719,6 +765,275 @@
   </ul>
 </section>
 
+<!-- ================= SECTION STRUKTUR LEWIS (SVG) ================= -->
+<section class="card" id="lewis">
+  <h2><span class="num">🔬</span> Galeri Struktur Lewis Interaktif</h2>
+  <p>Berikut 10 contoh gambar struktur Lewis lengkap dengan keterangan PEI (Pasangan Elektron Ikatan), PEB (Pasangan Elektron Bebas), jumlah domain, bentuk molekul, dan kepolarannya. Arahkan kursor ke kartu untuk melihat efek animasi.</p>
+
+  <div class="lewis-legend">
+    <span><span class="dot" style="background:#2563eb"></span> Atom H</span>
+    <span><span class="dot" style="background:#e11d48"></span> Atom O</span>
+    <span><span class="dot" style="background:#0f172a"></span> Atom C</span>
+    <span><span class="dot" style="background:#7c3aed"></span> Atom N</span>
+    <span><span class="dot" style="background:#16a34a"></span> Atom Cl</span>
+    <span><span class="dot" style="background:#f59e0b"></span> Atom S</span>
+    <span><span class="dot" style="background:#ec4899"></span> Atom B</span>
+    <span><span class="dot bond"></span> Ikatan (PEI)</span>
+    <span><span class="dot peb"></span> Pasangan Elektron Bebas (PEB)</span>
+  </div>
+
+  <div class="lewis-grid">
+
+    <!-- 1. H2O -->
+    <div class="lewis-card">
+      <h5>💧 H₂O — Air</h5>
+      <svg viewBox="0 0 300 170" width="100%" style="max-width:300px">
+        <circle cx="60" cy="90" r="22" fill="#2563eb"/>
+        <text x="60" y="97" text-anchor="middle" fill="#fff" font-size="18" font-weight="bold">H</text>
+        <line x1="82" y1="90" x2="120" y2="90" stroke="#475569" stroke-width="4"/>
+        <circle cx="150" cy="90" r="28" fill="#e11d48"/>
+        <text x="150" y="98" text-anchor="middle" fill="#fff" font-size="20" font-weight="bold">O</text>
+        <circle cx="138" cy="52" r="3.5" fill="#f59e0b" style="animation:pulseDot 2s infinite"/>
+        <circle cx="152" cy="52" r="3.5" fill="#f59e0b" style="animation:pulseDot 2s infinite .3s"/>
+        <circle cx="138" cy="128" r="3.5" fill="#f59e0b" style="animation:pulseDot 2s infinite .6s"/>
+        <circle cx="152" cy="128" r="3.5" fill="#f59e0b" style="animation:pulseDot 2s infinite .9s"/>
+        <line x1="180" y1="90" x2="218" y2="90" stroke="#475569" stroke-width="4"/>
+        <circle cx="240" cy="90" r="22" fill="#2563eb"/>
+        <text x="240" y="97" text-anchor="middle" fill="#fff" font-size="18" font-weight="bold">H</text>
+      </svg>
+      <div class="info"><b>2 PEI + 2 PEB = 4 domain</b><br>Bentuk: Bengkok (V) • Sudut ~104,5°</div>
+      <span class="tag polar">POLAR</span>
+    </div>
+
+    <!-- 2. NH3 -->
+    <div class="lewis-card">
+      <h5>💨 NH₃ — Amonia</h5>
+      <svg viewBox="0 0 300 170" width="100%" style="max-width:300px">
+        <circle cx="150" cy="90" r="28" fill="#7c3aed"/>
+        <text x="150" y="98" text-anchor="middle" fill="#fff" font-size="20" font-weight="bold">N</text>
+        <line x1="150" y1="62" x2="150" y2="35" stroke="#475569" stroke-width="4"/>
+        <circle cx="150" cy="22" r="20" fill="#2563eb"/>
+        <text x="150" y="29" text-anchor="middle" fill="#fff" font-size="16" font-weight="bold">H</text>
+        <line x1="124" y1="108" x2="98" y2="128" stroke="#475569" stroke-width="4"/>
+        <circle cx="86" cy="138" r="20" fill="#2563eb"/>
+        <text x="86" y="145" text-anchor="middle" fill="#fff" font-size="16" font-weight="bold">H</text>
+        <line x1="176" y1="108" x2="202" y2="128" stroke="#475569" stroke-width="4"/>
+        <circle cx="214" cy="138" r="20" fill="#2563eb"/>
+        <text x="214" y="145" text-anchor="middle" fill="#fff" font-size="16" font-weight="bold">H</text>
+        <circle cx="128" cy="82" r="3.5" fill="#f59e0b" style="animation:pulseDot 2s infinite"/>
+        <circle cx="128" cy="96" r="3.5" fill="#f59e0b" style="animation:pulseDot 2s infinite .4s"/>
+      </svg>
+      <div class="info"><b>3 PEI + 1 PEB = 4 domain</b><br>Bentuk: Piramida trigonal • Sudut ~107°</div>
+      <span class="tag polar">POLAR</span>
+    </div>
+
+    <!-- 3. CO2 -->
+    <div class="lewis-card">
+      <h5>🫧 CO₂ — Karbon Dioksida</h5>
+      <svg viewBox="0 0 360 170" width="100%" style="max-width:360px">
+        <circle cx="55" cy="85" r="26" fill="#e11d48"/>
+        <text x="55" y="92" text-anchor="middle" fill="#fff" font-size="18" font-weight="bold">O</text>
+        <circle cx="43" cy="53" r="3.5" fill="#f59e0b" style="animation:pulseDot 2s infinite"/>
+        <circle cx="55" cy="53" r="3.5" fill="#f59e0b" style="animation:pulseDot 2s infinite .2s"/>
+        <circle cx="43" cy="117" r="3.5" fill="#f59e0b" style="animation:pulseDot 2s infinite .4s"/>
+        <circle cx="55" cy="117" r="3.5" fill="#f59e0b" style="animation:pulseDot 2s infinite .6s"/>
+        <line x1="81" y1="79" x2="125" y2="79" stroke="#475569" stroke-width="4"/>
+        <line x1="81" y1="91" x2="125" y2="91" stroke="#475569" stroke-width="4"/>
+        <circle cx="180" cy="85" r="26" fill="#0f172a"/>
+        <text x="180" y="92" text-anchor="middle" fill="#fff" font-size="18" font-weight="bold">C</text>
+        <line x1="235" y1="79" x2="279" y2="79" stroke="#475569" stroke-width="4"/>
+        <line x1="235" y1="91" x2="279" y2="91" stroke="#475569" stroke-width="4"/>
+        <circle cx="305" cy="85" r="26" fill="#e11d48"/>
+        <text x="305" y="92" text-anchor="middle" fill="#fff" font-size="18" font-weight="bold">O</text>
+        <circle cx="293" cy="53" r="3.5" fill="#f59e0b" style="animation:pulseDot 2s infinite"/>
+        <circle cx="305" cy="53" r="3.5" fill="#f59e0b" style="animation:pulseDot 2s infinite .2s"/>
+        <circle cx="293" cy="117" r="3.5" fill="#f59e0b" style="animation:pulseDot 2s infinite .4s"/>
+        <circle cx="305" cy="117" r="3.5" fill="#f59e0b" style="animation:pulseDot 2s infinite .6s"/>
+      </svg>
+      <div class="info"><b>2 ikatan rangkap (2 domain)</b><br>Bentuk: Linear • Sudut 180°</div>
+      <span class="tag nonpolar">NONPOLAR</span>
+    </div>
+
+    <!-- 4. HCN -->
+    <div class="lewis-card">
+      <h5>🧪 HCN — Asam Sianida</h5>
+      <svg viewBox="0 0 340 170" width="100%" style="max-width:340px">
+        <circle cx="55" cy="85" r="22" fill="#2563eb"/>
+        <text x="55" y="92" text-anchor="middle" fill="#fff" font-size="18" font-weight="bold">H</text>
+        <line x1="77" y1="85" x2="115" y2="85" stroke="#475569" stroke-width="4"/>
+        <circle cx="145" cy="85" r="26" fill="#0f172a"/>
+        <text x="145" y="92" text-anchor="middle" fill="#fff" font-size="18" font-weight="bold">C</text>
+        <line x1="171" y1="78" x2="215" y2="78" stroke="#475569" stroke-width="3"/>
+        <line x1="171" y1="85" x2="215" y2="85" stroke="#475569" stroke-width="3"/>
+        <line x1="171" y1="92" x2="215" y2="92" stroke="#475569" stroke-width="3"/>
+        <circle cx="245" cy="85" r="26" fill="#7c3aed"/>
+        <text x="245" y="92" text-anchor="middle" fill="#fff" font-size="18" font-weight="bold">N</text>
+        <circle cx="280" cy="72" r="3.5" fill="#f59e0b" style="animation:pulseDot 2s infinite"/>
+        <circle cx="280" cy="98" r="3.5" fill="#f59e0b" style="animation:pulseDot 2s infinite .5s"/>
+      </svg>
+      <div class="info"><b>1 PEI tunggal + 1 PEI rangkap 3</b><br>Bentuk: Linear • N memiliki 1 PEB</div>
+      <span class="tag polar">POLAR</span>
+    </div>
+
+    <!-- 5. CH4 -->
+    <div class="lewis-card">
+      <h5>🔥 CH₄ — Metana</h5>
+      <svg viewBox="0 0 300 180" width="100%" style="max-width:300px">
+        <circle cx="150" cy="95" r="28" fill="#0f172a"/>
+        <text x="150" y="103" text-anchor="middle" fill="#fff" font-size="20" font-weight="bold">C</text>
+        <line x1="150" y1="67" x2="150" y2="40" stroke="#475569" stroke-width="4"/>
+        <circle cx="150" cy="26" r="19" fill="#2563eb"/>
+        <text x="150" y="33" text-anchor="middle" fill="#fff" font-size="15" font-weight="bold">H</text>
+        <line x1="122" y1="113" x2="95" y2="140" stroke="#475569" stroke-width="4"/>
+        <circle cx="83" cy="150" r="19" fill="#2563eb"/>
+        <text x="83" y="157" text-anchor="middle" fill="#fff" font-size="15" font-weight="bold">H</text>
+        <line x1="178" y1="113" x2="205" y2="140" stroke="#475569" stroke-width="4"/>
+        <circle cx="217" cy="150" r="19" fill="#2563eb"/>
+        <text x="217" y="157" text-anchor="middle" fill="#fff" font-size="15" font-weight="bold">H</text>
+        <line x1="122" y1="82" x2="80" y2="62" stroke="#475569" stroke-width="4"/>
+        <circle cx="66" cy="55" r="19" fill="#2563eb"/>
+        <text x="66" y="62" text-anchor="middle" fill="#fff" font-size="15" font-weight="bold">H</text>
+      </svg>
+      <div class="info"><b>4 PEI + 0 PEB = 4 domain</b><br>Bentuk: Tetrahedral • Sudut 109,5°</div>
+      <span class="tag nonpolar">NONPOLAR</span>
+    </div>
+
+    <!-- 6. N2 -->
+    <div class="lewis-card">
+      <h5>🌬️ N₂ — Nitrogen</h5>
+      <svg viewBox="0 0 300 170" width="100%" style="max-width:300px">
+        <circle cx="85" cy="85" r="28" fill="#7c3aed"/>
+        <text x="85" y="93" text-anchor="middle" fill="#fff" font-size="20" font-weight="bold">N</text>
+        <circle cx="60" cy="60" r="3.5" fill="#f59e0b" style="animation:pulseDot 2s infinite"/>
+        <circle cx="74" cy="53" r="3.5" fill="#f59e0b" style="animation:pulseDot 2s infinite .3s"/>
+        <line x1="113" y1="77" x2="187" y2="77" stroke="#475569" stroke-width="3"/>
+        <line x1="113" y1="85" x2="187" y2="85" stroke="#475569" stroke-width="3"/>
+        <line x1="113" y1="93" x2="187" y2="93" stroke="#475569" stroke-width="3"/>
+        <circle cx="215" cy="85" r="28" fill="#7c3aed"/>
+        <text x="215" y="93" text-anchor="middle" fill="#fff" font-size="20" font-weight="bold">N</text>
+        <circle cx="240" cy="60" r="3.5" fill="#f59e0b" style="animation:pulseDot 2s infinite"/>
+        <circle cx="226" cy="53" r="3.5" fill="#f59e0b" style="animation:pulseDot 2s infinite .3s"/>
+      </svg>
+      <div class="info"><b>1 ikatan rangkap 3</b><br>Bentuk: Linear • Setiap N punya 1 PEB</div>
+      <span class="tag nonpolar">NONPOLAR</span>
+    </div>
+
+    <!-- 7. HCl -->
+    <div class="lewis-card">
+      <h5>🧂 HCl — Asam Klorida</h5>
+      <svg viewBox="0 0 300 170" width="100%" style="max-width:300px">
+        <circle cx="75" cy="85" r="22" fill="#2563eb"/>
+        <text x="75" y="92" text-anchor="middle" fill="#fff" font-size="18" font-weight="bold">H</text>
+        <line x1="97" y1="85" x2="145" y2="85" stroke="#475569" stroke-width="4"/>
+        <circle cx="180" cy="85" r="28" fill="#16a34a"/>
+        <text x="180" y="93" text-anchor="middle" fill="#fff" font-size="18" font-weight="bold">Cl</text>
+        <circle cx="160" cy="62" r="3.5" fill="#f59e0b" style="animation:pulseDot 2s infinite"/>
+        <circle cx="174" cy="55" r="3.5" fill="#f59e0b" style="animation:pulseDot 2s infinite .2s"/>
+        <circle cx="188" cy="55" r="3.5" fill="#f59e0b" style="animation:pulseDot 2s infinite .4s"/>
+        <circle cx="160" cy="108" r="3.5" fill="#f59e0b" style="animation:pulseDot 2s infinite .6s"/>
+        <circle cx="174" cy="115" r="3.5" fill="#f59e0b" style="animation:pulseDot 2s infinite .8s"/>
+        <circle cx="188" cy="115" r="3.5" fill="#f59e0b" style="animation:pulseDot 2s infinite 1s"/>
+      </svg>
+      <div class="info"><b>1 PEI + 3 PEB pada Cl</b><br>Bentuk: Linear • Hanya 1 ikatan polar</div>
+      <span class="tag polar">POLAR</span>
+    </div>
+
+    <!-- 8. C2H2 -->
+    <div class="lewis-card">
+      <h5>🔧 C₂H₂ — Asetilena</h5>
+      <svg viewBox="0 0 360 170" width="100%" style="max-width:360px">
+        <circle cx="50" cy="85" r="20" fill="#2563eb"/>
+        <text x="50" y="92" text-anchor="middle" fill="#fff" font-size="16" font-weight="bold">H</text>
+        <line x1="70" y1="85" x2="105" y2="85" stroke="#475569" stroke-width="4"/>
+        <circle cx="135" cy="85" r="24" fill="#0f172a"/>
+        <text x="135" y="92" text-anchor="middle" fill="#fff" font-size="17" font-weight="bold">C</text>
+        <line x1="159" y1="78" x2="201" y2="78" stroke="#475569" stroke-width="3"/>
+        <line x1="159" y1="85" x2="201" y2="85" stroke="#475569" stroke-width="3"/>
+        <line x1="159" y1="92" x2="201" y2="92" stroke="#475569" stroke-width="3"/>
+        <circle cx="225" cy="85" r="24" fill="#0f172a"/>
+        <text x="225" y="92" text-anchor="middle" fill="#fff" font-size="17" font-weight="bold">C</text>
+        <line x1="249" y1="85" x2="290" y2="85" stroke="#475569" stroke-width="4"/>
+        <circle cx="310" cy="85" r="20" fill="#2563eb"/>
+        <text x="310" y="92" text-anchor="middle" fill="#fff" font-size="16" font-weight="bold">H</text>
+      </svg>
+      <div class="info"><b>2 PEI (C–H) + 1 PEI rangkap 3</b><br>Bentuk: Linear • Tidak ada PEB pada C</div>
+      <span class="tag nonpolar">NONPOLAR</span>
+    </div>
+
+    <!-- 9. SO2 -->
+    <div class="lewis-card">
+      <h5>🌫️ SO₂ — Sulfur Dioksida</h5>
+      <svg viewBox="0 0 300 180" width="100%" style="max-width:300px">
+        <circle cx="150" cy="90" r="28" fill="#f59e0b"/>
+        <text x="150" y="98" text-anchor="middle" fill="#fff" font-size="20" font-weight="bold">S</text>
+        <circle cx="128" cy="58" r="3.5" fill="#7c3aed" style="animation:pulseDot 2s infinite"/>
+        <circle cx="128" cy="122" r="3.5" fill="#7c3aed" style="animation:pulseDot 2s infinite .4s"/>
+        <line x1="126" y1="73" x2="96" y2="53" stroke="#475569" stroke-width="3"/>
+        <line x1="126" y1="78" x2="96" y2="60" stroke="#475569" stroke-width="3"/>
+        <circle cx="75" cy="40" r="24" fill="#e11d48"/>
+        <text x="75" y="47" text-anchor="middle" fill="#fff" font-size="17" font-weight="bold">O</text>
+        <circle cx="55" cy="20" r="3.5" fill="#f59e0b" style="animation:pulseDot 2s infinite"/>
+        <circle cx="75" cy="14" r="3.5" fill="#f59e0b" style="animation:pulseDot 2s infinite .2s"/>
+        <line x1="174" y1="73" x2="204" y2="53" stroke="#475569" stroke-width="4"/>
+        <circle cx="225" cy="40" r="24" fill="#e11d48"/>
+        <text x="225" y="47" text-anchor="middle" fill="#fff" font-size="17" font-weight="bold">O</text>
+        <circle cx="205" cy="20" r="3.5" fill="#f59e0b" style="animation:pulseDot 2s infinite"/>
+        <circle cx="225" cy="14" r="3.5" fill="#f59e0b" style="animation:pulseDot 2s infinite .2s"/>
+        <circle cx="245" cy="20" r="3.5" fill="#f59e0b" style="animation:pulseDot 2s infinite .4s"/>
+        <circle cx="235" cy="20" r="3.5" fill="#f59e0b" style="animation:pulseDot 2s infinite .6s"/>
+      </svg>
+      <div class="info"><b>3 domain (1 rangkap + 1 tunggal + 1 PEB)</b><br>Bentuk: Bengkok (V) • Sudut ~119°</div>
+      <span class="tag polar">POLAR</span>
+    </div>
+
+    <!-- 10. BF3 -->
+    <div class="lewis-card">
+      <h5>🧪 BF₃ — Boron Trifluorida</h5>
+      <svg viewBox="0 0 300 190" width="100%" style="max-width:300px">
+        <circle cx="150" cy="95" r="26" fill="#ec4899"/>
+        <text x="150" y="102" text-anchor="middle" fill="#fff" font-size="18" font-weight="bold">B</text>
+        <line x1="150" y1="69" x2="150" y2="42" stroke="#475569" stroke-width="4"/>
+        <circle cx="150" cy="28" r="19" fill="#16a34a"/>
+        <text x="150" y="35" text-anchor="middle" fill="#fff" font-size="15" font-weight="bold">F</text>
+        <line x1="124" y1="112" x2="98" y2="138" stroke="#475569" stroke-width="4"/>
+        <circle cx="86" cy="148" r="19" fill="#16a34a"/>
+        <text x="86" y="155" text-anchor="middle" fill="#fff" font-size="15" font-weight="bold">F</text>
+        <line x1="176" y1="112" x2="202" y2="138" stroke="#475569" stroke-width="4"/>
+        <circle cx="214" cy="148" r="19" fill="#16a34a"/>
+        <text x="214" y="155" text-anchor="middle" fill="#fff" font-size="15" font-weight="bold">F</text>
+      </svg>
+      <div class="info"><b>3 PEI + 0 PEB = 3 domain</b><br>Bentuk: Trigonal planar • B belum oktet</div>
+      <span class="tag nonpolar">NONPOLAR</span>
+    </div>
+
+  </div>
+
+  <h4>Tabel Ringkasan Struktur Lewis</h4>
+  <div class="table-wrap"><table>
+    <tr><th>Molekul</th><th>PEI</th><th>PEB</th><th>Domain</th><th>Bentuk</th><th>Kepolaran</th></tr>
+    <tr><td>H₂O</td><td>2</td><td>2 (pada O)</td><td>4</td><td>Bengkok (V)</td><td>Polar</td></tr>
+    <tr><td>NH₃</td><td>3</td><td>1 (pada N)</td><td>4</td><td>Piramida trigonal</td><td>Polar</td></tr>
+    <tr><td>CO₂</td><td>2 (rangkap 2)</td><td>4 (2 per O)</td><td>2</td><td>Linear</td><td>Nonpolar</td></tr>
+    <tr><td>HCN</td><td>2 (1 tunggal + 1 rangkap 3)</td><td>1 (pada N)</td><td>2</td><td>Linear</td><td>Polar</td></tr>
+    <tr><td>CH₄</td><td>4</td><td>0</td><td>4</td><td>Tetrahedral</td><td>Nonpolar</td></tr>
+    <tr><td>N₂</td><td>1 (rangkap 3)</td><td>1 per N</td><td>1</td><td>Linear</td><td>Nonpolar</td></tr>
+    <tr><td>HCl</td><td>1</td><td>3 (pada Cl)</td><td>1</td><td>Linear</td><td>Polar</td></tr>
+    <tr><td>C₂H₂</td><td>2 (C–H) + 1 (C≡C)</td><td>0</td><td>2 per C</td><td>Linear</td><td>Nonpolar</td></tr>
+    <tr><td>SO₂</td><td>3</td><td>1 (pada S)</td><td>3</td><td>Bengkok (V)</td><td>Polar</td></tr>
+    <tr><td>BF₃</td><td>3</td><td>0</td><td>3</td><td>Trigonal planar</td><td>Nonpolar</td></tr>
+  </table></div>
+
+  <h4>Tips Menggambar Struktur Lewis</h4>
+  <ol>
+    <li>Hitung total elektron valensi.</li>
+    <li>Tentukan atom pusat (biasanya yang paling elektropositif, bukan H).</li>
+    <li>Hubungkan dengan ikatan tunggal.</li>
+    <li>Lengkapi oktet atom terminal dengan PEB.</li>
+    <li>Jika atom pusat belum oktet, ubah PEB menjadi ikatan rangkap.</li>
+    <li>Periksa total elektron agar sesuai.</li>
+  </ol>
+</section>
+
 <!-- ================= BAB 3 ================= -->
 <section class="card" id="bab3">
   <h2><span class="num">3</span> Hidrokarbon dan Tata Nama IUPAC</h2>
@@ -743,8 +1058,7 @@
 
   <h4>3.1.4 Contoh Menghitung Atom Karbon</h4>
   <p><strong>Contoh 1</strong>: 2-metilbutana</p>
-  <pre style="background:#0f172a;color:#5eead4;padding:14px;border-radius:10px;overflow-x:auto;font-size:.85rem">
-      CH₃
+  <pre>      CH₃
       |
 CH₃–CH–CH₂–CH₃</pre>
   <ul>
@@ -757,8 +1071,7 @@ CH₃–CH–CH₂–CH₃</pre>
   <p>Jumlah: 3 primer, 1 sekunder, 1 tersier, 0 kuarterner.</p>
 
   <p><strong>Contoh 2</strong>: 2,2-dimetilpropana (neopentana)</p>
-  <pre style="background:#0f172a;color:#5eead4;padding:14px;border-radius:10px;overflow-x:auto;font-size:.85rem">
-      CH₃
+  <pre>      CH₃
       |
 CH₃–C–CH₃
       |
@@ -770,8 +1083,7 @@ CH₃–C–CH₃
   <p>Jumlah: 4 primer, 0 sekunder, 0 tersier, 1 kuarterner.</p>
 
   <p><strong>Contoh 3</strong>: 3-etil-2-metilpentana</p>
-  <pre style="background:#0f172a;color:#5eead4;padding:14px;border-radius:10px;overflow-x:auto;font-size:.85rem">
-      CH₂–CH₃
+  <pre>      CH₂–CH₃
       |
 CH₃–CH–CH–CH₂–CH₃
    |
@@ -833,8 +1145,7 @@ CH₃–CH–CH–CH₂–CH₃
 
   <h4>3.2.4 Contoh Penamaan Alkana</h4>
   <p><strong>Contoh 1</strong>:</p>
-  <pre style="background:#0f172a;color:#5eead4;padding:14px;border-radius:10px;overflow-x:auto;font-size:.85rem">
-CH₃–CH₂–CH–CH₃
+  <pre>CH₃–CH₂–CH–CH₃
          |
          CH₃</pre>
   <ul>
@@ -844,8 +1155,7 @@ CH₃–CH₂–CH–CH₃
     <li>Nama: <strong>2-metilbutana</strong>.</li>
   </ul>
   <p><strong>Contoh 2</strong>:</p>
-  <pre style="background:#0f172a;color:#5eead4;padding:14px;border-radius:10px;overflow-x:auto;font-size:.85rem">
-CH₃–CH–CH–CH₂–CH₃
+  <pre>CH₃–CH–CH–CH₂–CH₃
    |  |
   CH₃ CH₃</pre>
   <ul>
@@ -856,8 +1166,7 @@ CH₃–CH–CH–CH₂–CH₃
     <li>Nama: <strong>2,3-dimetilpentana</strong>.</li>
   </ul>
   <p><strong>Contoh 3</strong>:</p>
-  <pre style="background:#0f172a;color:#5eead4;padding:14px;border-radius:10px;overflow-x:auto;font-size:.85rem">
-      CH₂–CH₃
+  <pre>      CH₂–CH₃
       |
 CH₃–CH–CH₂–CH₃</pre>
   <ul>
@@ -866,8 +1175,7 @@ CH₃–CH–CH₂–CH₃</pre>
     <li>Nama: <strong>3-etilpentana</strong>.</li>
   </ul>
   <p><strong>Contoh 4</strong>:</p>
-  <pre style="background:#0f172a;color:#5eead4;padding:14px;border-radius:10px;overflow-x:auto;font-size:.85rem">
-CH₃–CH–CH₂–CH–CH₃
+  <pre>CH₃–CH–CH₂–CH–CH₃
    |        |
   CH₃      C₂H₅</pre>
   <ul>
@@ -918,8 +1226,7 @@ CH₃–CH–CH₂–CH–CH₃
     <li>Nama: <strong>1-butuna</strong> (atau but-1-una).</li>
   </ul>
   <p><strong>Contoh 3</strong>:</p>
-  <pre style="background:#0f172a;color:#5eead4;padding:14px;border-radius:10px;overflow-x:auto;font-size:.85rem">
-CH₃–CH–C≡CH
+  <pre>CH₃–CH–C≡CH
    |
    CH₃</pre>
   <ul>
@@ -928,8 +1235,7 @@ CH₃–CH–C≡CH
     <li>Nama: <strong>3-metil-1-butuna</strong>.</li>
   </ul>
   <p><strong>Contoh 4</strong>:</p>
-  <pre style="background:#0f172a;color:#5eead4;padding:14px;border-radius:10px;overflow-x:auto;font-size:.85rem">
-CH₃–C≡C–CH–CH₃
+  <pre>CH₃–C≡C–CH–CH₃
          |
          CH₃</pre>
   <ul>
@@ -1019,8 +1325,7 @@ CH₃–C≡C–CH–CH₃
 
   <h4>3.5.4 Contoh Isomer Geometri</h4>
   <p><strong>a. 2-butena (C₄H₈)</strong></p>
-  <pre style="background:#0f172a;color:#5eead4;padding:14px;border-radius:10px;overflow-x:auto;font-size:.85rem">
-Cis-2-butena:
+  <pre>Cis-2-butena:
     CH₃       CH₃
       \       /
        C = C
@@ -1073,8 +1378,7 @@ Trans-2-butena:
   <h4>3.7.2 Reaksi Substitusi dengan Klorin</h4>
   <p><strong>Reaksi umum</strong>: <code>CₙH₂ₙ₊₂ + Cl₂ → CₙH₂ₙ₊₁Cl + HCl</code></p>
   <p><strong>Contoh pada metana</strong>:</p>
-  <pre style="background:#0f172a;color:#5eead4;padding:14px;border-radius:10px;overflow-x:auto;font-size:.85rem">
-CH₄ + Cl₂ → CH₃Cl + HCl       (klorometana)
+  <pre>CH₄ + Cl₂ → CH₃Cl + HCl       (klorometana)
 CH₃Cl + Cl₂ → CH₂Cl₂ + HCl    (diklorometana)
 CH₂Cl₂ + Cl₂ → CHCl₃ + HCl    (triklorometana/kloroform)
 CHCl₃ + Cl₂ → CCl₄ + HCl      (tetraklorometana)</pre>
@@ -1083,8 +1387,7 @@ CHCl₃ + Cl₂ → CCl₄ + HCl      (tetraklorometana)</pre>
   <h4>3.7.3 Substitusi pada Alkana yang Lebih Kompleks</h4>
   <p>Pada alkana dengan atom H yang tidak setara (misalnya propana), substitusi lebih mudah terjadi pada atom C yang memiliki <strong>atom H tersier atau sekunder</strong> karena radikal yang terbentuk lebih stabil.</p>
   <p><strong>Contoh</strong>: Propana + Cl₂</p>
-  <pre style="background:#0f172a;color:#5eead4;padding:14px;border-radius:10px;overflow-x:auto;font-size:.85rem">
-CH₃–CH₂–CH₃ + Cl₂ → CH₃–CHCl–CH₃ (2-kloropropana, produk dominan)
+  <pre>CH₃–CH₂–CH₃ + Cl₂ → CH₃–CHCl–CH₃ (2-kloropropana, produk dominan)
                   + CH₃–CH₂–CH₂Cl (1-kloropropana, produk minor)</pre>
   <p><strong>Alasan</strong>: Radikal sekunder (pada C-2) lebih stabil daripada radikal primer (pada C-1). Semakin stabil radikal, semakin mudah terbentuk, sehingga produk dominan adalah 2-kloropropana.</p>
 
@@ -1103,8 +1406,7 @@ CH₃–CH₂–CH₃ + Cl₂ → CH₃–CHCl–CH₃ (2-kloropropana, produk d
   <p><strong>Reaksi umum</strong>: <code>CₙH₂ₙ + HBr → CₙH₂ₙ₊₁Br</code></p>
   <p><strong>Aturan Markovnikov</strong>: Pada adisi HX (HBr, HCl, HI) ke alkena tak simetris, atom <strong>H</strong> akan terikat pada atom C yang <strong>memiliki lebih banyak atom H</strong>, sedangkan <strong>X</strong> terikat pada atom C yang <strong>memiliki lebih sedikit atom H</strong>.</p>
   <p><strong>Contoh</strong>: Adisi HBr pada propena</p>
-  <pre style="background:#0f172a;color:#5eead4;padding:14px;border-radius:10px;overflow-x:auto;font-size:.85rem">
-CH₃–CH=CH₂ + HBr → CH₃–CHBr–CH₃ (2-bromopropana, produk utama)
+  <pre>CH₃–CH=CH₂ + HBr → CH₃–CHBr–CH₃ (2-bromopropana, produk utama)
                   + CH₃–CH₂–CH₂Br (1-bromopropana, produk minor)</pre>
   <p><strong>Penjelasan</strong>: Ikatan rangkap C=C putus, H dari HBr masuk ke C-1 (yang memiliki lebih banyak H), Br masuk ke C-2 (yang memiliki lebih sedikit H). Produk utama adalah 2-bromopropana.</p>
 
@@ -1119,8 +1421,7 @@ CH₃–CH=CH₂ + HBr → CH₃–CHBr–CH₃ (2-bromopropana, produk utama)
 
   <h4>3.8.4 Adisi pada Alkena Simetris</h4>
   <p>Jika alkena simetris (misalnya etena, CH₂=CH₂), adisi HBr hanya menghasilkan satu produk:</p>
-  <pre style="background:#0f172a;color:#5eead4;padding:14px;border-radius:10px;overflow-x:auto;font-size:.85rem">
-CH₂=CH₂ + HBr → CH₃–CH₂Br (bromoetana)</pre>
+  <pre>CH₂=CH₂ + HBr → CH₃–CH₂Br (bromoetana)</pre>
 
   <h4>3.8.5 Adisi Lain pada Alkena</h4>
   <ul>
@@ -1224,8 +1525,7 @@ CH₂=CH₂ + HBr → CH₃–CH₂Br (bromoetana)</pre>
 
   <h4>4.2.3 Contoh Penyetaraan</h4>
   <p><strong>Contoh 1</strong>: Pembakaran metana</p>
-  <pre style="background:#0f172a;color:#5eead4;padding:14px;border-radius:10px;overflow-x:auto;font-size:.85rem">
-CH₄ + O₂ → CO₂ + H₂O  (belum setara)
+  <pre>CH₄ + O₂ → CO₂ + H₂O  (belum setara)
 C: 1 = 1 ✓
 H: 4 = 2 ✗ → koefisien H₂O menjadi 2
 O: 2 = 2 + 1 = 3 ✗ → koefisien O₂ menjadi 2
@@ -1234,8 +1534,7 @@ CH₄ + 2O₂ → CO₂ + 2H₂O  (setara)
 Periksa: C: 1=1; H: 4=4; O: 4=2+2=4 ✓</pre>
 
   <p><strong>Contoh 2</strong>: Pembakaran propana</p>
-  <pre style="background:#0f172a;color:#5eead4;padding:14px;border-radius:10px;overflow-x:auto;font-size:.85rem">
-C₃H₈ + O₂ → CO₂ + H₂O  (belum setara)
+  <pre>C₃H₈ + O₂ → CO₂ + H₂O  (belum setara)
 C: 3 → CO₂ koefisien 3
 H: 8 → H₂O koefisien 4
 O: kanan = 3(2) + 4(1) = 10 → O₂ koefisien 5
@@ -1244,8 +1543,7 @@ C₃H₈ + 5O₂ → 3CO₂ + 4H₂O  (setara)
 Periksa: C: 3=3; H: 8=8; O: 10=6+4=10 ✓</pre>
 
   <p><strong>Contoh 3</strong>: Pembakaran oktana</p>
-  <pre style="background:#0f172a;color:#5eead4;padding:14px;border-radius:10px;overflow-x:auto;font-size:.85rem">
-C₈H₁₈ + O₂ → CO₂ + H₂O
+  <pre>C₈H₁₈ + O₂ → CO₂ + H₂O
 C: 8 → 8CO₂
 H: 18 → 9H₂O
 O: 8(2) + 9(1) = 25 → O₂ koefisien 25/2
@@ -1405,8 +1703,7 @@ Periksa: C: 16=16; H: 36=36; O: 50=32+18=50 ✓</pre>
   <h4>4.7.2 Pembakaran Tidak Sempurna</h4>
   <p><strong>Pembakaran tidak sempurna</strong> terjadi jika <strong>O₂ terbatas</strong>, menghasilkan <strong>CO (karbon monoksida), C (jelaga), dan H₂O</strong>.</p>
   <p>Contoh:</p>
-  <pre style="background:#0f172a;color:#5eead4;padding:14px;border-radius:10px;overflow-x:auto;font-size:.85rem">
-2CH₄ + 3O₂ → 2CO + 4H₂O  (menghasilkan CO)
+  <pre>2CH₄ + 3O₂ → 2CO + 4H₂O  (menghasilkan CO)
 CH₄ + O₂ → C + 2H₂O       (menghasilkan jelaga)</pre>
 
   <h4>4.7.3 Dampak Pembakaran Tidak Sempurna</h4>
@@ -1478,6 +1775,7 @@ CH₄ + O₂ → C + 2H₂O       (menghasilkan jelaga)</pre>
     <li><strong>Stoikiometri</strong>: Latih soal hitungan dari mol → massa → volume → pereaksi pembatas. Ini bagian dengan bobot hitungan terbanyak. Pastikan selalu menulis persamaan reaksi setara sebelum menghitung.</li>
     <li><strong>Hidrokarbon</strong>: Hafalkan aturan penamaan IUPAC (alkana dan alkuna) dan latih menentukan isomer. Pahami Markovnikov dan substitusi alkana. Perhatikan prioritas penomoran: ikatan rangkap tiga > cabang.</li>
     <li><strong>Ikatan & VSEPR</strong>: Hafalkan tabel bentuk molekul (AX₂, AX₃, AX₄, AX₂E₂, dll.) dan kaitkan dengan kepolaran. Ingat: simetris → nonpolar, tidak simetris → polar.</li>
+    <li><strong>Struktur Lewis</strong>: Latih menggambar struktur Lewis dengan langkah sistematis. Hitung total elektron valensi, tentukan atom pusat, lengkapi oktet, dan periksa total elektron. Pahami kapan harus membentuk ikatan rangkap.</li>
     <li><strong>Interaksi Antarmolekul</strong>: Pahami mengapa H₂O, HF, NH₃ titik didihnya anomali tinggi (ikatan hidrogen). Hafalkan syarat ikatan hidrogen: H terikat langsung pada F, O, atau N.</li>
     <li><strong>Sifat Ion vs Kovalen</strong>: Hafalkan tabel perbandingan (daya hantar, titik leleh, kelarutan). Ingat: ion menghantar dalam lelehan/larutan, kovalen umumnya tidak.</li>
     <li><strong>Latihan Soal</strong>: Kerjakan soal-soal dari buku cetak dan pastikan memahami <strong>konsep</strong>, bukan hanya menghafal rumus. Untuk soal hitungan, selalu perhatikan satuan dan konversi (mL ke L, gram ke mol, dll.).</li>
@@ -1558,7 +1856,7 @@ const quizzes = [
    o:["Memiliki gaya London yang kuat","Tersusun dari molekul polar","Terdapat gaya elektrostatik kuat antara ion Na⁺ dan Cl⁻","Memiliki ikatan hidrogen"],
    a:2, e:"NaCl tersusun dari ion Na⁺ dan Cl⁻ yang terikat oleh gaya elektrostatik kuat, sehingga diperlukan energi besar untuk melelehkannya (titik leleh 801°C)."},
 
-  // BAB 2 — VSEPR, Kepolaran, Interaksi (10 soal)
+  // BAB 2 — VSEPR, Kepolaran, Interaksi, Struktur Lewis (10 soal)
   {q:"Jumlah domain elektron di sekitar atom pusat pada molekul H₂O adalah...",
    o:["2","3","4","5"],
    a:2, e:"H₂O memiliki 2 PEI (ikatan O–H) + 2 PEB pada O = 4 domain elektron."},
